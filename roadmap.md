@@ -1,4 +1,5 @@
 
+- [x] Fensterreinigung: Originalabschnitte anhand der Historie wiederherstellen und vier Fensterseiten auf Desktop/Mobil prüfen
 - [ ] Datenschutz-Ergänzung veröffentlichen (vom Nutzer abgelehnt, wartet)
 - [x] Gebäudereinigung: dynamische Leistungsauswahl und verschobenes Testformular umsetzen
 - [x] Gebäudereinigung: drei Leistungsbereiche, Detailabschnitte und Testformular umsetzen

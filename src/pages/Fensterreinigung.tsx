@@ -314,6 +314,57 @@ export default function Fensterreinigung() {
 
 
 
+        <GoogleReviews useMobileGoogleLogo />
+
+        {/* SERVICES — 4 cards */}
+        <section className="pt-8 pb-6 md:pt-9 md:pb-10">
+          <div className="container mx-auto max-sm:px-3">
+            <h2 className="hidden sm:block text-2xl md:text-4xl font-bold text-foreground tracking-tight text-center mb-5 md:mb-8">
+              Unsere Leistungen der Fensterreinigung
+            </h2>
+            {/* Mobile: kompakte horizontale Servicekarten */}
+            <div className="flex flex-col gap-3 sm:hidden">
+              {services.map((s) => (
+                <div key={s.title} className="relative w-full h-[180px] rounded-[22px] overflow-hidden shadow-soft">
+                  <img
+                    src={s.img}
+                    alt={s.alt}
+                    title={s.imgTitle}
+                    className="absolute inset-0 w-full h-full object-cover object-[80%_25%]"
+                    loading="lazy"
+                    fetchPriority="auto"
+                  />
+
+                  <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.55)_20%,rgba(0,0,0,0.4)_40%,rgba(0,0,0,0.2)_58%,transparent_75%)]" />
+                  <div className="absolute top-0 left-0 right-[25%] pl-[18px] pr-[12px] pt-[12px]">
+                    <h3 className="text-[20px] font-bold tracking-tight text-white leading-tight">{s.title}</h3>
+                    <p className="text-[13px] text-white/90 mt-[7px] leading-snug">{s.desc}</p>
+                  </div>
+                  <div className="absolute bottom-0 left-0 bg-primary text-primary-foreground font-bold text-[15px] px-[14px] py-[7px] rounded-tr-[16px] whitespace-nowrap">
+                    {s.price}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {services.map((s) => (
+                <Card key={s.title} className="overflow-hidden hover:shadow-medium transition-shadow group">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img src={s.img} alt={s.alt} title={s.imgTitle} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-base font-bold text-foreground">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+
         {/* HOW IT WORKS */}
         <section className="py-6 md:py-10 bg-secondary/30">
           <div className="container mx-auto">
