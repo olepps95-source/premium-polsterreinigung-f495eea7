@@ -67,6 +67,7 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 - [ ] Mobil/Desktop prüfen, Build fehlerfrei, Security-Scan, dann ausdrücklich freigegebene Veröffentlichung.
 
 ## Änderungsprotokoll
+- 2026-11-29: Nur mobiler Hero umgeordnet: bestehende Vorteile im 2×2-Raster über beiden CTAs, Buttons gemeinsam am Hero-Ende mit 12px Abstand und 24px Abstand zum Raster/unteren Rand. H1 und Beschreibung unverändert positioniert; Desktop, Bild, Texte, Funktionen und Entwurfsschutz unverändert. Keine Veröffentlichung.
 - 2026-11-29: Drei auswählbare Leistungskarten an die Bildkarten der Fensterreinigung angeglichen: 180px Höhe, 22px Rundung, vollflächige vorhandene Fotos, identischer dunkler Verlauf, helle Texte oben links und blaue „Details ansehen →“-Kennzeichnung unten links. Desktop drei Karten nebeneinander, mobil gestapelt; aktiver Auswahlrahmen, dynamisches Detailpanel, Formularvorwahl und alle Entwurfssperren unverändert. Keine Veröffentlichung.
 - Prüfung dieser Kartenänderung: Desktop 1280px sowie Mobil 393px/320px; Auswahl per Klick/Tastatur, getrennte Umzugsreinigung, Formularvorwahl und Testversand ohne POST erfolgreich. Bestehende Fotos aus der gehosteten Vorschau abgerufen und ausschließlich im lokalen Browser-Test bereitgestellt, da der lokale Server die Asset-Pfade nicht bedient; Projekt-Bildquellen unverändert. Zugriffstests und Build erfolgreich.
 - 2026-11-28: Checkliste angelegt. Zugriff über Host-Allowlist (`draftAccess.ts`) statt nur DEV, damit Preview zuverlässig funktioniert.
