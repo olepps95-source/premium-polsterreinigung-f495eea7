@@ -1,5 +1,5 @@
 // DRAFT – only mounted when GEBAEUDE_ENABLED (dev/preview). Form runs in test mode: no webhooks, no tracking.
-import { useState, FormEvent, type CSSProperties } from "react";
+import { Fragment, useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
   Home, Building2, MessageCircle, CalendarDays, ShieldCheck, ArrowRight, Sparkles, Check, Plus, Minus, Calendar, FileText,
@@ -17,7 +17,7 @@ import fensterImg from "@/assets/fenster-hero.jpg";
 import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
-import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs } from "@/lib/gebaeudereinigung";
+import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
 
 // Same direct WhatsApp link as the homepage; no tracking on this draft.
 const WHATSAPP_URL = "https://wa.me/491636986317";
@@ -51,21 +51,6 @@ const reasons = [
   "Regional in Chemnitz und Umgebung",
 ];
 
-const serviceConditions = [
-  {
-    title: "Enthaltene Leistungen",
-    text: "Die beschriebenen Tätigkeiten zeigen mögliche Bestandteile der jeweiligen Reinigung. Welche Leistungen tatsächlich enthalten sind, halten wir nach individueller Abstimmung im Angebot fest.",
-  },
-  {
-    title: "Separat vereinbarte Zusatzarbeiten",
-    text: "Zusätzliche Arbeiten wie die Innenreinigung von Schränken oder Geräten, Fensterreinigung oder besondere Sonderreinigungen sind nicht automatisch enthalten und werden gesondert abgesprochen.",
-  },
-  {
-    title: "Faktoren für den Preis",
-    text: "Der Preis richtet sich unter anderem nach Fläche und Zimmerzahl, Zustand und Verschmutzungsgrad, Leistungsumfang, Reinigungshäufigkeit sowie den örtlichen Gegebenheiten.",
-  },
-];
-
 // Gallery: each entry is independent – replace `src` (and `alt`) of a single entry with an authentic ReinWerk photo import.
 const gallery = [
   { src: gebaeudeServices[0].image, alt: "Beispielbild: gereinigtes Wohnzimmer" },
@@ -82,10 +67,14 @@ const labelCls = "grid gap-1.5 text-sm font-medium text-[hsl(var(--gb-navy))]";
 export default function Gebaeudereinigung() {
   const [customerType, setCustomerType] = useState<"privat" | "gewerbe">("privat");
   const [service, setService] = useState("");
+  const [selectedService, setSelectedService] = useState<GebaeudeServiceId>("wohnung-haus");
+  const [grundService, setGrundService] = useState<"Grundreinigung" | "Umzugsreinigung">("Grundreinigung");
 
-  const goToService = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const selectedDetail = gebaeudeServiceDetails.find((detail) => detail.id === selectedService) ?? gebaeudeServiceDetails[0];
+  const isMovingService = service === "Grundreinigung" || service === "Umzugsreinigung";
+  const isOfficeService = service === "Büro- & Gewerbereinigung";
+  const showFrequency = !isMovingService;
+  const showDate = !isOfficeService;
 
   const goToForm = (serviceTitle?: string, type?: "privat" | "gewerbe") => {
     if (serviceTitle) setService(serviceTitle);
@@ -171,120 +160,193 @@ export default function Gebaeudereinigung() {
           </ul>
         </section>
 
-        {/* Services */}
+        {/* Selectable services with one responsive detail panel */}
         <section className="py-8 md:py-14">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 max-w-6xl">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-10">Unsere Reinigungsleistungen</h2>
             <div className="grid md:grid-cols-3 gap-4 md:gap-6">
               {gebaeudeServices.map((s) => {
                 const Icon = serviceIcons[s.id];
+                const isSelected = selectedService === s.id;
                 return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-controls={s.id}
-                    onClick={() => goToService(s.id)}
-                    className="group h-full text-left bg-card rounded-xl overflow-hidden shadow-[0_2px_10px_-4px_hsl(var(--gb-navy)/0.15)] ring-1 ring-border/60 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-12px_hsl(var(--gb-navy)/0.28)] hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
-                  >
-                    <div className="overflow-hidden">
-                      <img src={s.image} alt={s.alt} loading="lazy" className="w-full aspect-[16/9] object-cover transition-transform duration-500 group-hover:scale-105" />
-                    </div>
-                    <div className="p-4 md:p-5 flex flex-col flex-1">
-                      <div className="flex items-center gap-2.5 mb-2">
-                        <Icon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.6} />
-                        <h3 className="text-base md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-snug">{s.title}</h3>
+                  <Fragment key={s.id}>
+                    <button
+                      type="button"
+                      aria-controls="reinigungsleistung-details"
+                      aria-expanded={isSelected}
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedService(s.id)}
+                      className={`group h-full md:row-start-1 text-left bg-card rounded-xl overflow-hidden border-2 flex flex-col transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${isSelected ? "border-primary shadow-[0_10px_25px_-14px_hsl(var(--primary)/0.55)]" : "border-border/60 shadow-[0_2px_10px_-4px_hsl(var(--gb-navy)/0.15)] hover:shadow-[0_14px_30px_-12px_hsl(var(--gb-navy)/0.28)]"}`}
+                    >
+                      <div className="overflow-hidden">
+                        <img src={s.image} alt={s.alt} loading="lazy" className="w-full aspect-[2/1] object-cover" />
                       </div>
-                      <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed mb-4">{s.description}</p>
-                      <span className="mt-auto flex items-center gap-2 text-sm font-semibold text-primary">
-                        Details ansehen
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </button>
+                      <div className="p-4 md:p-5 flex flex-col flex-1">
+                        <div className="flex items-center gap-2.5 mb-2">
+                          <Icon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.6} />
+                          <h3 className="text-base md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-snug">{s.title}</h3>
+                        </div>
+                        <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{s.description}</p>
+                      </div>
+                    </button>
+
+                    {isSelected && (
+                      <div id="reinigungsleistung-details" className="md:col-span-3 md:row-start-2 bg-background py-3 md:py-6">
+                        <div className="grid md:grid-cols-[1.35fr_1fr] gap-6 md:gap-10 items-start">
+                          <div>
+                            {selectedDetail.intro && <p className="text-base font-semibold text-[hsl(var(--gb-navy))] mb-4">{selectedDetail.intro}</p>}
+
+                            {selectedDetail.typicalServices && (
+                              <>
+                                <h4 className="font-bold text-[hsl(var(--gb-navy))] mb-3">Typische Leistungen:</h4>
+                                <ul className="space-y-2.5">
+                                  {selectedDetail.typicalServices.map((item) => (
+                                    <li key={item} className="flex items-start gap-2.5 text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed">
+                                      <Check className="h-5 w-5 mt-0.5 shrink-0 text-primary" />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </>
+                            )}
+
+                            {selectedDetail.subsections && (
+                              <div role="radiogroup" aria-label="Grund- oder Umzugsreinigung auswählen" className="grid sm:grid-cols-2 gap-5">
+                                {selectedDetail.subsections.map((subsection) => (
+                                  <label key={subsection.title} className="cursor-pointer border-t border-border pt-4">
+                                    <span className="flex items-center gap-2 mb-1.5">
+                                      <input
+                                        type="radio"
+                                        name="grundService"
+                                        value={subsection.title}
+                                        checked={grundService === subsection.title}
+                                        onChange={() => setGrundService(subsection.title)}
+                                        className="h-4 w-4 accent-[hsl(var(--primary))]"
+                                      />
+                                      <span className="font-bold text-[hsl(var(--gb-navy))]">{subsection.title}</span>
+                                    </span>
+                                    <span className="block text-sm text-[hsl(var(--gb-text))] leading-relaxed">{subsection.text}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            )}
+
+                            {selectedDetail.separateAgreement && <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed mt-4">{selectedDetail.separateAgreement}</p>}
+                            <p className="text-sm font-medium text-[hsl(var(--gb-navy))] mt-5">Den genauen Umfang halten wir im Angebot fest.</p>
+                          </div>
+
+                          <aside className="rounded-xl bg-accent p-5 md:p-6 flex flex-col items-start">
+                            <h4 className="text-xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-2">{selectedDetail.quote.title}</h4>
+                            <p className="text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed mb-5">{selectedDetail.quote.text}</p>
+                            <Button
+                              className="w-full sm:w-auto rounded-xl font-semibold"
+                              onClick={() => goToForm(
+                                selectedDetail.id === "grund-umzug" ? grundService : selectedDetail.title,
+                                selectedDetail.id === "buero-gewerbe" ? "gewerbe" : "privat",
+                              )}
+                            >
+                              Angebot anfragen <ArrowRight className="ml-1 h-4 w-4" />
+                            </Button>
+                            {selectedDetail.quote.hint && <p className="text-xs md:text-sm text-[hsl(var(--gb-text))] leading-relaxed mt-3">{selectedDetail.quote.hint}</p>}
+                          </aside>
+                        </div>
+                      </div>
+                    )}
+                  </Fragment>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* Detailed service sections */}
-        <section aria-label="Details zu den Reinigungsleistungen" className="pb-8 md:pb-16">
-          <div className="container mx-auto px-4 max-w-6xl space-y-5 md:space-y-8">
-            {gebaeudeServiceDetails.map((detail) => {
-              const Icon = serviceIcons[detail.id];
-              return (
-                <article key={detail.id} id={detail.id} className="scroll-mt-24 rounded-2xl bg-card ring-1 ring-border/60 shadow-[0_6px_20px_-12px_hsl(var(--gb-navy)/0.25)] p-5 md:p-8">
-                  <div className="flex items-start gap-3 mb-3">
-                    <span className="h-11 w-11 rounded-full bg-accent flex items-center justify-center shrink-0">
-                      <Icon className="h-5 w-5 text-primary" strokeWidth={1.8} />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">Leistungsdetails</p>
-                      <h3 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))]">{detail.title}</h3>
-                    </div>
-                  </div>
-                  <p className="text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed mb-5 max-w-4xl">{detail.intro}</p>
-                  <p className="text-sm font-semibold text-[hsl(var(--gb-navy))] mb-2">Möglicher Leistungsumfang</p>
-                  <div className={`grid gap-3 ${detail.groups.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-                    {detail.groups.map((group) => (
-                      <div key={group.title} className="rounded-xl bg-accent/60 p-4">
-                        <h4 className="font-bold text-[hsl(var(--gb-navy))] mb-1.5">{group.title}</h4>
-                        <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{group.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <Button
-                    className="mt-5 w-full sm:w-auto rounded-xl font-semibold"
-                    onClick={() => goToForm(detail.title, detail.id === "buero-gewerbe" ? "gewerbe" : "privat")}
-                  >
-                    Angebot anfragen <ArrowRight className="ml-1 h-4 w-4" />
-                  </Button>
-                </article>
-              );
-            })}
-
-            <div className="rounded-2xl border border-border bg-accent/40 p-5 md:p-8">
-              <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-4">Leistungsumfang, Zusatzarbeiten &amp; Preise</h3>
-              <div className="grid md:grid-cols-3 gap-5">
-                {serviceConditions.map((condition) => (
-                  <div key={condition.title}>
-                    <h4 className="flex items-start gap-2 font-bold text-[hsl(var(--gb-navy))] mb-1.5">
-                      <Check className="h-5 w-5 shrink-0 text-primary" />{condition.title}
-                    </h4>
-                    <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{condition.text}</p>
-                  </div>
+        {/* Shared form – directly below service selection */}
+        <section id="anfrage" className="bg-accent py-12 md:py-16 scroll-mt-20">
+          <div className="container mx-auto px-4 max-w-2xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-[hsl(var(--gb-navy))] text-center mb-2">Unverbindliche Anfrage</h2>
+            <p className="text-center text-xs text-muted-foreground mb-6">Testmodus: Es werden keine Anfragen versendet.</p>
+            <form onSubmit={onSubmit} className="bg-background rounded-2xl p-5 md:p-8 shadow-[var(--shadow-soft)] grid gap-4">
+              <fieldset className="grid grid-cols-2 gap-2">
+                <legend className="text-sm font-medium mb-2">Kundentyp</legend>
+                {(["privat", "gewerbe"] as const).map((t) => (
+                  <label key={t} className={`cursor-pointer rounded-md border px-3 py-2.5 text-sm text-center ${customerType === t ? "border-primary bg-accent font-semibold text-[hsl(var(--gb-navy))]" : "border-input"}`}>
+                    <input type="radio" name="kundentyp" value={t} checked={customerType === t} onChange={() => setCustomerType(t)} className="sr-only" />
+                    {t === "privat" ? "Privatkunde" : "Gewerbekunde"}
+                  </label>
                 ))}
-              </div>
-            </div>
-          </div>
-        </section>
+              </fieldset>
 
-        {/* Privat / Gewerbe */}
-        <section className="pb-8 md:pb-16">
-          <div className="container mx-auto px-4 grid md:grid-cols-2 gap-4 md:gap-6">
-            {[
-              { type: "privat" as const, icon: Home, title: "Für Privatkunden", lead: "Sauberkeit und mehr Zeit für Ihr Zuhause.", items: ["Wohnungen", "Einfamilienhäuser", "Badezimmer und Küchen", "Einmalige und regelmäßige Reinigung"] },
-              { type: "gewerbe" as const, icon: Building2, title: "Für Gewerbekunden", lead: "Gepflegte Räumlichkeiten für Mitarbeiter und Kunden.", items: ["Büros und Arbeitsplätze", "Geschäftsräume", "Gewerbliche Innenbereiche", "Individuell abgestimmte Reinigungsintervalle"] },
-            ].map(({ type, icon: Icon, title, lead, items }) => (
-              <div key={type} className="rounded-2xl ring-1 ring-border/60 bg-card p-5 shadow-[0_6px_20px_-10px_hsl(var(--gb-navy)/0.2)] border-t-4 border-primary flex flex-col">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="h-10 w-10 rounded-full bg-accent flex items-center justify-center"><Icon className="h-5 w-5 text-primary" strokeWidth={1.8} /></span>
-                  <h3 className="text-xl font-bold text-[hsl(var(--gb-navy))]">{title}</h3>
-                </div>
-                <p className="font-medium text-[hsl(var(--gb-text))] mb-3">{lead}</p>
-                <ul className="space-y-1.5 mb-4 flex-1">
-                  {items.map((i) => (
-                    <li key={i} className="flex items-center gap-2 text-sm text-[hsl(var(--gb-text))]"><Check className="h-4 w-4 text-primary" />{i}</li>
-                  ))}
-                </ul>
-                <Button className="rounded-xl h-11 font-semibold shadow-[var(--shadow-medium)]" onClick={() => goToForm(undefined, type)}>Unverbindlich anfragen <ArrowRight className="ml-1 h-4 w-4" /></Button>
+              <label className={labelCls}>Gewünschte Reinigungsleistung *
+                <select name="leistung" required value={service} onChange={(e) => setService(e.target.value)} className={selectCls}>
+                  <option value="" disabled>Bitte auswählen</option>
+                  {gebaeudeFormServices.map((s) => <option key={s}>{s}</option>)}
+                </select>
+              </label>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className={labelCls}>Postleitzahl
+                  <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
+                </label>
+                <label className={labelCls}>Ort
+                  <Input name="ort" autoComplete="address-level2" placeholder="z. B. Chemnitz" />
+                </label>
               </div>
-            ))}
+
+              <label className={labelCls}>Ungefähre Fläche in m²
+                <Input name="flaeche" type="number" min={0} inputMode="decimal" placeholder="z. B. 80" />
+              </label>
+
+              {(showFrequency || showDate) && (
+                <div className={`grid gap-4 ${showFrequency && showDate ? "sm:grid-cols-2" : ""}`}>
+                  {showFrequency && (
+                    <label className={labelCls}>Reinigungshäufigkeit (optional)
+                      <select name="haeufigkeit" defaultValue="" className={selectCls}>
+                        <option value="">Bitte auswählen</option>
+                        {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
+                      </select>
+                    </label>
+                  )}
+                  {showDate && (
+                    <label className={labelCls}>{isMovingService ? "Bevorzugter Reinigungs- oder Übergabetermin (optional)" : "Wunschtermin (optional)"}
+                      <Input name="termin" type="date" />
+                    </label>
+                  )}
+                </div>
+              )}
+
+              <div className="border-t border-border pt-4 grid gap-4">
+                <h3 className="text-base font-bold text-[hsl(var(--gb-navy))]">Ihre Kontaktdaten</h3>
+                <label className={labelCls}>Vor- und Nachname *
+                  <Input name="name" required autoComplete="name" placeholder="Vor- und Nachname" />
+                </label>
+                {customerType === "gewerbe" && (
+                  <label className={labelCls}>Firmenname
+                    <Input name="firma" autoComplete="organization" placeholder="Firmenname" />
+                  </label>
+                )}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <label className={labelCls}>Telefonnummer *
+                    <Input name="telefon" type="tel" required autoComplete="tel" placeholder="Telefonnummer" />
+                  </label>
+                  <label className={labelCls}>E-Mail-Adresse
+                    <Input name="email" type="email" autoComplete="email" placeholder="E-Mail-Adresse" />
+                  </label>
+                </div>
+              </div>
+
+              <label className={labelCls}>Nachricht
+                <Textarea name="nachricht" rows={4} placeholder="Weitere Details zu Ihrer Anfrage" />
+              </label>
+              <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                <input type="checkbox" name="datenschutz" required className="mt-0.5" />
+                <span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zu. *</span>
+              </label>
+              <Button type="submit" size="lg">Anfrage senden (Test)</Button>
+            </form>
           </div>
         </section>
 
         {/* Steps */}
-        <section className="container mx-auto px-3 md:px-4 pb-8 md:pb-16">
+        <section className="container mx-auto px-3 md:px-4 py-8 md:py-16">
           <div className="bg-accent rounded-2xl p-4 py-6 md:p-10">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-8">So einfach funktioniert's</h2>
             <ol className="grid grid-cols-3 gap-2 md:gap-4">
@@ -370,86 +432,6 @@ export default function Gebaeudereinigung() {
             <Button size="lg" variant="secondary" className="relative w-full md:w-auto md:px-10 h-12 rounded-xl text-base font-bold bg-background text-primary hover:bg-background/90 shadow-[var(--shadow-medium)]" onClick={() => goToForm()}>
               <Calendar className="mr-2 h-4 w-4 text-primary" /> Jetzt Angebot anfragen
             </Button>
-          </div>
-        </section>
-
-        {/* Form */}
-        <section id="anfrage" className="bg-accent py-12 md:py-16 scroll-mt-20">
-          <div className="container mx-auto px-4 max-w-2xl">
-            <h2 className="text-2xl md:text-3xl font-bold text-[hsl(var(--gb-navy))] text-center mb-2">Unverbindliche Anfrage</h2>
-            <p className="text-center text-xs text-muted-foreground mb-6">Testmodus: Es werden keine Anfragen versendet.</p>
-            <form onSubmit={onSubmit} className="bg-background rounded-2xl p-5 md:p-8 shadow-[var(--shadow-soft)] grid gap-4">
-              <fieldset className="grid grid-cols-2 gap-2">
-                <legend className="text-sm font-medium mb-2">Kundentyp</legend>
-                {(["privat", "gewerbe"] as const).map((t) => (
-                  <label key={t} className={`cursor-pointer rounded-md border px-3 py-2.5 text-sm text-center ${customerType === t ? "border-primary bg-accent font-semibold text-[hsl(var(--gb-navy))]" : "border-input"}`}>
-                    <input type="radio" name="kundentyp" value={t} checked={customerType === t} onChange={() => setCustomerType(t)} className="sr-only" />
-                    {t === "privat" ? "Privatkunde" : "Gewerbekunde"}
-                  </label>
-                ))}
-              </fieldset>
-
-              <label className={labelCls}>Gewünschte Reinigungsleistung *
-                <select name="leistung" required value={service} onChange={(e) => setService(e.target.value)} className={selectCls}>
-                  <option value="" disabled>Bitte auswählen</option>
-                  {gebaeudeFormServices.map((s) => <option key={s}>{s}</option>)}
-                </select>
-              </label>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <label className={labelCls}>Postleitzahl
-                  <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
-                </label>
-                <label className={labelCls}>Ort
-                  <Input name="ort" autoComplete="address-level2" placeholder="z. B. Chemnitz" />
-                </label>
-              </div>
-
-              <label className={labelCls}>Ungefähre Fläche in m²
-                <Input name="flaeche" type="number" min={0} inputMode="decimal" placeholder="z. B. 80" />
-              </label>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <label className={labelCls}>Reinigungshäufigkeit (optional)
-                  <select name="haeufigkeit" defaultValue="" className={selectCls}>
-                    <option value="">Bitte auswählen</option>
-                    {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
-                  </select>
-                </label>
-                <label className={labelCls}>Wunschtermin (optional)
-                  <Input name="termin" type="date" />
-                </label>
-              </div>
-
-              <div className="border-t border-border pt-4 grid gap-4">
-                <h3 className="text-base font-bold text-[hsl(var(--gb-navy))]">Ihre Kontaktdaten</h3>
-                <label className={labelCls}>Vor- und Nachname *
-                  <Input name="name" required autoComplete="name" placeholder="Vor- und Nachname" />
-                </label>
-                {customerType === "gewerbe" && (
-                  <label className={labelCls}>Firmenname
-                    <Input name="firma" autoComplete="organization" placeholder="Firmenname" />
-                  </label>
-                )}
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <label className={labelCls}>Telefonnummer *
-                    <Input name="telefon" type="tel" required autoComplete="tel" placeholder="Telefonnummer" />
-                  </label>
-                  <label className={labelCls}>E-Mail-Adresse
-                    <Input name="email" type="email" autoComplete="email" placeholder="E-Mail-Adresse" />
-                  </label>
-                </div>
-              </div>
-
-              <label className={labelCls}>Nachricht
-                <Textarea name="nachricht" rows={4} placeholder="Weitere Details zu Ihrer Anfrage" />
-              </label>
-              <label className="flex items-start gap-2 text-xs text-muted-foreground">
-                <input type="checkbox" name="datenschutz" required className="mt-0.5" />
-                <span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zu. *</span>
-              </label>
-              <Button type="submit" size="lg">Anfrage senden (Test)</Button>
-            </form>
           </div>
         </section>
       </main>

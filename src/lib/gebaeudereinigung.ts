@@ -5,8 +5,10 @@ import umzug from "@/assets/gebaeudereinigung/umzug.webp.asset.json";
 
 export { DRAFTS_ENABLED as GEBAEUDE_ENABLED } from "@/lib/draftAccess";
 
+export type GebaeudeServiceId = "wohnung-haus" | "grund-umzug" | "buero-gewerbe";
+
 export type GebaeudeService = {
-  id: "wohnung-haus" | "grund-umzug" | "buero-gewerbe";
+  id: GebaeudeServiceId;
   title: string;
   description: string;
   image: string;
@@ -14,11 +16,18 @@ export type GebaeudeService = {
 };
 
 export type GebaeudeServiceDetail = GebaeudeService & {
-  intro: string;
-  groups: {
-    title: string;
+  intro?: string;
+  typicalServices?: string[];
+  subsections?: {
+    title: "Grundreinigung" | "Umzugsreinigung";
     text: string;
   }[];
+  separateAgreement?: string;
+  quote: {
+    title: string;
+    text: string;
+    hint?: string;
+  };
 };
 
 export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
@@ -28,25 +37,18 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     description: "Einmalige und regelmäßige Reinigung von Wohnungen und Häusern.",
     image: wohnung.url,
     alt: "Helles, sauberes Wohnzimmer nach der Wohnungsreinigung",
-    intro: "Wir stimmen die Reinigung auf Ihre Räume, Ihren Bedarf und den gewünschten Rhythmus ab. Der verbindliche Umfang wird vor der Beauftragung gemeinsam festgelegt.",
-    groups: [
-      {
-        title: "Zimmer & Wohnbereiche",
-        text: "Dazu können Staubwischen, Staubsaugen sowie die Reinigung erreichbarer Oberflächen und Böden in Wohn-, Schlaf- und Arbeitszimmern gehören.",
-      },
-      {
-        title: "Küchen",
-        text: "Mögliche Leistungen sind die Reinigung von Arbeitsflächen, erreichbaren Fronten, Spüle, Armaturen und Böden. Die Innenreinigung von Schränken oder Geräten wird separat vereinbart.",
-      },
-      {
-        title: "Badezimmer",
-        text: "Je nach Absprache reinigen wir Waschbecken, Toilette, Dusche oder Badewanne sowie Armaturen, Fliesen und Böden.",
-      },
-      {
-        title: "Einmalig & regelmäßig",
-        text: "Sie können eine einmalige Reinigung oder wiederkehrende Termine anfragen. Häufigkeit und Leistungsumfang werden individuell abgestimmt.",
-      },
+    intro: "Einmalig oder regelmäßig.",
+    typicalServices: [
+      "Wohnräume: Staub wischen, saugen und Böden reinigen.",
+      "Küche: Arbeitsflächen, Spüle und erreichbare Fronten reinigen.",
+      "Bad: Waschbecken, WC, Dusche oder Badewanne reinigen.",
     ],
+    separateAgreement: "Fenster sowie die Innenreinigung von Schränken und Geräten vereinbaren wir separat.",
+    quote: {
+      title: "Was kostet die Reinigung?",
+      text: "Der Preis richtet sich nach Fläche, Aufwand und Häufigkeit.",
+      hint: "PLZ, ungefähre Fläche und Wunschtermin angeben.",
+    },
   },
   {
     id: "grund-umzug",
@@ -54,17 +56,21 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     description: "Intensive Reinigung und Reinigung vor Einzug oder Wohnungsübergabe.",
     image: umzug.url,
     alt: "Helle, leere Wohnung mit Umzugskartons",
-    intro: "Bei intensiverem Reinigungsbedarf oder rund um einen Umzug legen wir den Umfang anhand der Räumlichkeiten und des tatsächlichen Zustands fest.",
-    groups: [
+    subsections: [
       {
         title: "Grundreinigung",
-        text: "Die intensive Reinigung kann erreichbare Oberflächen, Böden, Sanitärbereiche, Küchen und einzelne Detailarbeiten umfassen. Welche Arbeiten enthalten sind, wird vorab ausdrücklich vereinbart.",
+        text: "Intensive Reinigung von Oberflächen, Böden, Küchen und Sanitärbereichen.",
       },
       {
         title: "Umzugsreinigung",
-        text: "Wir reinigen Wohnungen und Häuser vor dem Einzug, nach dem Auszug oder vor einer Wohnungsübergabe. Böden sowie Küchen- und Sanitärbereiche werden entsprechend dem vereinbarten Umfang bearbeitet.",
+        text: "Reinigung vor dem Einzug, nach dem Auszug oder vor der Wohnungsübergabe.",
       },
     ],
+    quote: {
+      title: "Reinigungs- oder Übergabetermin",
+      text: "Der Preis richtet sich nach Fläche, Zustand und Aufwand.",
+      hint: "Bevorzugten Reinigungs- oder Übergabetermin, PLZ und ungefähre Fläche angeben.",
+    },
   },
   {
     id: "buero-gewerbe",
@@ -72,21 +78,16 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     description: "Individuelle Reinigungslösungen für Büros und Gewerberäume.",
     image: buero.url,
     alt: "Saubere moderne Büroräume mit Schreibtischen und Glasflächen",
-    intro: "Für Unternehmen richten wir Leistungsumfang und Termine nach der Nutzung der Räume und Ihren betrieblichen Abläufen aus.",
-    groups: [
-      {
-        title: "Reinigungsbereiche",
-        text: "Je nach Objekt können Arbeitsplätze, Büros, Besprechungsräume, Flure, Küchen, Sanitäranlagen sowie erreichbare Oberflächen und Böden gereinigt werden.",
-      },
-      {
-        title: "Unterhaltsreinigung",
-        text: "Die regelmäßige Reinigung umfasst die zuvor vereinbarten Bereiche und Tätigkeiten. Umfang und Intervalle richten sich nach Nutzung und Bedarf.",
-      },
-      {
-        title: "Individuelle Reinigungspläne",
-        text: "Einmalige oder wiederkehrende Termine werden auf Ihre Abläufe und die Zugänglichkeit der Räume abgestimmt. Zusätzliche Sonderreinigungen werden separat besprochen.",
-      },
+    typicalServices: [
+      "Büros, Arbeitsplätze und Besprechungsräume.",
+      "Böden, Oberflächen, Küchen und Sanitärbereiche.",
+      "Regelmäßige Unterhaltsreinigung nach vereinbartem Zeitplan.",
     ],
+    quote: {
+      title: "Individuelles Angebot für Ihr Unternehmen",
+      text: "Der Preis richtet sich nach Fläche, Leistungsumfang und Reinigungsintervall.",
+      hint: "PLZ, Fläche und gewünschtes Reinigungsintervall angeben.",
+    },
   },
 ];
 
@@ -94,7 +95,13 @@ export const gebaeudeServices: GebaeudeService[] = gebaeudeServiceDetails.map(
   ({ id, title, description, image, alt }) => ({ id, title, description, image, alt }),
 );
 
-export const gebaeudeFormServices = [...gebaeudeServices.map((s) => s.title), "Sonstige Reinigung"];
+export const gebaeudeFormServices = [
+  "Wohnungs- & Hausreinigung",
+  "Grundreinigung",
+  "Umzugsreinigung",
+  "Büro- & Gewerbereinigung",
+  "Sonstige Reinigung",
+];
 export const gebaeudeFrequencies = ["Einmalig", "Wöchentlich", "Alle zwei Wochen", "Monatlich", "Nach individueller Absprache"];
 
 export const gebaeudeFaqs = [
