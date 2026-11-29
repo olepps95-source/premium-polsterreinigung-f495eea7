@@ -14,9 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import heroImg from "@/assets/gebaeudereinigung/hero_reinwerk.jpg.asset.json";
 import logo from "@/assets/reinwerk-logo.png";
-import fensterImg from "@/assets/fenster-hero.jpg";
 import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
-import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
 import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
 import "./gebaeudereinigung-cards.css";
@@ -47,14 +45,12 @@ const reasons = [
   "Regional in Chemnitz und Umgebung",
 ];
 
-// Gallery: each entry is independent – replace `src` (and `alt`) of a single entry with an authentic ReinWerk photo import.
+// Gallery: exactly 4 photos shown as one full-bleed row. Each entry is independent – replace `src` (and `alt`) of a single entry with an authentic ReinWerk photo import.
 const gallery = [
   { src: gebaeudeServices[0].image, alt: "Beispielbild: gereinigtes Wohnzimmer" },
   { src: kuecheImg.url, alt: "Beispielbild: saubere Küche" },
   { src: badImg.url, alt: "Beispielbild: gereinigtes Badezimmer" },
   { src: gebaeudeServices[2].image, alt: "Beispielbild: saubere Büroräume" },
-  { src: unterhaltImg.url, alt: "Beispielbild: gereinigte Oberflächen" },
-  { src: fensterImg, alt: "Beispielbild: Fensterreinigung" },
 ];
 
 const selectCls = "flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -254,10 +250,12 @@ export default function Gebaeudereinigung() {
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className="container mx-auto px-4 pb-8 md:pb-16">
-          <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-1 md:mb-2">Einblicke in unsere Arbeit</h2>
-          <p className="text-[11px] md:text-xs text-muted-foreground mb-3 md:mb-6">Beispielbilder – werden durch eigene ReinWerk-Fotos ersetzt.</p>
+        {/* Gallery – heading in the content container, photo row full-bleed */}
+        <section className="pb-8 md:pb-16">
+          <div className="container mx-auto px-4">
+            <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-1 md:mb-2">Einblicke in unsere Arbeit</h2>
+            <p className="text-[11px] md:text-xs text-muted-foreground mb-3 md:mb-6">Beispielbilder – werden durch eigene ReinWerk-Fotos ersetzt.</p>
+          </div>
           <GebaeudeGallery images={gallery} />
         </section>
 

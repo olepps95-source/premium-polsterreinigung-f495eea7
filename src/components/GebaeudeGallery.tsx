@@ -6,6 +6,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, Dia
 
 type GalleryImage = { src: string; alt: string };
 
+// Full-bleed row: 4 photos per row on desktop (2px gaps, square corners), one ~88vw photo on mobile.
 export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activeImage = activeIndex === null ? undefined : images[activeIndex];
@@ -17,16 +18,16 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <Dialog open={activeIndex !== null} onOpenChange={(open) => { if (!open) setActiveIndex(null); }}>
-      <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Einblicke in unsere Arbeit" className="-mx-4 md:mx-0 touch-pan-y">
-        <CarouselContent className="-ml-1.5">
+      <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Einblicke in unsere Arbeit" className="w-full touch-pan-y">
+        <CarouselContent className="-ml-0.5">
           {images.map((image, index) => (
-            <CarouselItem key={image.alt} className="pl-1.5 basis-[calc(88vw+6px)] md:basis-1/3">
+            <CarouselItem key={image.alt} className="pl-0.5 basis-[calc(88vw+2px)] md:basis-1/4">
               <DialogTrigger asChild>
                 <Button
                   variant="ghost"
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Bild öffnen: ${image.alt}`}
-                  className="block h-auto w-full aspect-[4/3] overflow-hidden rounded-lg p-0"
+                  className="block h-auto w-full aspect-[4/3] overflow-hidden rounded-none p-0"
                 >
                   <img src={image.src} alt={image.alt} loading="lazy" className="h-full w-full object-cover" />
                 </Button>
@@ -34,8 +35,12 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious aria-label="Vorherige Bilder" title="Vorherige Bilder" className="hidden md:flex left-3 h-10 w-10 bg-background shadow-soft" />
-        <CarouselNext aria-label="Nächste Bilder" title="Nächste Bilder" className="hidden md:flex right-3 h-10 w-10 bg-background shadow-soft" />
+        {images.length > 4 && (
+          <>
+            <CarouselPrevious aria-label="Vorherige Bilder" title="Vorherige Bilder" className="hidden md:flex left-3 h-10 w-10 bg-background shadow-soft" />
+            <CarouselNext aria-label="Nächste Bilder" title="Nächste Bilder" className="hidden md:flex right-3 h-10 w-10 bg-background shadow-soft" />
+          </>
+        )}
       </Carousel>
 
       <DialogContent
