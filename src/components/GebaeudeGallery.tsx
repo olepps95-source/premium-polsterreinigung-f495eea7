@@ -6,7 +6,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, Dia
 
 type GalleryImage = { src: string; alt: string };
 
-// Full-bleed row: 4 photos per row on desktop (2px gaps, square corners), one ~88vw photo on mobile.
+// Keep quarter-width desktop photos; center three full slides between two clipped neighbors.
 export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activeImage = activeIndex === null ? undefined : images[activeIndex];
@@ -18,7 +18,7 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <Dialog open={activeIndex !== null} onOpenChange={(open) => { if (!open) setActiveIndex(null); }}>
-      <Carousel opts={{ align: "start", slidesToScroll: 1 }} aria-label="Einblicke in unsere Arbeit" className="w-full touch-pan-y">
+      <Carousel opts={{ align: "start", slidesToScroll: 1, loop: true, containScroll: false, breakpoints: { "(min-width: 768px)": { align: "center", startIndex: 2 } } }} aria-label="Einblicke in unsere Arbeit" className="w-full touch-pan-y">
         <CarouselContent className="-ml-0.5">
           {images.map((image, index) => (
             <CarouselItem key={image.alt} className="pl-0.5 basis-[calc(88vw+2px)] md:basis-1/4">

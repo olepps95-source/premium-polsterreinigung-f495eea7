@@ -16,6 +16,7 @@ import heroImg from "@/assets/gebaeudereinigung/hero_reinwerk.jpg.asset.json";
 import logo from "@/assets/reinwerk-logo.png";
 import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
+import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
 import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
 import "./gebaeudereinigung-cards.css";
 
@@ -45,12 +46,13 @@ const reasons = [
   "Regional in Chemnitz und Umgebung",
 ];
 
-// Gallery: exactly 4 photos shown as one full-bleed row. Each entry is independent – replace `src` (and `alt`) of a single entry with an authentic ReinWerk photo import.
+// Gallery: five independently replaceable photos in the full-bleed carousel.
 const gallery = [
   { src: gebaeudeServices[0].image, alt: "Beispielbild: gereinigtes Wohnzimmer" },
   { src: kuecheImg.url, alt: "Beispielbild: saubere Küche" },
   { src: badImg.url, alt: "Beispielbild: gereinigtes Badezimmer" },
   { src: gebaeudeServices[2].image, alt: "Beispielbild: saubere Büroräume" },
+  { src: unterhaltImg.url, alt: "Beispielbild: gereinigte Oberflächen" },
 ];
 
 const selectCls = "flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
