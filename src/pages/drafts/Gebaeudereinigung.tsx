@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { GebaeudeGallery } from "@/components/GebaeudeGallery";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
@@ -257,11 +258,7 @@ export default function Gebaeudereinigung() {
         <section className="container mx-auto px-4 pb-8 md:pb-16">
           <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-1 md:mb-2">Einblicke in unsere Arbeit</h2>
           <p className="text-[11px] md:text-xs text-muted-foreground mb-3 md:mb-6">Beispielbilder – werden durch eigene ReinWerk-Fotos ersetzt.</p>
-          <div className="flex md:grid md:grid-cols-6 gap-2 md:gap-3 overflow-x-auto snap-x -mx-4 px-4 md:mx-0 md:px-0 pb-1">
-            {gallery.map((g) => (
-              <img key={g.alt} src={g.src} alt={g.alt} loading="lazy" className="w-[23%] min-w-[23%] md:w-full md:min-w-0 snap-start aspect-[4/3] object-cover rounded-lg" />
-            ))}
-          </div>
+          <GebaeudeGallery images={gallery} />
         </section>
 
         {/* Steps */}

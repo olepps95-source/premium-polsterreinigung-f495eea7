@@ -3,3 +3,4 @@
 - Unreleased draft pages live in src/pages/drafts/ and are routed in App.tsx only behind DRAFTS_ENABLED (src/lib/draftAccess.ts: DEV or Lovable preview hostname allowlist, default deny) — the static preview build has DEV=false, so DEV alone hid drafts there; production hosts never match.
 - Every change to the Gebäudereinigung draft must also update docs/gebaeudereinigung-launch-checklist.md — keeps release blockers tracked in one place.
 - Keep draft service-card overlay tokens in its scoped stylesheet — isolates the reference styling from other pages and draft sections.
+- Keep the draft gallery in GebaeudeGallery using the existing carousel and dialog controls — isolates image navigation and accessible lightbox behavior from the test form.
