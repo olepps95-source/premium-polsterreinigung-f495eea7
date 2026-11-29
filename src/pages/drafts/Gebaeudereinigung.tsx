@@ -259,7 +259,67 @@ export default function Gebaeudereinigung() {
           </div>
         </section>
 
-        {/* Shared form – directly below service selection */}
+        {/* Gallery */}
+        <section className="container mx-auto px-4 pb-8 md:pb-16">
+          <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-1 md:mb-2">Einblicke in unsere Arbeit</h2>
+          <p className="text-[11px] md:text-xs text-muted-foreground mb-3 md:mb-6">Beispielbilder – werden durch eigene ReinWerk-Fotos ersetzt.</p>
+          <div className="flex md:grid md:grid-cols-6 gap-2 md:gap-3 overflow-x-auto snap-x -mx-4 px-4 md:mx-0 md:px-0 pb-1">
+            {gallery.map((g) => (
+              <img key={g.alt} src={g.src} alt={g.alt} loading="lazy" className="w-[23%] min-w-[23%] md:w-full md:min-w-0 snap-start aspect-[4/3] object-cover rounded-lg" />
+            ))}
+          </div>
+        </section>
+
+        {/* Steps */}
+        <section className="container mx-auto px-3 md:px-4 py-8 md:py-16">
+          <div className="bg-accent rounded-2xl p-4 py-6 md:p-10">
+            <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-8">So einfach funktioniert's</h2>
+            <ol className="grid grid-cols-3 gap-2 md:gap-4">
+              {steps.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} className="relative flex flex-col items-center text-center">
+                  <div className="relative mb-3">
+                    <div className="h-14 w-14 md:h-16 md:w-16 rounded-full bg-background flex items-center justify-center shadow-[var(--shadow-soft)]">
+                      <Icon className="h-7 w-7 text-primary" strokeWidth={1.6} />
+                    </div>
+                    <span className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">{i + 1}</span>
+                  </div>
+                  {i < steps.length - 1 && <ArrowRight className="absolute top-5 md:top-6 -right-3 md:-right-4 h-5 w-5 md:h-6 md:w-6 text-primary/60" />}
+                  <h3 className="text-sm md:text-base font-bold text-[hsl(var(--gb-navy))] leading-tight mb-1">{title}</h3>
+                  <p className="hidden md:block text-sm text-muted-foreground max-w-xs">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Why + reviews */}
+        <section className="container mx-auto px-4 pb-8 md:pb-16 max-w-5xl grid grid-cols-[1fr_auto] md:grid-cols-[1fr_340px] gap-3 md:gap-10 items-center">
+          <div>
+            <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-3 md:mb-5">Warum ReinWerk?</h2>
+            <ul className="space-y-1.5 md:space-y-3">
+              {reasons.map((r) => (
+                <li key={r} className="flex items-start gap-2 md:gap-3 text-[13px] md:text-base text-[hsl(var(--gb-text))]">
+                  <span className="mt-0.5 h-5 w-5 rounded-full bg-primary flex items-center justify-center shrink-0"><Check className="h-3 w-3 text-primary-foreground" /></span>
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Placeholder: overall rating + review count to be confirmed from the live Google profile before release */}
+          <div className="w-36 md:w-auto rounded-2xl bg-card ring-1 ring-border/60 p-3 md:p-6 shadow-[var(--shadow-medium)]">
+            <div className="flex items-center gap-2 mb-2 md:mb-3">
+              <span className="h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-accent flex items-center justify-center text-base md:text-lg font-extrabold text-primary">G</span>
+              <p className="text-sm md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-tight">Google Bewertungen</p>
+            </div>
+            {/* TODO before release: insert verified overall rating, review count and profile link from the live Google profile here */}
+            <div data-google-review-slot className="rounded-lg border border-dashed border-border bg-accent/40 p-2.5 md:p-4 mb-2 md:mb-3">
+              <p className="text-xs md:text-sm text-[hsl(var(--gb-text))]">Hier wird die tatsächliche Google-Bewertung von ReinWerk eingebunden.</p>
+            </div>
+            <p className="text-[10px] md:text-xs text-muted-foreground border-t border-border pt-2">Platzhalter – es werden keine Bewertungen zu anderen Leistungen als Gebäudereinigung dargestellt.</p>
+          </div>
+        </section>
+
+        {/* Shared form */}
         <section id="anfrage" className="bg-accent py-12 md:py-16 scroll-mt-20">
           <div className="container mx-auto px-4 max-w-2xl">
             <h2 className="text-2xl md:text-3xl font-bold text-[hsl(var(--gb-navy))] text-center mb-2">Unverbindliche Anfrage</h2>
@@ -342,66 +402,6 @@ export default function Gebaeudereinigung() {
               </label>
               <Button type="submit" size="lg">Anfrage senden (Test)</Button>
             </form>
-          </div>
-        </section>
-
-        {/* Steps */}
-        <section className="container mx-auto px-3 md:px-4 py-8 md:py-16">
-          <div className="bg-accent rounded-2xl p-4 py-6 md:p-10">
-            <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-8">So einfach funktioniert's</h2>
-            <ol className="grid grid-cols-3 gap-2 md:gap-4">
-              {steps.map(({ icon: Icon, title, text }, i) => (
-                <li key={title} className="relative flex flex-col items-center text-center">
-                  <div className="relative mb-3">
-                    <div className="h-14 w-14 md:h-16 md:w-16 rounded-full bg-background flex items-center justify-center shadow-[var(--shadow-soft)]">
-                      <Icon className="h-7 w-7 text-primary" strokeWidth={1.6} />
-                    </div>
-                    <span className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">{i + 1}</span>
-                  </div>
-                  {i < steps.length - 1 && <ArrowRight className="absolute top-5 md:top-6 -right-3 md:-right-4 h-5 w-5 md:h-6 md:w-6 text-primary/60" />}
-                  <h3 className="text-sm md:text-base font-bold text-[hsl(var(--gb-navy))] leading-tight mb-1">{title}</h3>
-                  <p className="hidden md:block text-sm text-muted-foreground max-w-xs">{text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Why + reviews */}
-        <section className="container mx-auto px-4 pb-8 md:pb-16 max-w-5xl grid grid-cols-[1fr_auto] md:grid-cols-[1fr_340px] gap-3 md:gap-10 items-center">
-          <div>
-            <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-3 md:mb-5">Warum ReinWerk?</h2>
-            <ul className="space-y-1.5 md:space-y-3">
-              {reasons.map((r) => (
-                <li key={r} className="flex items-start gap-2 md:gap-3 text-[13px] md:text-base text-[hsl(var(--gb-text))]">
-                  <span className="mt-0.5 h-5 w-5 rounded-full bg-primary flex items-center justify-center shrink-0"><Check className="h-3 w-3 text-primary-foreground" /></span>
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* Placeholder: overall rating + review count to be confirmed from the live Google profile before release */}
-          <div className="w-36 md:w-auto rounded-2xl bg-card ring-1 ring-border/60 p-3 md:p-6 shadow-[var(--shadow-medium)]">
-            <div className="flex items-center gap-2 mb-2 md:mb-3">
-              <span className="h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-accent flex items-center justify-center text-base md:text-lg font-extrabold text-primary">G</span>
-              <p className="text-sm md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-tight">Google Bewertungen</p>
-            </div>
-            {/* TODO before release: insert verified overall rating, review count and profile link from the live Google profile here */}
-            <div data-google-review-slot className="rounded-lg border border-dashed border-border bg-accent/40 p-2.5 md:p-4 mb-2 md:mb-3">
-              <p className="text-xs md:text-sm text-[hsl(var(--gb-text))]">Hier wird die tatsächliche Google-Bewertung von ReinWerk eingebunden.</p>
-            </div>
-            <p className="text-[10px] md:text-xs text-muted-foreground border-t border-border pt-2">Platzhalter – es werden keine Bewertungen zu anderen Leistungen als Gebäudereinigung dargestellt.</p>
-          </div>
-        </section>
-
-        {/* Gallery */}
-        <section className="container mx-auto px-4 pb-8 md:pb-16">
-          <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-1 md:mb-2">Einblicke in unsere Arbeit</h2>
-          <p className="text-[11px] md:text-xs text-muted-foreground mb-3 md:mb-6">Beispielbilder – werden durch eigene ReinWerk-Fotos ersetzt.</p>
-          <div className="flex md:grid md:grid-cols-6 gap-2 md:gap-3 overflow-x-auto snap-x -mx-4 px-4 md:mx-0 md:px-0 pb-1">
-            {gallery.map((g) => (
-              <img key={g.alt} src={g.src} alt={g.alt} loading="lazy" className="w-[23%] min-w-[23%] md:w-full md:min-w-0 snap-start aspect-[4/3] object-cover rounded-lg" />
-            ))}
           </div>
         </section>
 
