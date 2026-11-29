@@ -155,7 +155,7 @@ export default function Gebaeudereinigung() {
         </section>
 
         {/* Selectable services with one responsive detail panel */}
-        <section className="py-8 md:py-14">
+        <section className="gebaeude-services-section pt-6 pb-8 md:pt-10 md:pb-12">
           <div className="container mx-auto px-4 max-w-6xl">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-10">Unsere Reinigungsleistungen</h2>
             <div className="grid md:grid-cols-3 gap-3 md:gap-4">
@@ -184,64 +184,70 @@ export default function Gebaeudereinigung() {
                     </Button>
 
                     {isSelected && (
-                      <div id="reinigungsleistung-details" className="md:col-span-3 md:row-start-2 bg-background py-3 md:py-6">
-                        <div className="grid md:grid-cols-[1.35fr_1fr] gap-6 md:gap-10 items-start">
-                          <div>
-                            {selectedDetail.intro && <p className="text-base font-semibold text-[hsl(var(--gb-navy))] mb-4">{selectedDetail.intro}</p>}
+                      <div id="reinigungsleistung-details" className="md:col-span-3 md:row-start-2 mt-3 md:mt-4">
+                        <div className="bg-background rounded-2xl p-5 md:p-8 shadow-soft">
+                          <div className="grid gap-5 md:grid-cols-[1.35fr_1fr] md:gap-10 items-start">
+                            <div className="order-1 md:col-start-1 md:row-start-1">
+                              <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-2">{selectedDetail.title}</h3>
 
-                            {selectedDetail.typicalServices && (
-                              <>
-                                <h4 className="font-bold text-[hsl(var(--gb-navy))] mb-3">Typische Leistungen:</h4>
-                                <ul className="space-y-2.5">
-                                  {selectedDetail.typicalServices.map((item) => (
-                                    <li key={item} className="flex items-start gap-2.5 text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed">
-                                      <Check className="h-5 w-5 mt-0.5 shrink-0 text-primary" />
-                                      <span>{item}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </>
-                            )}
+                              {selectedDetail.intro && <p className="text-base font-semibold text-[hsl(var(--gb-navy))] mb-4">{selectedDetail.intro}</p>}
 
-                            {selectedDetail.subsections && (
-                              <div role="radiogroup" aria-label="Grund- oder Umzugsreinigung auswählen" className="grid sm:grid-cols-2 gap-5">
-                                {selectedDetail.subsections.map((subsection) => (
-                                  <label key={subsection.title} className="cursor-pointer border-t border-border pt-4">
-                                    <span className="flex items-center gap-2 mb-1.5">
-                                      <input
-                                        type="radio"
-                                        name="grundService"
-                                        value={subsection.title}
-                                        checked={grundService === subsection.title}
-                                        onChange={() => setGrundService(subsection.title)}
-                                        className="h-4 w-4 accent-[hsl(var(--primary))]"
-                                      />
-                                      <span className="font-bold text-[hsl(var(--gb-navy))]">{subsection.title}</span>
-                                    </span>
-                                    <span className="block text-sm text-[hsl(var(--gb-text))] leading-relaxed">{subsection.text}</span>
-                                  </label>
-                                ))}
-                              </div>
-                            )}
-
-                            {selectedDetail.separateAgreement && <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed mt-4">{selectedDetail.separateAgreement}</p>}
-                            <p className="text-sm font-medium text-[hsl(var(--gb-navy))] mt-5">Den genauen Umfang halten wir im Angebot fest.</p>
-                          </div>
-
-                          <aside className="rounded-xl bg-accent p-5 md:p-6 flex flex-col items-start">
-                            <h4 className="text-xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-2">{selectedDetail.quote.title}</h4>
-                            <p className="text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed mb-5">{selectedDetail.quote.text}</p>
-                            <Button
-                              className="w-full sm:w-auto rounded-xl font-semibold"
-                              onClick={() => goToForm(
-                                selectedDetail.id === "grund-umzug" ? grundService : selectedDetail.title,
-                                selectedDetail.id === "buero-gewerbe" ? "gewerbe" : "privat",
+                              {selectedDetail.typicalServices && (
+                                <>
+                                  <h4 className="font-bold text-[hsl(var(--gb-navy))] mb-3">Typische Leistungen:</h4>
+                                  <ul className="space-y-2.5">
+                                    {selectedDetail.typicalServices.map((item) => (
+                                      <li key={item} className="flex items-start gap-2.5 text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed">
+                                        <Check className="h-5 w-5 mt-0.5 shrink-0 text-primary" />
+                                        <span>{item}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </>
                               )}
-                            >
-                              Angebot anfragen <ArrowRight className="ml-1 h-4 w-4" />
-                            </Button>
-                            {selectedDetail.quote.hint && <p className="text-xs md:text-sm text-[hsl(var(--gb-text))] leading-relaxed mt-3">{selectedDetail.quote.hint}</p>}
-                          </aside>
+
+                              {selectedDetail.subsections && (
+                                <div role="radiogroup" aria-label="Grund- oder Umzugsreinigung auswählen" className="grid sm:grid-cols-2 gap-5">
+                                  {selectedDetail.subsections.map((subsection) => (
+                                    <label key={subsection.title} className="cursor-pointer border-t border-border pt-4">
+                                      <span className="flex items-center gap-2 mb-1.5">
+                                        <input
+                                          type="radio"
+                                          name="grundService"
+                                          value={subsection.title}
+                                          checked={grundService === subsection.title}
+                                          onChange={() => setGrundService(subsection.title)}
+                                          className="h-4 w-4 accent-[hsl(var(--primary))]"
+                                        />
+                                        <span className="font-bold text-[hsl(var(--gb-navy))]">{subsection.title}</span>
+                                      </span>
+                                      <span className="block text-sm text-[hsl(var(--gb-text))] leading-relaxed">{subsection.text}</span>
+                                    </label>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+
+                            <aside className="order-2 flex flex-col items-start border-t border-border/70 pt-5 md:col-start-2 md:row-start-1 md:row-span-2 md:border-t-0 md:border-l md:border-border/70 md:pt-0 md:pl-8">
+                              <h4 className="text-xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-2">{selectedDetail.quote.title}</h4>
+                              <p className="text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed mb-5">{selectedDetail.quote.text}</p>
+                              <Button
+                                className="w-full sm:w-auto rounded-xl font-semibold"
+                                onClick={() => goToForm(
+                                  selectedDetail.id === "grund-umzug" ? grundService : selectedDetail.title,
+                                  selectedDetail.id === "buero-gewerbe" ? "gewerbe" : "privat",
+                                )}
+                              >
+                                Angebot anfragen <ArrowRight className="ml-1 h-4 w-4" />
+                              </Button>
+                              {selectedDetail.quote.hint && <p className="text-xs md:text-sm text-[hsl(var(--gb-text))] leading-relaxed mt-3">{selectedDetail.quote.hint}</p>}
+                            </aside>
+
+                            <div className="order-3 mt-5 space-y-3 md:col-start-1 md:row-start-2 md:mt-6">
+                              {selectedDetail.separateAgreement && <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{selectedDetail.separateAgreement}</p>}
+                              <p className="text-sm font-medium text-[hsl(var(--gb-navy))]">Den genauen Umfang halten wir im Angebot fest.</p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     )}

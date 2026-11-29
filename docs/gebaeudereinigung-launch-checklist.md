@@ -2,7 +2,7 @@
 
 Status: **unveröffentlichter Entwurf**. Diese Datei bei jeder Änderung an der Entwurfsseite aktualisieren.
 
-Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeudereinigung.ts`, `src/lib/draftAccess.ts`, `src/App.tsx`, `src/assets/gebaeudereinigung/`.
+Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/gebaeudereinigung-cards.css`, `src/lib/gebaeudereinigung.ts`, `src/lib/draftAccess.ts`, `src/App.tsx`, `src/assets/gebaeudereinigung/`.
 
 ## 1. Aktuelle temporäre Einschränkungen (vor Launch aufheben)
 
@@ -67,6 +67,8 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 - [ ] Mobil/Desktop prüfen, Build fehlerfrei, Security-Scan, dann ausdrücklich freigegebene Veröffentlichung.
 
 ## Änderungsprotokoll
+- 2026-11-29: Leistungsbereich nur optisch neu gefasst: eigener sehr heller hellblauer Hintergrund (#F3F9FD) über die volle Abschnittsbreite, kleinere Abstände vor der Überschrift (Desktop 40px, Mobil 24px) und zwischen Karten und Details (12/16px). Leistungsliste und Anfrageblock in einer weißen Panel-Fläche mit 16px Rundung und weichem Schatten vereint; Desktop links Dienstname plus Liste, rechts Preis-Erklärung mit „Angebot anfragen“, Mobil folgt der Anfrageblock direkt auf die Liste. Karten, Auswahllogik, Formularvorwahl, andere Abschnitte, noindex/nofollow und Testmodus unverändert. Keine Veröffentlichung.
+- Prüfung: Desktop 1280px – Abschnittshintergrund rgb(243,249,253), weißes Panel (255,255,255) mit 16px Rundung und weichem Schatten, Liste links (x=112) und Preisblock rechts (x=735,6) innerhalb derselben Fläche, Karten unverändert 180px hoch mit 22px Rundung und blauer „Details ansehen →“-Plakette; Mobil 390px – Anfrageblock beginnt 20px nach Listenende, ergänzende Fußnote danach, kein horizontaler Überlauf. Klick auf „Grund- & Umzugsreinigung“ wählt korrekt um, „Angebot anfragen“ scrollt zum Testformular (Oberkante 80px) mit vorausgewählter Leistung; Testversand unverändert ohne POST. Build und Zugriffstests erfolgreich.
 - 2026-11-29: Vollbreite Galerie auf fünf Beispielbilder erweitert (Oberflächenfoto wiederverwendet). Bestehende Bildmaße, 2px Abstände und eckige Ecken erhalten; Desktop zentriert drei vollständige Bilder zwischen zwei angeschnittenen Nachbarn, sichtbare Vor-/Zurück-Pfeile und manuelles Karussell ohne automatische Bewegung. Mobil weiterhin 88vw-Wischgalerie; Lightbox, Titel, Untertitel, andere Abschnitte, Testmodus und Entwurfssperren unverändert. Keine Veröffentlichung.
 - Prüfung: Desktop 1280px und 1023px – drei vollständige Bilder plus zwei angeschnittene Nachbarn, bisherige Bildmaße unverändert (318,5×238,9px bzw. 254,25×190,7px), beide Pfeile bedienbar. Mobil 390px – 343,2px Bildbreite, echter Touch-Swipe erfolgreich. Lightbox inklusive Bildwechsel/Schließen auf allen drei Größen geprüft; kein Seitenüberlauf. Vorhandene Fotos für den lokalen Browser-Test unverändert aus der gehosteten Vorschau geladen. Zugriffstests bestanden, Build erfolgreich.
 - 2026-11-29: Galerie „Einblicke in unsere Arbeit“ als manuelles Bildkarussell mit 6px Abstand, drei Bildern auf Desktop, 88vw-Bildern mobil und Touch-Wischen umgesetzt. Bestehende Bilder öffnen eine bildschirmfüllende Lightbox mit Vor/Zurück, Tastaturpfeilen und Schließen/Escape; keine automatische Wiedergabe. Bildquellen, Überschrift, andere Abschnitte und Entwurfssperren unverändert. Keine Veröffentlichung.

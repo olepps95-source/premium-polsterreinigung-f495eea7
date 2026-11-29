@@ -5,3 +5,8 @@
 .gebaeude-service-card-overlay {
   background: var(--gb-service-card-overlay);
 }
+
+/* Light-blue backdrop for the whole service-selection section on the draft page. */
+.gebaeude-services-section {
+  background-color: #F3F9FD;
+}

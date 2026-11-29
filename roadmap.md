@@ -1,4 +1,5 @@
 
+- [x] Gebäudereinigung: Leistungsbereich mit hellblauem Hintergrund und weißer Panel-Fläche prüfen
 - [x] Gebäudereinigung: fünf Bilder mit drei zentrierten Desktopbildern, angeschnittenen Nachbarn und manueller Navigation prüfen
 - [x] Gebäudereinigung: horizontale Galerie und Vollbild-Lightbox auf Desktop/Mobil prüfen
 - [x] Gebäudereinigung: mobile Hero-Vorteile über CTAs anordnen und unveränderte Text-/Desktoppositionen prüfen
