@@ -18,6 +18,7 @@ import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
 import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
+import "./gebaeudereinigung-cards.css";
 
 // Same direct WhatsApp link as the homepage; no tracking on this draft.
 const WHATSAPP_URL = "https://wa.me/491636986317";
@@ -28,12 +29,6 @@ const benefits = [
   { icon: CalendarDays, label: "Flexible Termine" },
   { icon: ShieldCheck, label: "Gründlich & schonend" },
 ];
-
-const serviceIcons = {
-  "wohnung-haus": Home,
-  "grund-umzug": Sparkles,
-  "buero-gewerbe": Building2,
-} as const;
 
 const steps = [
   { icon: FileText, title: "Anfrage senden", text: "Teilen Sie uns mit, welche Reinigung Sie benötigen." },
@@ -164,31 +159,30 @@ export default function Gebaeudereinigung() {
         <section className="py-8 md:py-14">
           <div className="container mx-auto px-4 max-w-6xl">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-10">Unsere Reinigungsleistungen</h2>
-            <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+            <div className="grid md:grid-cols-3 gap-3 md:gap-4">
               {gebaeudeServices.map((s) => {
-                const Icon = serviceIcons[s.id];
                 const isSelected = selectedService === s.id;
                 return (
                   <Fragment key={s.id}>
-                    <button
+                    <Button
+                      variant="ghost"
                       type="button"
                       aria-controls="reinigungsleistung-details"
                       aria-expanded={isSelected}
                       aria-pressed={isSelected}
                       onClick={() => setSelectedService(s.id)}
-                      className={`group h-full md:row-start-1 text-left bg-card rounded-xl overflow-hidden border-2 flex flex-col transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${isSelected ? "border-primary shadow-[0_10px_25px_-14px_hsl(var(--primary)/0.55)]" : "border-border/60 shadow-[0_2px_10px_-4px_hsl(var(--gb-navy)/0.15)] hover:shadow-[0_14px_30px_-12px_hsl(var(--gb-navy)/0.28)]"}`}
+                      className={`gebaeude-service-card relative w-full h-[180px] md:row-start-1 block p-0 text-left whitespace-normal bg-transparent hover:bg-transparent rounded-[22px] overflow-hidden shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${isSelected ? "ring-2 ring-primary" : ""}`}
                     >
-                      <div className="overflow-hidden">
-                        <img src={s.image} alt={s.alt} loading="lazy" className="w-full aspect-[2/1] object-cover" />
+                      <img src={s.image} alt={s.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[80%_25%]" />
+                      <div className="gebaeude-service-card-overlay absolute inset-0" aria-hidden="true" />
+                      <div className="absolute top-0 left-0 right-[25%] pl-[18px] pr-[12px] pt-[12px]">
+                        <h3 className="text-[20px] font-bold tracking-normal text-primary-foreground leading-tight">{s.title}</h3>
+                        <p className="text-[13px] font-normal text-primary-foreground/90 mt-[7px] leading-snug">{s.description}</p>
                       </div>
-                      <div className="p-4 md:p-5 flex flex-col flex-1">
-                        <div className="flex items-center gap-2.5 mb-2">
-                          <Icon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.6} />
-                          <h3 className="text-base md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-snug">{s.title}</h3>
-                        </div>
-                        <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{s.description}</p>
+                      <div className="absolute bottom-0 left-0 bg-primary text-primary-foreground font-bold text-[15px] px-[14px] py-[7px] rounded-tr-[16px] whitespace-nowrap">
+                        Details ansehen →
                       </div>
-                    </button>
+                    </Button>
 
                     {isSelected && (
                       <div id="reinigungsleistung-details" className="md:col-span-3 md:row-start-2 bg-background py-3 md:py-6">

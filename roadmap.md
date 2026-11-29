@@ -1,4 +1,5 @@
 
+- [x] Gebäudereinigung: drei Bildkarten nach Fenster-Vorlage gestalten und Auswahl/Formular auf Desktop/Mobil prüfen
 - [x] Fensterreinigung: Originalabschnitte anhand der Historie wiederherstellen und vier Fensterseiten auf Desktop/Mobil prüfen
 - [ ] Datenschutz-Ergänzung veröffentlichen (vom Nutzer abgelehnt, wartet)
 - [x] Gebäudereinigung: dynamische Leistungsauswahl und verschobenes Testformular umsetzen

@@ -67,6 +67,8 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 - [ ] Mobil/Desktop prüfen, Build fehlerfrei, Security-Scan, dann ausdrücklich freigegebene Veröffentlichung.
 
 ## Änderungsprotokoll
+- 2026-11-29: Drei auswählbare Leistungskarten an die Bildkarten der Fensterreinigung angeglichen: 180px Höhe, 22px Rundung, vollflächige vorhandene Fotos, identischer dunkler Verlauf, helle Texte oben links und blaue „Details ansehen →“-Kennzeichnung unten links. Desktop drei Karten nebeneinander, mobil gestapelt; aktiver Auswahlrahmen, dynamisches Detailpanel, Formularvorwahl und alle Entwurfssperren unverändert. Keine Veröffentlichung.
+- Prüfung dieser Kartenänderung: Desktop 1280px sowie Mobil 393px/320px; Auswahl per Klick/Tastatur, getrennte Umzugsreinigung, Formularvorwahl und Testversand ohne POST erfolgreich. Bestehende Fotos aus der gehosteten Vorschau abgerufen und ausschließlich im lokalen Browser-Test bereitgestellt, da der lokale Server die Asset-Pfade nicht bedient; Projekt-Bildquellen unverändert. Zugriffstests und Build erfolgreich.
 - 2026-11-28: Checkliste angelegt. Zugriff über Host-Allowlist (`draftAccess.ts`) statt nur DEV, damit Preview zuverlässig funktioniert.
 - 2026-11-28: Ursache der sporadischen 404 in der Vorschau: gebaute Vorschau hat DEV=false; Host-Allowlist ergänzt um Entwurfs-Vorschauen `id-preview-N--`. Schutz, noindex/nofollow und Testmodus unverändert.
 - 2026-11-28: Allowlist um `preview--*.lovable.app` erweitert. Gehostete Vorschau erfordert Lovable-Login und konnte nicht automatisiert geprüft werden; lokale Reload-Tests OK.

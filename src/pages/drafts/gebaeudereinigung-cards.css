@@ -1,0 +1,7 @@
+.gebaeude-service-card {
+  --gb-service-card-overlay: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.55) 20%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0.2) 58%, transparent 75%);
+}
+
+.gebaeude-service-card-overlay {
+  background: var(--gb-service-card-overlay);
+}
