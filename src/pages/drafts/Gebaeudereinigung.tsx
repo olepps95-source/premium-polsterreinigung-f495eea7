@@ -2,12 +2,11 @@
 import { useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
-  Home, Building2, MessageCircle, CalendarDays, ShieldCheck, ArrowRight, Sparkles, Check, Plus, Minus, Calendar, Brush, Droplets, Package, FileText,
+  Home, Building2, MessageCircle, CalendarDays, ShieldCheck, ArrowRight, Sparkles, Check, Plus, Minus, Calendar, FileText,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +14,10 @@ import { toast } from "sonner";
 import heroImg from "@/assets/gebaeudereinigung/hero_reinwerk.jpg.asset.json";
 import logo from "@/assets/reinwerk-logo.png";
 import fensterImg from "@/assets/fenster-hero.jpg";
-import { gebaeudeServices, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, type GebaeudeService } from "@/lib/gebaeudereinigung";
+import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
+import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
+import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
+import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs } from "@/lib/gebaeudereinigung";
 
 // Same direct WhatsApp link as the homepage; no tracking on this draft.
 const WHATSAPP_URL = "https://wa.me/491636986317";
@@ -27,9 +29,11 @@ const benefits = [
   { icon: ShieldCheck, label: "Gründlich & schonend" },
 ];
 
-const serviceIcons: Record<string, typeof Home> = {
-  wohnung: Home, buero: Building2, grund: Sparkles, unterhalt: Brush, badkueche: Droplets, umzug: Package,
-};
+const serviceIcons = {
+  "wohnung-haus": Home,
+  "grund-umzug": Sparkles,
+  "buero-gewerbe": Building2,
+} as const;
 
 const steps = [
   { icon: FileText, title: "Anfrage senden", text: "Teilen Sie uns mit, welche Reinigung Sie benötigen." },
@@ -47,27 +51,45 @@ const reasons = [
   "Regional in Chemnitz und Umgebung",
 ];
 
+const serviceConditions = [
+  {
+    title: "Enthaltene Leistungen",
+    text: "Die beschriebenen Tätigkeiten zeigen mögliche Bestandteile der jeweiligen Reinigung. Welche Leistungen tatsächlich enthalten sind, halten wir nach individueller Abstimmung im Angebot fest.",
+  },
+  {
+    title: "Separat vereinbarte Zusatzarbeiten",
+    text: "Zusätzliche Arbeiten wie die Innenreinigung von Schränken oder Geräten, Fensterreinigung oder besondere Sonderreinigungen sind nicht automatisch enthalten und werden gesondert abgesprochen.",
+  },
+  {
+    title: "Faktoren für den Preis",
+    text: "Der Preis richtet sich unter anderem nach Fläche und Zimmerzahl, Zustand und Verschmutzungsgrad, Leistungsumfang, Reinigungshäufigkeit sowie den örtlichen Gegebenheiten.",
+  },
+];
+
 // Gallery: each entry is independent – replace `src` (and `alt`) of a single entry with an authentic ReinWerk photo import.
 const gallery = [
   { src: gebaeudeServices[0].image, alt: "Beispielbild: gereinigtes Wohnzimmer" },
-  { src: gebaeudeServices[2].image, alt: "Beispielbild: saubere Küche" },
-  { src: gebaeudeServices[4].image, alt: "Beispielbild: gereinigtes Badezimmer" },
-  { src: gebaeudeServices[1].image, alt: "Beispielbild: saubere Büroräume" },
-  { src: gebaeudeServices[3].image, alt: "Beispielbild: gereinigte Oberflächen" },
+  { src: kuecheImg.url, alt: "Beispielbild: saubere Küche" },
+  { src: badImg.url, alt: "Beispielbild: gereinigtes Badezimmer" },
+  { src: gebaeudeServices[2].image, alt: "Beispielbild: saubere Büroräume" },
+  { src: unterhaltImg.url, alt: "Beispielbild: gereinigte Oberflächen" },
   { src: fensterImg, alt: "Beispielbild: Fensterreinigung" },
 ];
 
 const selectCls = "flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const labelCls = "grid gap-1.5 text-sm font-medium text-[hsl(var(--gb-navy))]";
 
 export default function Gebaeudereinigung() {
-  const [active, setActive] = useState<GebaeudeService | null>(null);
   const [customerType, setCustomerType] = useState<"privat" | "gewerbe">("privat");
   const [service, setService] = useState("");
+
+  const goToService = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const goToForm = (serviceTitle?: string, type?: "privat" | "gewerbe") => {
     if (serviceTitle) setService(serviceTitle);
     if (type) setCustomerType(type);
-    setActive(null);
     setTimeout(() => document.getElementById("anfrage")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   };
 
@@ -153,37 +175,89 @@ export default function Gebaeudereinigung() {
         <section className="py-8 md:py-14">
           <div className="container mx-auto px-4">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-10">Unsere Reinigungsleistungen</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+            <div className="grid md:grid-cols-3 gap-4 md:gap-6">
               {gebaeudeServices.map((s) => {
-                const Icon = serviceIcons[s.id] ?? Sparkles;
+                const Icon = serviceIcons[s.id];
                 return (
-                <button key={s.id} type="button" onClick={() => setActive(s)} className="group h-full text-left bg-card rounded-xl overflow-hidden shadow-[0_2px_10px_-4px_hsl(var(--gb-navy)/0.15)] ring-1 ring-border/60 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-12px_hsl(var(--gb-navy)/0.28)] hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
-                  <div className="overflow-hidden"><img src={s.image} alt={s.alt} loading="lazy" className="w-full aspect-[16/9] lg:aspect-[2.3/1] object-cover transition-transform duration-500 group-hover:scale-105" /></div>
-                  <div className="flex items-center gap-2.5 p-3 md:p-4 flex-1">
-                    <Icon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.6} />
-                    <h3 className="text-[13px] md:text-base font-bold text-[hsl(var(--gb-navy))] flex-1 leading-snug">{s.title}</h3>
-                    <span className="h-7 w-7 shrink-0 rounded-full border border-primary/40 flex items-center justify-center transition-colors group-hover:bg-primary group-hover:border-primary"><ArrowRight className="h-3.5 w-3.5 text-primary transition-colors group-hover:text-primary-foreground" /></span>
-                  </div>
-                </button>
-              );})}
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-controls={s.id}
+                    onClick={() => goToService(s.id)}
+                    className="group h-full text-left bg-card rounded-xl overflow-hidden shadow-[0_2px_10px_-4px_hsl(var(--gb-navy)/0.15)] ring-1 ring-border/60 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-12px_hsl(var(--gb-navy)/0.28)] hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]"
+                  >
+                    <div className="overflow-hidden">
+                      <img src={s.image} alt={s.alt} loading="lazy" className="w-full aspect-[16/9] object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div className="p-4 md:p-5 flex flex-col flex-1">
+                      <div className="flex items-center gap-2.5 mb-2">
+                        <Icon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.6} />
+                        <h3 className="text-base md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-snug">{s.title}</h3>
+                      </div>
+                      <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed mb-4">{s.description}</p>
+                      <span className="mt-auto flex items-center gap-2 text-sm font-semibold text-primary">
+                        Details ansehen
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
-          <DialogContent className="max-w-md">
-            {active && (
-              <>
-                <img src={active.image} alt={active.alt} className="w-full aspect-[16/9] object-cover rounded-lg" />
-                <DialogHeader>
-                  <DialogTitle>{active.title}</DialogTitle>
-                  <DialogDescription>{active.description}</DialogDescription>
-                </DialogHeader>
-                <Button onClick={() => goToForm(active.title)}>Angebot für diese Leistung anfragen</Button>
-              </>
-            )}
-          </DialogContent>
-        </Dialog>
+        {/* Detailed service sections */}
+        <section aria-label="Details zu den Reinigungsleistungen" className="pb-8 md:pb-16">
+          <div className="container mx-auto px-4 max-w-6xl space-y-5 md:space-y-8">
+            {gebaeudeServiceDetails.map((detail) => {
+              const Icon = serviceIcons[detail.id];
+              return (
+                <article key={detail.id} id={detail.id} className="scroll-mt-24 rounded-2xl bg-card ring-1 ring-border/60 shadow-[0_6px_20px_-12px_hsl(var(--gb-navy)/0.25)] p-5 md:p-8">
+                  <div className="flex items-start gap-3 mb-3">
+                    <span className="h-11 w-11 rounded-full bg-accent flex items-center justify-center shrink-0">
+                      <Icon className="h-5 w-5 text-primary" strokeWidth={1.8} />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">Leistungsdetails</p>
+                      <h3 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))]">{detail.title}</h3>
+                    </div>
+                  </div>
+                  <p className="text-sm md:text-base text-[hsl(var(--gb-text))] leading-relaxed mb-5 max-w-4xl">{detail.intro}</p>
+                  <p className="text-sm font-semibold text-[hsl(var(--gb-navy))] mb-2">Möglicher Leistungsumfang</p>
+                  <div className={`grid gap-3 ${detail.groups.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+                    {detail.groups.map((group) => (
+                      <div key={group.title} className="rounded-xl bg-accent/60 p-4">
+                        <h4 className="font-bold text-[hsl(var(--gb-navy))] mb-1.5">{group.title}</h4>
+                        <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{group.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <Button
+                    className="mt-5 w-full sm:w-auto rounded-xl font-semibold"
+                    onClick={() => goToForm(detail.title, detail.id === "buero-gewerbe" ? "gewerbe" : "privat")}
+                  >
+                    Angebot anfragen <ArrowRight className="ml-1 h-4 w-4" />
+                  </Button>
+                </article>
+              );
+            })}
+
+            <div className="rounded-2xl border border-border bg-accent/40 p-5 md:p-8">
+              <h3 className="text-xl md:text-2xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-4">Leistungsumfang, Zusatzarbeiten &amp; Preise</h3>
+              <div className="grid md:grid-cols-3 gap-5">
+                {serviceConditions.map((condition) => (
+                  <div key={condition.title}>
+                    <h4 className="flex items-start gap-2 font-bold text-[hsl(var(--gb-navy))] mb-1.5">
+                      <Check className="h-5 w-5 shrink-0 text-primary" />{condition.title}
+                    </h4>
+                    <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{condition.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Privat / Gewerbe */}
         <section className="pb-8 md:pb-16">
@@ -252,7 +326,7 @@ export default function Gebaeudereinigung() {
             </div>
             {/* TODO before release: insert verified overall rating, review count and profile link from the live Google profile here */}
             <div data-google-review-slot className="rounded-lg border border-dashed border-border bg-accent/40 p-2.5 md:p-4 mb-2 md:mb-3">
-              <p className={"text-xs md:text-sm " + "text-[hsl(var(--gb-text))]"}>Hier wird die tatsächliche Google-Bewertung von ReinWerk eingebunden.</p>
+              <p className="text-xs md:text-sm text-[hsl(var(--gb-text))]">Hier wird die tatsächliche Google-Bewertung von ReinWerk eingebunden.</p>
             </div>
             <p className="text-[10px] md:text-xs text-muted-foreground border-t border-border pt-2">Platzhalter – es werden keine Bewertungen zu anderen Leistungen als Gebäudereinigung dargestellt.</p>
           </div>
@@ -314,28 +388,62 @@ export default function Gebaeudereinigung() {
                   </label>
                 ))}
               </fieldset>
-              <Input name="name" required placeholder="Vor- und Nachname *" />
-              {customerType === "gewerbe" && <Input name="firma" placeholder="Firmenname" />}
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Input name="telefon" type="tel" required placeholder="Telefonnummer *" />
-                <Input name="email" type="email" placeholder="E-Mail-Adresse" />
-              </div>
-              <Input name="ort" placeholder="Postleitzahl und Ort" />
-              <select name="leistung" value={service} onChange={(e) => setService(e.target.value)} className={selectCls} aria-label="Gewünschte Reinigungsleistung">
-                <option value="">Gewünschte Reinigungsleistung</option>
-                {gebaeudeFormServices.map((s) => <option key={s}>{s}</option>)}
-              </select>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Input name="flaeche" type="number" min={0} placeholder="Ungefähre Fläche in m²" />
-                <select name="haeufigkeit" defaultValue="" className={selectCls} aria-label="Reinigungshäufigkeit">
-                  <option value="">Reinigungshäufigkeit</option>
-                  {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
+
+              <label className={labelCls}>Gewünschte Reinigungsleistung *
+                <select name="leistung" required value={service} onChange={(e) => setService(e.target.value)} className={selectCls}>
+                  <option value="" disabled>Bitte auswählen</option>
+                  {gebaeudeFormServices.map((s) => <option key={s}>{s}</option>)}
                 </select>
-              </div>
-              <label className="text-sm text-muted-foreground grid gap-1">Gewünschter Termin
-                <Input name="termin" type="date" />
               </label>
-              <Textarea name="nachricht" rows={4} placeholder="Nachricht" />
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className={labelCls}>Postleitzahl
+                  <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
+                </label>
+                <label className={labelCls}>Ort
+                  <Input name="ort" autoComplete="address-level2" placeholder="z. B. Chemnitz" />
+                </label>
+              </div>
+
+              <label className={labelCls}>Ungefähre Fläche in m²
+                <Input name="flaeche" type="number" min={0} inputMode="decimal" placeholder="z. B. 80" />
+              </label>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className={labelCls}>Reinigungshäufigkeit (optional)
+                  <select name="haeufigkeit" defaultValue="" className={selectCls}>
+                    <option value="">Bitte auswählen</option>
+                    {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
+                  </select>
+                </label>
+                <label className={labelCls}>Wunschtermin (optional)
+                  <Input name="termin" type="date" />
+                </label>
+              </div>
+
+              <div className="border-t border-border pt-4 grid gap-4">
+                <h3 className="text-base font-bold text-[hsl(var(--gb-navy))]">Ihre Kontaktdaten</h3>
+                <label className={labelCls}>Vor- und Nachname *
+                  <Input name="name" required autoComplete="name" placeholder="Vor- und Nachname" />
+                </label>
+                {customerType === "gewerbe" && (
+                  <label className={labelCls}>Firmenname
+                    <Input name="firma" autoComplete="organization" placeholder="Firmenname" />
+                  </label>
+                )}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <label className={labelCls}>Telefonnummer *
+                    <Input name="telefon" type="tel" required autoComplete="tel" placeholder="Telefonnummer" />
+                  </label>
+                  <label className={labelCls}>E-Mail-Adresse
+                    <Input name="email" type="email" autoComplete="email" placeholder="E-Mail-Adresse" />
+                  </label>
+                </div>
+              </div>
+
+              <label className={labelCls}>Nachricht
+                <Textarea name="nachricht" rows={4} placeholder="Weitere Details zu Ihrer Anfrage" />
+              </label>
               <label className="flex items-start gap-2 text-xs text-muted-foreground">
                 <input type="checkbox" name="datenschutz" required className="mt-0.5" />
                 <span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zu. *</span>

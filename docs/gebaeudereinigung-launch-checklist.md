@@ -18,14 +18,14 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 | Hinweis „Testmodus: Es werden keine Anfragen versendet.“ und Button „Anfrage senden (Test)“ | Formularbereich |
 | Google-Bewertungskarte ist Platzhalter (keine Sterne/Zahlen) | Abschnitt „Google Bewertungen“ |
 | Hero-Foto ist ein echtes ReinWerk-Foto; Leistungs- und Galeriebilder sind weiterhin generierte Beispielbilder | `src/assets/gebaeudereinigung/` |
-| `plannedPath`-Unterseiten (/wohnungsreinigung, /bueroreinigung …) existieren nicht und dürfen nicht verlinkt sein | `src/lib/gebaeudereinigung.ts` |
+| Drei Leistungskarten führen nur zu Detailabschnitten auf derselben Seite; es existieren keine zusätzlichen Leistungs-Unterseiten | `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeudereinigung.ts` |
 | Nicht in Sitemap, Navigation, Header, Footer oder internen Links | – |
 | Kein JSON-LD (Service/Breadcrumb/FAQ) | – |
 
 ## 2. Freigabe-Schritte
 
 ### Inhalte
-- [ ] Texte, Leistungen, FAQ final vom Betreiber bestätigen (keine unbelegten Versprechen).
+- [ ] Drei Leistungsbereiche, Detailtexte, mögliche Leistungsumfänge, Zusatzarbeiten, Preisfaktoren und FAQ final vom Betreiber bestätigen (keine unbelegten Preise oder Garantien).
 - [ ] Beispielbilder durch echte Fotos ersetzen (oder ausdrücklich freigeben); Alt-Texte prüfen.
 - [ ] Google-Bewertungskarte: nur echte, bestätigte Bewertung bzw. Link zum Google-Profil; keine erfundenen Sterne/Zahlen.
 - [ ] Entwurfsbanner, Testmodus-Hinweis und „(Test)“ im Button entfernen.
@@ -37,7 +37,8 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 - [ ] Direktaufruf + Neuladen auf reinwerk-service.de prüfen (kein 404).
 
 ### Formular & Integrationen
-- [ ] Ziel-Webhook festlegen (Make.com → Telegram) analog zu bestehenden Formularen; Payload-Felder (Name, Telefon/E-Mail, Leistung, Häufigkeit, Ort, Nachricht, Quelle „gebaeudereinigung“) mit Make-Szenario abstimmen.
+- [ ] Ziel-Webhook festlegen (Make.com → Telegram) analog zu bestehenden Formularen; Payload-Felder (Kundentyp, ggf. Firma, Leistung, Postleitzahl, Ort, ungefähre Fläche, optionale Häufigkeit, optionaler Wunschtermin, Name, Telefon, E-Mail, Nachricht, Quelle „gebaeudereinigung“) mit Make-Szenario abstimmen.
+- [ ] Automatische Leistungsauswahl aus allen drei Detailabschnitten auch mit produktivem Versand prüfen.
 - [ ] Erfolgs-/Fehler-Toasts wie auf bestehenden Seiten; Conversion nur bei Erfolg.
 - [ ] Testanfrage end-to-end bis Telegram prüfen.
 - [ ] WhatsApp-/Telefon-CTAs: bestehenden Link/Nummer unverändert verwenden.
@@ -57,7 +58,7 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 ### Navigation & interne Links
 - [ ] Platzierung in Navigation/Mobilmenü/Footer mit Betreiber abstimmen und einfügen.
 - [ ] Interne Links von passenden Seiten (z. B. Startseite, Gewerbe) ergänzen.
-- [ ] Keine Links auf noch nicht existierende `plannedPath`-Seiten.
+- [ ] Keine Links auf nicht existierende Leistungs-Unterseiten setzen.
 
 ### Rechtliches
 - [ ] Datenschutzerklärung deckt Formular/Empfänger ab (Make.com, Telegram).
@@ -73,3 +74,4 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeuder
 - 2026-11-28: Hero im Stil der Startseite neu gestaltet: Vollbild-Foto mit dunklem Verlauf, transparenter Header, weiße H1 mit „für Privat & Gewerbe" in Markenblau, Buttons „Kostenloses Angebot erhalten" (scrollt zum Testformular) und „WhatsApp schreiben" (direkter wa.me-Link, **ohne Tracking** – beim Launch Kontakt-Tracking wie auf der Startseite ergänzen). Vier Vorteile direkt im Hero; separate hellblaue Vorteilsleiste entfernt. Entwurfshinweis als Badge im Hero. Schutz, noindex/nofollow und Testmodus unverändert.
 - 2026-11-28: Header verhält sich auf `/gebaeudereinigung` wie auf der Startseite (transparent-dunkel über dem Hero, weiß nach Scroll/offenem Mobilmenü) – über `hasHomeStyleHero` in `Header.tsx`, andere Seiten unverändert.
 - 2026-11-28: Hero-Layout verfeinert: Textbreite Desktop 680px, H1-Zeilenhöhe 1.15, Abstände H1/Text/Buttons 32–36px, breitere CTAs mit 20px Abstand. Schutz und Testmodus unverändert.
+- 2026-11-29: Sechs Leistungskarten durch drei klickbare Kategorien ersetzt: Wohnungs- & Hausreinigung, Grund- & Umzugsreinigung, Büro- & Gewerbereinigung. Karten scrollen zu neuen Detailabschnitten; deren Buttons wählen die jeweilige Leistung im gemeinsamen Testformular aus. Hinweise zu Leistungsumfang, separat vereinbarten Zusatzarbeiten und Preisfaktoren ergänzt. Formular um getrennte Postleitzahl/Ort-Felder, Fläche, optionale Häufigkeit/Wunschtermin und strukturierte Kontaktdaten überarbeitet. Keine Preise oder Garantien hinzugefügt; Entwurfsschutz, noindex/nofollow und Testmodus unverändert.
