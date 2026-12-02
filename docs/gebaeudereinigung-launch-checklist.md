@@ -119,3 +119,4 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - Prüfung dieser Änderung: Mobil 393px – Überschrift 31px, Oberkante 359,6px, Abstand zur Beschreibung 12,0px, Abstand Beschreibung→Vorteilsreihe 24,0px; Desktop 1280px – 48px / 23px und 36px / 122px wie vorher. Screenshot 393px: Überschrift vollständig sichtbar und gut lesbar, nichts abgeschnitten (unterer Rand nur vom Cookie-Banner verdeckt).
 - Mobile hero: vertical gradient overlay (clear top, dark bottom), draft notice directly under header, tighter heading/description gap (desktop unchanged).
 - Mobile hero matched to reference (notice pill, gradient, tighter text leading).
+- Mobile hero text lowered (12px gap to benefits).
