@@ -22,7 +22,6 @@ export type Database = {
           sort_order: number
           title: string
         }
-        ComputedFields: never
         Insert: {
           id: string
           is_active?: boolean

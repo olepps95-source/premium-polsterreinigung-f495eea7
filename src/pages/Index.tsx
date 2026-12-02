@@ -241,7 +241,7 @@ const Index = () => {
             <div className="max-w-xl md:max-w-2xl w-full pt-10 md:pt-16">
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05] text-left mb-4">
                 <span className="text-white block">Professionelle Reinigung</span>
-                <span className="text-primary block">in Chemnitz und Umgebung</span>
+                <span className="text-primary block">für Privat & Gewerbe</span>
               </h1>
               <p className="text-base md:text-[23px] text-white md:leading-[1.45] leading-relaxed mb-6 max-w-md text-left font-bold">
                 Fensterreinigung, Polsterreinigung und Teppichbodenreinigung – zuverlässig, gründlich
