@@ -84,7 +84,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     closingNote: "Den genauen Leistungsumfang halten wir im Angebot fest.",
     quote: {
       title: "Was kostet die Grundreinigung?",
-      text: "Der Preis richtet sich nach dem Reinigungsumfang, dem Arbeitsaufwand und möglichen Zusatzleistungen. Daher wird der Preis individuell vereinbart.",
+      text: "Der Preis richtet sich nach der Fläche, dem Verschmutzungsgrad, dem Reinigungsaufwand und möglichen Zusatzleistungen. Die Kosten werden individuell berechnet.",
       hint: "Ihr Angebot ist kostenlos und unverbindlich.",
     },
   },
