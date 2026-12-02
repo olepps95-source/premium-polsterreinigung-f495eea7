@@ -224,7 +224,7 @@ export default function Gebaeudereinigung() {
 
                             <div className="order-3 mt-5 space-y-3 md:col-start-1 md:row-start-2 md:mt-6">
                               {selectedDetail.separateAgreement && <p className="text-sm text-[hsl(var(--gb-text))] leading-relaxed">{selectedDetail.separateAgreement}</p>}
-                              <p className="text-sm font-medium text-[hsl(var(--gb-navy))]">Den genauen Umfang halten wir im Angebot fest.</p>
+                              <p className="text-sm font-medium text-[hsl(var(--gb-navy))]">{selectedDetail.closingNote ?? "Den genauen Umfang halten wir im Angebot fest."}</p>
                             </div>
                           </div>
                         </div>

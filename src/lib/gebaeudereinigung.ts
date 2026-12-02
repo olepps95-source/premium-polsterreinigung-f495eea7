@@ -24,6 +24,7 @@ export type GebaeudeServiceDetail = GebaeudeService & {
     text: string;
   }[];
   separateAgreement?: string;
+  closingNote?: string;
   quote: {
     title: string;
     text: string;
@@ -38,13 +39,15 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     description: "Einmalige und regelmäßige Reinigung von Wohnungen und Häusern.",
     image: wohnung.url,
     alt: "Helles, sauberes Wohnzimmer nach der Wohnungsreinigung",
-    intro: "Einmalig oder regelmäßig.",
+    intro: "Standardreinigung für Ihr Zuhause – einmalig oder regelmäßig.",
     typicalServices: [
-      "Wohnräume: Staub wischen, saugen und Böden reinigen.",
-      "Küche: Arbeitsflächen, Spüle und erreichbare Fronten reinigen.",
-      "Bad: Waschbecken, WC, Dusche oder Badewanne reinigen.",
+      "Wohnzimmer: Frei zugängliche Oberflächen, Tische und Fensterbänke abwischen. Böden saugen und je nach Belag wischen.",
+      "Schlafzimmer: Frei zugängliche Ablagen und Spiegel abwischen. Böden saugen und je nach Belag wischen.",
+      "Küche: Arbeitsflächen, erreichbare Schrankfronten, Spüle, Armaturen und den Boden reinigen.",
+      "Bad: Waschbecken, Armaturen, Spiegel, WC und Dusche oder Badewanne reinigen. Den Boden wischen.",
     ],
-    separateAgreement: "Fenster sowie die Innenreinigung von Schränken und Geräten vereinbaren wir separat.",
+    separateAgreement: "Fensterreinigung, Heizkörperreinigung und die Reinigung von Küchengeräten sind in der Standardreinigung nicht enthalten. Diese Leistungen sowie die Innenreinigung von Schränken vereinbaren wir individuell.",
+    closingNote: "Den genauen Leistungsumfang halten wir im Angebot fest.",
     quote: {
       title: "Was kostet die Reinigung?",
       text: "Der Preis richtet sich nach Fläche, Aufwand und Häufigkeit.",
