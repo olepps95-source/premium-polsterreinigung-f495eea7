@@ -138,7 +138,7 @@ export default function Gebaeudereinigung() {
             <div className="max-w-xl md:max-w-[680px] w-full pt-10 md:pt-16">
               <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
               <h1 className="text-[28px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-1 md:mb-9">
-                <span className="text-white block">Wohnungs &amp; Hausreinigung</span>
+                <span className="text-white block">Wohnungs- &amp; Hausreinigung</span>
                 <span className="text-primary block">in Chemnitz und Umgebung</span>
               </h1>
               <p className="text-[15px] md:text-[23px] text-white md:leading-[1.45] leading-snug mb-0 md:mb-9 max-w-md md:max-w-[620px] text-left font-bold">
