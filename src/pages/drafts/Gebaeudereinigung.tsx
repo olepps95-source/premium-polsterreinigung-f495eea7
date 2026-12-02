@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { GebaeudeGallery } from "@/components/GebaeudeGallery";
 import { GebaeudeReviews } from "@/components/GebaeudeReviews";
+import { EinsatzgebietSachsen } from "@/components/EinsatzgebietSachsen";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
@@ -383,6 +384,8 @@ export default function Gebaeudereinigung() {
             </form>
           </div>
         </section>
+
+        <EinsatzgebietSachsen description="Wir bieten individuelle Reinigungslösungen für Wohnungen, Häuser, Büros und Gewerberäume in Sachsen. Unser Einsatzgebiet umfasst Chemnitz, Dresden, Leipzig und die umliegenden Städte und Gemeinden." />
 
         {/* FAQ */}
         <section className="container mx-auto px-4 pb-8 md:pb-16 max-w-3xl">
