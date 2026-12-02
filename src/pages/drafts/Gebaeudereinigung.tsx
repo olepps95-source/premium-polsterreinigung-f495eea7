@@ -208,13 +208,17 @@ export default function Gebaeudereinigung() {
                       aria-expanded={panelOpen}
                       aria-pressed={panelOpen}
                       onClick={() => onServiceCardClick(s.id)}
-                      className={`gebaeude-service-card relative w-full h-[180px] md:row-start-1 block p-0 text-left whitespace-normal bg-transparent hover:bg-transparent rounded-[22px] overflow-hidden shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${panelOpen ? "ring-2 ring-primary" : ""}`}
+                      className={`gebaeude-service-card relative w-full h-[180px] md:row-start-1 block p-0 text-left whitespace-normal bg-transparent hover:bg-transparent rounded-[22px] overflow-hidden shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${
+                        panelOpen
+                          ? "is-active z-10 ring-2 ring-primary md:scale-[1.03] shadow-[0_18px_38px_-14px_rgba(15,42,74,0.55)]"
+                          : ""
+                      }`}
                     >
                       <img src={s.image} alt={s.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[80%_25%]" />
                       <div className="gebaeude-service-card-overlay absolute inset-0" aria-hidden="true" />
                       <div className="absolute top-0 left-0 right-[25%] pl-[18px] pr-[12px] pt-[12px]">
-                        <h3 className="text-[20px] font-bold tracking-normal text-primary-foreground leading-tight">{s.title}</h3>
-                        <p className="text-[13px] font-normal text-primary-foreground/90 mt-[7px] leading-snug">{s.description}</p>
+                        <h3 className={`tracking-normal leading-tight ${panelOpen ? "text-[22px] font-extrabold text-primary-foreground" : "text-[20px] font-bold text-primary-foreground/90"}`}>{s.title}</h3>
+                        <p className={`text-[13px] mt-[7px] leading-snug ${panelOpen ? "font-medium text-primary-foreground/95" : "font-normal text-primary-foreground/85"}`}>{s.description}</p>
                       </div>
                       <div className="absolute bottom-0 left-0 bg-primary text-primary-foreground font-bold text-[15px] px-[14px] py-[7px] rounded-tr-[16px] whitespace-nowrap">
                         Details ansehen →

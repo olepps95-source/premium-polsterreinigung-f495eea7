@@ -6,6 +6,22 @@
   background: var(--gb-service-card-overlay);
 }
 
+/* Selected service card: darker image overlay so the title and description stay readable. */
+.gebaeude-service-card.is-active {
+  --gb-service-card-overlay: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.72) 25%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.32) 68%, rgba(0, 0, 0, 0.1) 88%);
+}
+
+.gebaeude-service-card.is-active h3 {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Unselected cards stay a little calmer than the selected one (desktop only). */
+@media (min-width: 768px) {
+  .gebaeude-service-card:not(.is-active) {
+    opacity: 0.96;
+  }
+}
+
 /* Light-blue backdrop for the whole service-selection section on the draft page. */
 .gebaeude-services-section {
   background-color: #F3F9FD;
