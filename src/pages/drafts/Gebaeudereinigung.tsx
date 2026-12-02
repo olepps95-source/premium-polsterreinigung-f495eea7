@@ -267,7 +267,7 @@ export default function Gebaeudereinigung() {
         </section>
 
         {/* Steps */}
-        <section className="container mx-auto px-3 md:px-4 py-8 md:py-16">
+        <section className="container mx-auto px-3 md:px-4 pt-3 pb-8 md:pt-6 md:pb-16">
           <div className="bg-accent rounded-2xl p-4 py-6 md:p-10">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-8">So einfach funktioniert's</h2>
             <ol className="grid grid-cols-3 gap-2 md:gap-4">
