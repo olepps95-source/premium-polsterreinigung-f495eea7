@@ -35,7 +35,7 @@ export function GebaeudeReviews() {
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-center gap-2 mt-3 mb-0 md:mt-0 md:mb-3">
+      <div className="flex items-center justify-center gap-2 mb-3">
         <GoogleLogo className="w-6 h-6" />
         <span className="text-base font-semibold text-foreground">Google Bewertungen</span>
         <Stars size="w-4 h-4" />
