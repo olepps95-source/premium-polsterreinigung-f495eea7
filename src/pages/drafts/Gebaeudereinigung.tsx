@@ -1,7 +1,8 @@
 // DRAFT – preview-only route. Real webhook submission; conversions blocked in Preview.
 import { buildGebaeudePayload, GEBAEUDE_WEBHOOK_URL } from "@/lib/gebaeudeInquiryPayload";
 import { prepareGebaeudeInquiryTracking } from "@/lib/gebaeudeInquiryTracking";
-import { Fragment, useRef, useState, FormEvent, type CSSProperties } from "react";
+import { gebaeudeSeo, gebaeudeStructuredData } from "@/lib/gebaeudeSeo";
+import { Fragment, useEffect, useRef, useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
   Home, Building2, MessageCircle, CalendarDays, ShieldCheck, ArrowRight, Sparkles, Check, Plus, Minus, Calendar, FileText,
@@ -68,6 +69,22 @@ const selectCls = "flex h-11 w-full rounded-md border border-input bg-background
 const labelCls = "grid gap-1.5 text-sm font-medium text-[hsl(var(--gb-navy))]";
 
 export default function Gebaeudereinigung() {
+  useEffect(() => {
+    // Helmet cannot deduplicate unmanaged index.html fallback tags. Suppress
+    // only this route's overridden fallbacks, restoring the same nodes on exit.
+    const selectors = [
+      'meta[name="description"]', 'meta[property="og:title"]',
+      'meta[property="og:description"]', 'meta[property="og:url"]',
+      'meta[property="og:type"]', 'meta[name="twitter:title"]',
+      'meta[name="twitter:description"]',
+    ];
+    const fallbacks = selectors.flatMap((selector) =>
+      Array.from(document.head.querySelectorAll(`${selector}:not([data-rh="true"])`)),
+    );
+    fallbacks.forEach((node) => node.remove());
+    return () => { fallbacks.forEach((node) => document.head.appendChild(node)); };
+  }, []);
+
   const [customerType, setCustomerType] = useState<"privat" | "gewerbe">("privat");
   const [service, setService] = useState("");
   const [selectedService, setSelectedService] = useState<GebaeudeServiceId>("wohnung-haus");
@@ -135,10 +152,17 @@ export default function Gebaeudereinigung() {
   return (
     <div className="min-h-screen bg-background" style={{ ["--gb-navy" as string]: "214 69% 14%", ["--gb-text" as string]: "215 19% 30%" } as CSSProperties}>
       <Helmet>
-        <title>Gebäudereinigung Chemnitz – Privat & Gewerbe | ReinWerk</title>
-        <meta name="description" content="Gebäudereinigung in Chemnitz für Privat- und Gewerbekunden. Wohnungsreinigung, Büroreinigung, Grundreinigung und Unterhaltsreinigung. Jetzt Angebot anfragen." />
-        <meta name="robots" content="noindex, nofollow" />
-        {/* Later canonical: https://reinwerk-service.de/gebaeudereinigung (activate on release) */}
+        <title>{gebaeudeSeo.title}</title>
+        <meta name="description" content={gebaeudeSeo.description} />
+        <meta name="robots" content={gebaeudeSeo.robots} />
+        <link rel="canonical" href={gebaeudeSeo.canonical} />
+        <meta property="og:title" content={gebaeudeSeo.title} />
+        <meta property="og:description" content={gebaeudeSeo.description} />
+        <meta property="og:url" content={gebaeudeSeo.canonical} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content={gebaeudeSeo.title} />
+        <meta name="twitter:description" content={gebaeudeSeo.description} />
+        <script type="application/ld+json">{JSON.stringify(gebaeudeStructuredData)}</script>
       </Helmet>
       <Header />
 
@@ -160,7 +184,7 @@ export default function Gebaeudereinigung() {
             <div className="max-w-xl md:max-w-[680px] w-full pt-10 md:pt-16">
               <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet</p>
               <h1 className="text-[25px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-1 md:mb-9">
-                <span className="text-white block">Wohnungs- &amp; Hausreinigung</span>
+                <span className="text-white block">Wohnungs- &amp; Hausreinigung</span>{" "}
                 <span className="text-primary block">in Chemnitz und Umgebung</span>
               </h1>
               <p className="text-[15px] md:text-[23px] text-white md:leading-[1.45] leading-snug mb-0 md:mb-9 max-w-md md:max-w-[620px] text-left font-bold">
@@ -421,6 +445,7 @@ export default function Gebaeudereinigung() {
           </div>
         </section>
 
+        <h2 className="sr-only">Einsatzgebiet der Gebäudereinigung in Sachsen</h2>
         <EinsatzgebietSachsen description="Wir bieten individuelle Reinigungslösungen für Wohnungen, Häuser, Büros und Gewerberäume in Sachsen. Unser Einsatzgebiet umfasst Chemnitz, Dresden, Leipzig und die umliegenden Städte und Gemeinden." />
 
         {/* FAQ */}

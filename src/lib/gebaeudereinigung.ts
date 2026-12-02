@@ -51,7 +51,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     title: "Wohnungs- & Hausreinigung",
     description: "Einmalige und regelmäßige Reinigung von Wohnungen und Häusern.",
     image: wohnung.url,
-    alt: "Helles, sauberes Wohnzimmer nach der Wohnungsreinigung",
+    alt: "Beispielbild: helles Wohnzimmer mit Sofa und gepflegten Oberflächen",
     intro: "Standardreinigung für Ihr Zuhause – einmalig oder regelmäßig.",
     typicalServices: [
       "Wohnzimmer: Frei zugängliche Oberflächen, Tische und Fensterbänke abwischen. Böden saugen und je nach Belag wischen.",
@@ -72,7 +72,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     title: "Grundreinigung",
     description: "Intensive, gründliche Reinigung bei stärkerer Verschmutzung.",
     image: kueche.url,
-    alt: "Gründlich gereinigte, helle Küche",
+    alt: "Beispielbild: helle Küche mit Arbeitsflächen und Schrankfronten",
     intro: "Intensive Reinigung für Wohnungen und Häuser, zum Beispiel bei stärkeren Verschmutzungen oder nach längerem Leerstand.",
     typicalServices: [
       "Wohnzimmer: Frei zugängliche Regale, Möbeloberflächen und Fensterbänke gründlich reinigen. Böden und Fußleisten reinigen, auch unter Möbeln, soweit zugänglich.",
@@ -93,7 +93,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     title: "Umzugsreinigung",
     description: "Reinigung vor dem Einzug, nach dem Auszug oder vor der Übergabe.",
     image: umzug.url,
-    alt: "Helle, leere Wohnung mit Umzugskartons",
+    alt: "Beispielbild: helle, leere Wohnung mit Umzugskartons",
     intro: "Für Einzug, Auszug und Wohnungsübergabe.",
     typicalServices: [
       "Leere Räume: Böden, Fußleisten und Oberflächen reinigen.",
@@ -112,7 +112,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     title: "Büro- & Gewerbereinigung",
     description: "Individuelle Reinigungslösungen für Büros und Gewerberäume.",
     image: buero.url,
-    alt: "Saubere moderne Büroräume mit Schreibtischen und Glasflächen",
+    alt: "Beispielbild: moderne Büroräume mit Schreibtischen und Glasflächen",
     typicalServices: [
       "Büros, Arbeitsplätze und Besprechungsräume.",
       "Böden, Oberflächen, Küchen und Sanitärbereiche.",
@@ -146,5 +146,5 @@ export const gebaeudeFaqs = [
   ["Ist eine regelmäßige Reinigung möglich?", "Gerne besprechen wir mit Ihnen die Möglichkeiten einer regelmäßigen Unterhaltsreinigung und passende Reinigungsintervalle."],
   ["Bringen Sie Reinigungsmittel und Arbeitsgeräte mit?", "Ja, wir bringen die für die vereinbarten Reinigungsleistungen benötigten Reinigungsmittel und Arbeitsgeräte mit."],
   ["Ist eine einmalige Grundreinigung möglich?", "Ja, neben regelmäßigen Reinigungsleistungen bieten wir auch einmalige Grundreinigungen nach individueller Absprache an."],
-  ["In welchen Orten sind Sie tätig?", "Wir bieten unsere Gebäudereinigung in Chemnitz und Umgebung an. Weitere Einsatzorte sind nach individueller Absprache möglich."],
+  ["In welchen Orten sind Sie tätig?", "Unser Unternehmenssitz ist in Chemnitz. Wir bieten Gebäudereinigung in Chemnitz und Umgebung an; Dresden und Leipzig gehören ebenfalls zu unserem Einsatzgebiet. Einsätze dort stimmen wir individuell mit Ihnen ab."],
 ] as const;

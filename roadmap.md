@@ -10,3 +10,4 @@
 - [x] Gebäudereinigung: drei Leistungsbereiche, Detailabschnitte und Testformular umsetzen
 - [x] 12 regionale SEO-Landingpages (Polster/Fenster/Teppichboden/Gewerbe × Chemnitz/Dresden/Leipzig)
 - [x] Gebäudereinigung: erfolgreiche Anfrage-Conversion produktionsbereit, in Preview gesperrt, mit Einwilligung und Duplikatschutz vorbereiten und prüfen.
+- [x] Gebäudereinigung: SEO-Metadaten, Canonical, Überschriften, Alt-Texte und Unternehmensschema nur im Draft optimieren; Entwurfsschutz erhalten und prüfen.

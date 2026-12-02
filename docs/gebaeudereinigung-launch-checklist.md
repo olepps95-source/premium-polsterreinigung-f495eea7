@@ -12,20 +12,20 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 | Erlaubte Vorschau-Hosts: `localhost`, `*.lovableproject.com`, `id-preview--*.lovable.app`, `id-preview-N--*.lovable.app` (Entwürfe), `preview--*.lovable.app`; alle anderen → 404 | `src/lib/draftAccess.ts` (+ Test `draftAccess.test.ts`) |
 | Seite per `lazy()` geladen und nur unter Preview-Hosts eingebunden | `src/App.tsx` |
 | `<meta name="robots" content="noindex, nofollow">` | Helmet in `Gebaeudereinigung.tsx` |
-| Kein Canonical (nur Kommentar) | Helmet in `Gebaeudereinigung.tsx` |
-| Banner „Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus“ | oben in `Gebaeudereinigung.tsx` |
+| Canonical bereits vorbereitet: `https://polster-frische-glanz.lovable.app/gebaeudereinigung`; weiterhin `noindex, nofollow` | Helmet / `src/lib/gebaeudeSeo.ts` |
+| Banner „Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet“ | oben in `Gebaeudereinigung.tsx` |
 | Preview-Formular sendet echte Testanfragen an Make.com; neue Anfrage-Conversions bleiben in DEV/Preview gesperrt | `onSubmit` in `Gebaeudereinigung.tsx`, `src/lib/gebaeudeInquiryTracking.ts` |
-| Hinweis „Testmodus: Es werden keine Anfragen versendet.“ und Button „Anfrage senden (Test)“ | Formularbereich |
+| Hinweis „Vorschau: Anfragen werden echt an ReinWerk versendet.“ und Button „Anfrage senden“ | Formularbereich |
 | Bewertungs-Carousel mit drei echten, allgemeinen ReinWerk-Google-Bewertungen (5,0 wie Startseite) | `src/components/GebaeudeReviews.tsx` |
 | Hero-Foto ist ein echtes ReinWerk-Foto (drei Reinigungskräfte in einem hellen Wohnzimmer, hochgeladen 2026-12-02); Galeriebilder sind sechs echte ReinWerk-Vorher-Nachher-Fotos (hochgeladen 2026-12-02); Leistungsbilder sind weiterhin generierte Beispielbilder | `src/assets/gebaeudereinigung/hero_reinwerk_team.jpg.asset.json`, `src/assets/gebaeudereinigung/wohnungsreinigung_*.jpg.asset.json`, `src/assets/gebaeudereinigung/grundreinigung_*.jpg.asset.json`, `src/assets/gebaeudereinigung/gebaeudereinigung_dresden.jpg.asset.json` |
-| Drei auswählbare Leistungskarten steuern ein dynamisches Detailpanel auf derselben Seite; es existieren keine zusätzlichen Leistungs-Unterseiten | `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeudereinigung.ts` |
+| Vier auswählbare Leistungskarten steuern ein dynamisches Detailpanel auf derselben Seite; es existieren keine zusätzlichen Leistungs-Unterseiten | `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeudereinigung.ts` |
 | Nicht in Sitemap, Navigation, Header, Footer oder internen Links | – |
-| Kein JSON-LD (Service/Breadcrumb/FAQ) | – |
+| JSON-LD vorbereitet: ein LocalBusiness mit bestätigter Chemnitzer Adresse, Service und BreadcrumbList; keine FAQ-/Bewertungs-Schemas, keine erfundenen Niederlassungen | `src/lib/gebaeudeSeo.ts` |
 
 ## 2. Freigabe-Schritte
 
 ### Inhalte
-- [ ] Drei Leistungsbereiche, Detailtexte, mögliche Leistungsumfänge, Zusatzarbeiten, Preisfaktoren und FAQ final vom Betreiber bestätigen (keine unbelegten Preise oder Garantien).
+- [ ] Vier Leistungsbereiche, Detailtexte, mögliche Leistungsumfänge, Zusatzarbeiten, Preisfaktoren und FAQ final vom Betreiber bestätigen (keine unbelegten Preise oder Garantien).
 - [ ] Beispielbilder durch echte Fotos ersetzen (oder ausdrücklich freigeben); Alt-Texte prüfen.
 - [ ] Bewertungs-Carousel: Gesamtbewertung 5,0 und drei Bewertungen vor Launch mit dem Google-Profil abgleichen.
 - [ ] Entwurfsbanner, Testmodus-Hinweis und „(Test)“ im Button entfernen.
@@ -51,9 +51,9 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 
 ### SEO
 - [ ] `noindex, nofollow` entfernen.
-- [ ] Canonical `https://reinwerk-service.de/gebaeudereinigung` setzen.
-- [ ] Title/Description final; OG-Tags (title, description, url).
-- [ ] JSON-LD: Service (Provider-@id `https://reinwerk-service.de/#organization`, areaServed bestätigt) + BreadcrumbList; FAQPage optional.
+- [x] Canonical `https://polster-frische-glanz.lovable.app/gebaeudereinigung` im Draft selbstreferenzierend setzen; beim Launch die dann freigegebene Domain prüfen.
+- [x] Title/Description und passende route-spezifische OG-/Twitter-Texte vorbereiten (clientseitig; kein neues Share-Bild).
+- [x] JSON-LD: bestätigtes LocalBusiness + Service (bestehende Provider-@id `https://reinwerk-service.de/#organization`, Einsatzgebiete Chemnitz/Dresden/Leipzig) + BreadcrumbList. Keine FAQPage oder AggregateRating ergänzt.
 - [ ] In `public/sitemap.xml` aufnehmen.
 
 ### Navigation & interne Links
@@ -68,6 +68,12 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - [ ] Mobil/Desktop prüfen, Build fehlerfrei, Security-Scan, dann ausdrücklich freigegebene Veröffentlichung.
 
 ## Änderungsprotokoll
+- 2026-12-02: SEO-Audit und Optimierung ausschließlich für den Draft: Title „Gebäudereinigung Chemnitz | Wohnungen & Büros | ReinWerk“, Description „ReinWerk: Wohnungs-, Büro- und Grundreinigung in Chemnitz. Auch in Dresden und Leipzig nach Absprache. Einmalig oder regelmäßig. Unverbindlich anfragen.“; selbstreferenzierender Canonical auf der vorgegebenen Projekt-Domain und übereinstimmende OG-/Twitter-Texte. Bestehende Unternehmens-@id bewusst unverändert; LocalBusiness nutzt nur bestätigte Adresse/Telefon/E-Mail, kein ungeprüftes Schema-Bild und kein nicht unterstützter CleaningService-Typ. Service und BreadcrumbList ergänzt; keine erfundenen Preise, Öffnungszeiten, Bewertungen oder Niederlassungen.
+- Audit Überschriften: genau eine vorhandene H1 mit Wohnungs-/Hausreinigung + Chemnitz bleibt visuell unverändert; Leerzeichen zwischen den zwei Zeilen ergänzt. H2-Abschnitte und H3-Leistungstitel erhalten; unsichtbare H2 vor dem Einsatzgebiet ergänzt, damit dessen bestehende H3 nicht dem Anfrageformular untergeordnet bleibt. H4 im Leistungsdetail und FAQ-H3 beibehalten. Wiederholter Titel im dynamischen Detail ist eine Bedienhilfe, kein duplizierter Seitentext; keine neuen Stadtseiten erstellt.
+- Audit Bilder/Inhalte: bestehende echte Hero-/Galerie-Alt-Texte sind beschreibend und bleiben erhalten; vier generierte Leistungsbilder in den Alt-Texten ausdrücklich als Beispielbilder bezeichnet, ohne erfundene Einsatzorte. Dekoratives Logo bleibt mit leerem Alt-Text. Orts-FAQ mit Unternehmenssitz Chemnitz und Dresden/Leipzig ausschließlich als Einsatzgebiete präzisiert; bestehender Sachsen-Abschnitt, Layout und Funktionen bleiben erhalten.
+- Keyword-Grundlage: Semrush, Deutschland (`de`): „gebäudereinigung chemnitz“ ca. 320/Monat, Schwierigkeit 8/100; Dresden 720/Monat, 12/100; Leipzig 590/Monat, 21/100; „büroreinigung chemnitz“ 70/Monat, 8/100; „unterhaltsreinigung chemnitz“ 20/Monat, 0/100. Schätzungen, keine Rankinggarantie. Chemnitz bleibt Hauptfokus; Dresden/Leipzig natürlich in Description, Orts-FAQ und Service-areaServed, keine Aneinanderreihung von Stadt-Keywords in Überschriften.
+- Grenzen: `noindex, nofollow`, Draft-Host-Allowlist, Sitemap-/Navigationsausschluss, Webhook und Preview-Conversion-Sperre unverändert. Clientseitige Helmet-Tags ergeben keine serverseitigen route-spezifischen Social-Previews; keine Änderung an globalem Head oder anderen Seiten. Karte lädt im lokalen Audit nicht (bestehendes Asset-Problem); Bildquelle nicht verändert. Keine Veröffentlichung.
+- Prüfung: 17 Tests bestanden (SEO-Sperre, selbstreferenzierender Canonical, bestätigte Adresse und reine Einsatzgebiete sowie bestehende Draft-/Formular-/Payload-/Tracking-Tests); Build OK. Browser 1023×745 und 393×745: genau eine Description, ein Canonical, `noindex, nofollow`, eine H1 und drei gültig parsbare Schema-Knoten; kein horizontaler Überlauf oder Laufzeitfehler. Desktop-Hero pixelidentisch zum Audit vor Änderung. Leistungsauswahl → Formularvorwahl inkl. Gewerbekunde/Firma erfolgreich, ohne Anfrageversand. Statische Description-/OG-/Twitter-Fallbacks werden nur während dieser Route ausgeblendet, nach Navigation zum Impressum identisch wiederhergestellt; `index.html` und andere Seiten unverändert.
 - 2026-12-02: Hero-Inhalt nur auf Desktop nach unten verschoben: Inhaltspunkt wird im flex-1-Bereich unten ausgerichtet (`md:flex md:flex-col md:justify-end`), Desktop-CTA-Reihe erhält 30px Abstand zur Vorteilsreihe (`md:mb-[30px]`). Mobil unverändert (nur `md`-Klassen), Innere Abstände, Typografie, Buttongrößen, Hintergrundfoto und Vorteilsreihe gleich. Keine Veröffentlichung.
 - Prüfung: Abstand Buttons → Vorteilsreihe exakt 30px bei 1022×745, 1280×800, 1440×900, 1920×1080 und 768×1024; H1-Oberkante bei 1280×800 nun 358px, bei 1022×745 303px (vorher oben im Hero-Bereich). Mobil 393×844 unverändert (H1-Oberkante 160px, Desktop-CTAs ausgeblendet). Build erfolgreich.
 - 2026-12-02: Hero-Foto ersetzt durch das vom Betreiber hochgeladene echte ReinWerk-Foto (drei Reinigungskräfte in Uniform in einem hellen Wohnzimmer, 1920×1080) als neues CDN-Asset `src/assets/gebaeudereinigung/hero_reinwerk_team.jpg.asset.json`; Alt-Text angepasst. Mobil-Ausschnitt auf 62 % mittig gesetzt, Desktop zentriert wie zuvor. Das bisherige Hero-Asset `hero_reinwerk.jpg.asset.json` ist nicht mehr eingebunden, bleibt als CDN-Objekt und Pointer für eine Rückkehr erhalten. Sonstige Inhalte, Detailpanel, Formular-Testmodus, noindex/nofollow, Routing und Entwurfssperren unverändert. Keine Veröffentlichung.
