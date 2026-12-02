@@ -121,20 +121,20 @@ export default function Gebaeudereinigung() {
           <img src={heroImgMobile.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Couchtisch, im Hintergrund saugt ein Kollege den Teppich und eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" fetchPriority="high" />
           <img src={heroImg.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Glastisch, ein Kollege saugt den Teppich, eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" fetchPriority="high" />
           <div className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, rgba(8,18,28,0.82) 0%, rgba(8,18,28,0.68) 28%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.00) 65%)" }} aria-hidden />
-          <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, rgba(8,18,28,0.25) 0%, rgba(8,18,28,0.00) 12%, rgba(8,18,28,0.00) 35%, rgba(8,18,28,0.45) 55%, rgba(8,18,28,0.82) 75%, rgba(8,18,28,0.92) 100%)" }} aria-hidden />
+          <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, rgba(8,18,28,0.35) 0%, rgba(8,18,28,0.05) 15%, rgba(8,18,28,0.00) 30%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.75) 64%, rgba(8,18,28,0.92) 80%, rgba(8,18,28,0.96) 100%)" }} aria-hidden />
           <div className="absolute inset-x-0 bottom-0 h-48 hidden md:block bg-gradient-to-t from-[rgba(8,18,28,0.8)] to-transparent" aria-hidden />
 
           <div className="container mx-auto relative z-10 px-4 pt-3 md:hidden">
-            <p className="inline-block rounded-full bg-[rgba(8,18,28,0.45)] px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
+            <p className="block w-full rounded-3xl border border-white/10 bg-white/15 backdrop-blur-sm px-3 py-2 text-[13px] leading-snug font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
           </div>
           <div className="container mx-auto relative z-10 flex flex-col justify-end px-4 flex-1">
             <div className="max-w-xl md:max-w-[680px] w-full pt-10 md:pt-16">
               <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
-              <h1 className="text-[31px] md:text-5xl font-extrabold tracking-tight leading-[1.15] text-left mb-1.5 md:mb-9">
+              <h1 className="text-[31px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-2 md:mb-9">
                 <span className="text-white block">Gebäudereinigung</span>
                 <span className="text-primary block">für Privat &amp; Gewerbe</span>
               </h1>
-              <p className="text-[15px] md:text-[23px] text-white md:leading-[1.45] leading-relaxed mb-6 md:mb-9 max-w-md md:max-w-[620px] text-left font-bold">
+              <p className="text-[15px] md:text-[23px] text-white md:leading-[1.45] leading-snug mb-6 md:mb-9 max-w-md md:max-w-[620px] text-left font-bold">
                 Professionelle Reinigung von Wohnungen, Häusern und Büros. Gründlich, zuverlässig und flexibel – in Chemnitz und Umgebung.
               </p>
               <div className="hidden md:flex flex-row gap-5 mb-6 md:mb-[30px]">
