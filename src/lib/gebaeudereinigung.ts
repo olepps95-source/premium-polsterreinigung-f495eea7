@@ -1,11 +1,12 @@
 // Draft content for the Gebäudereinigung landing page (development/preview only).
 import wohnung from "@/assets/gebaeudereinigung/wohnung.webp.asset.json";
 import buero from "@/assets/gebaeudereinigung/buero.webp.asset.json";
+import kueche from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import umzug from "@/assets/gebaeudereinigung/umzug.webp.asset.json";
 
 export { DRAFTS_ENABLED as GEBAEUDE_ENABLED } from "@/lib/draftAccess";
 
-export type GebaeudeServiceId = "wohnung-haus" | "grund-umzug" | "buero-gewerbe";
+export type GebaeudeServiceId = "wohnung-haus" | "grundreinigung" | "umzugsreinigung" | "buero-gewerbe";
 
 export type GebaeudeService = {
   id: GebaeudeServiceId;
@@ -51,21 +52,38 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     },
   },
   {
-    id: "grund-umzug",
-    title: "Grund- & Umzugsreinigung",
-    description: "Intensive Reinigung und Reinigung vor Einzug oder Wohnungsübergabe.",
+    id: "grundreinigung",
+    title: "Grundreinigung",
+    description: "Intensive, gründliche Reinigung bei stärkerer Verschmutzung.",
+    image: kueche.url,
+    alt: "Gründlich gereinigte, helle Küche",
+    intro: "Einmalig und besonders gründlich.",
+    typicalServices: [
+      "Oberflächen, Türen und Lichtschalter gründlich reinigen.",
+      "Küche: Arbeitsflächen, Fronten und Spüle intensiv reinigen.",
+      "Bad: Kalk- und Schmutzablagerungen an Sanitärbereichen entfernen.",
+      "Böden je nach Belag saugen und feucht reinigen.",
+    ],
+    separateAgreement: "Fenster sowie die Innenreinigung von Schränken und Geräten vereinbaren wir separat.",
+    quote: {
+      title: "Was kostet die Grundreinigung?",
+      text: "Der Preis richtet sich nach Fläche, Zustand und Aufwand.",
+      hint: "PLZ, ungefähre Fläche und Wunschtermin angeben.",
+    },
+  },
+  {
+    id: "umzugsreinigung",
+    title: "Umzugsreinigung",
+    description: "Reinigung vor dem Einzug, nach dem Auszug oder vor der Übergabe.",
     image: umzug.url,
     alt: "Helle, leere Wohnung mit Umzugskartons",
-    subsections: [
-      {
-        title: "Grundreinigung",
-        text: "Intensive Reinigung von Oberflächen, Böden, Küchen und Sanitärbereichen.",
-      },
-      {
-        title: "Umzugsreinigung",
-        text: "Reinigung vor dem Einzug, nach dem Auszug oder vor der Wohnungsübergabe.",
-      },
+    intro: "Für Einzug, Auszug und Wohnungsübergabe.",
+    typicalServices: [
+      "Leere Räume: Böden, Fußleisten und Oberflächen reinigen.",
+      "Küche: Arbeitsflächen, Spüle und Fronten reinigen.",
+      "Bad: Waschbecken, WC, Dusche oder Badewanne reinigen.",
     ],
+    separateAgreement: "Fenster sowie die Innenreinigung von Schränken und Geräten vereinbaren wir separat.",
     quote: {
       title: "Reinigungs- oder Übergabetermin",
       text: "Der Preis richtet sich nach Fläche, Zustand und Aufwand.",

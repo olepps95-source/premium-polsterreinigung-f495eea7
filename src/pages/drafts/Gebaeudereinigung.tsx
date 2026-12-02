@@ -62,7 +62,6 @@ export default function Gebaeudereinigung() {
   const [customerType, setCustomerType] = useState<"privat" | "gewerbe">("privat");
   const [service, setService] = useState("");
   const [selectedService, setSelectedService] = useState<GebaeudeServiceId>("wohnung-haus");
-  const [grundService, setGrundService] = useState<"Grundreinigung" | "Umzugsreinigung">("Grundreinigung");
 
   const selectedDetail = gebaeudeServiceDetails.find((detail) => detail.id === selectedService) ?? gebaeudeServiceDetails[0];
   const isMovingService = service === "Grundreinigung" || service === "Umzugsreinigung";
@@ -158,7 +157,7 @@ export default function Gebaeudereinigung() {
         <section className="gebaeude-services-section pt-6 pb-8 md:pt-10 md:pb-12">
           <div className="container mx-auto px-4 max-w-6xl">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-10">Unsere Reinigungsleistungen</h2>
-            <div className="grid md:grid-cols-3 gap-3 md:gap-4">
+            <div className="grid md:grid-cols-4 gap-3 md:gap-4">
               {gebaeudeServices.map((s) => {
                 const isSelected = selectedService === s.id;
                 return (
@@ -184,7 +183,7 @@ export default function Gebaeudereinigung() {
                     </Button>
 
                     {isSelected && (
-                      <div id="reinigungsleistung-details" className="md:col-span-3 md:row-start-2 mt-3 md:mt-4">
+                      <div id="reinigungsleistung-details" className="md:col-span-4 md:row-start-2 mt-3 md:mt-4">
                         <div className="bg-background rounded-2xl p-5 md:p-8 shadow-soft">
                           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr] md:gap-10 items-start">
                             <div className="order-1 md:col-start-1 md:row-start-1">
@@ -206,26 +205,6 @@ export default function Gebaeudereinigung() {
                                 </>
                               )}
 
-                              {selectedDetail.subsections && (
-                                <div role="radiogroup" aria-label="Grund- oder Umzugsreinigung auswählen" className="grid sm:grid-cols-2 gap-5">
-                                  {selectedDetail.subsections.map((subsection) => (
-                                    <label key={subsection.title} className="cursor-pointer border-t border-border pt-4">
-                                      <span className="flex items-center gap-2 mb-1.5">
-                                        <input
-                                          type="radio"
-                                          name="grundService"
-                                          value={subsection.title}
-                                          checked={grundService === subsection.title}
-                                          onChange={() => setGrundService(subsection.title)}
-                                          className="h-4 w-4 accent-[hsl(var(--primary))]"
-                                        />
-                                        <span className="font-bold text-[hsl(var(--gb-navy))]">{subsection.title}</span>
-                                      </span>
-                                      <span className="block text-sm text-[hsl(var(--gb-text))] leading-relaxed">{subsection.text}</span>
-                                    </label>
-                                  ))}
-                                </div>
-                              )}
                             </div>
 
                             <aside className="order-2 flex flex-col items-start border-t border-border/70 pt-5 md:col-start-2 md:row-start-1 md:row-span-2 md:border-t-0 md:border-l md:border-border/70 md:pt-0 md:pl-8">
@@ -234,7 +213,7 @@ export default function Gebaeudereinigung() {
                               <Button
                                 className="w-full sm:w-auto rounded-xl font-semibold"
                                 onClick={() => goToForm(
-                                  selectedDetail.id === "grund-umzug" ? grundService : selectedDetail.title,
+                                  selectedDetail.title,
                                   selectedDetail.id === "buero-gewerbe" ? "gewerbe" : "privat",
                                 )}
                               >
