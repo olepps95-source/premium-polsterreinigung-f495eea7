@@ -134,7 +134,7 @@ export default function Gebaeudereinigung() {
                 <span className="text-white block">Gebäudereinigung</span>
                 <span className="text-primary block">für Privat &amp; Gewerbe</span>
               </h1>
-              <p className="text-[15px] md:text-[23px] text-white md:leading-[1.45] leading-snug mb-3 md:mb-9 max-w-md md:max-w-[620px] text-left font-bold">
+              <p className="text-[15px] md:text-[23px] text-white md:leading-[1.45] leading-snug mb-0 md:mb-9 max-w-md md:max-w-[620px] text-left font-bold">
                 Professionelle Reinigung von Wohnungen, Häusern und Büros. Gründlich, zuverlässig und flexibel – in Chemnitz und Umgebung.
               </p>
               <div className="hidden md:flex flex-row gap-5 mb-6 md:mb-[30px]">

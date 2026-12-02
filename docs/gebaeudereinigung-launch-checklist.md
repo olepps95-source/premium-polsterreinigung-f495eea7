@@ -120,3 +120,4 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - Mobile hero: vertical gradient overlay (clear top, dark bottom), draft notice directly under header, tighter heading/description gap (desktop unchanged).
 - Mobile hero matched to reference (notice pill, gradient, tighter text leading).
 - Mobile hero text lowered (12px gap to benefits).
+- Mobile hero text lowered further (no extra gap to benefits).
