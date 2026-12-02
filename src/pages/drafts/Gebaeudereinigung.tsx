@@ -183,7 +183,7 @@ export default function Gebaeudereinigung() {
                     </Button>
 
                     {isSelected && (
-                      <div id="reinigungsleistung-details" className="md:col-span-4 md:row-start-2 mt-3 md:mt-4">
+                      <div id="reinigungsleistung-details" className="md:col-span-4 md:row-start-2 mx-auto w-full max-w-[1120px] mt-3 md:mt-5">
                         <div className="bg-background rounded-2xl p-5 md:p-8 shadow-soft">
                           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr] md:gap-10 items-start">
                             <div className="order-1 md:col-start-1 md:row-start-1">
