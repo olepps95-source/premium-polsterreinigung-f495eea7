@@ -1,5 +1,5 @@
-// DRAFT – only mounted when GEBAEUDE_ENABLED (dev/preview). Form runs in test mode: no webhooks, no tracking.
-import { buildGebaeudePayload } from "@/lib/gebaeudeInquiryPayload";
+// DRAFT – only mounted when GEBAEUDE_ENABLED (dev/preview). Form posts to Make.com webhook; no conversion tracking.
+import { buildGebaeudePayload, GEBAEUDE_WEBHOOK_URL } from "@/lib/gebaeudeInquiryPayload";
 import { Fragment, useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
@@ -73,6 +73,7 @@ export default function Gebaeudereinigung() {
   // Mobile only: cards toggle their details panel. Desktop always keeps one panel open.
   const [openOnMobile, setOpenOnMobile] = useState(true);
   const [contactError, setContactError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const isMobile = useIsMobile();
 
@@ -93,7 +94,7 @@ export default function Gebaeudereinigung() {
     setTimeout(() => document.getElementById("anfrage")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const contact = String(new FormData(form).get("telefon") ?? "");
@@ -103,12 +104,24 @@ export default function Gebaeudereinigung() {
       return;
     }
     setContactError("");
-    // TEST MODE: intentionally no webhook, Telegram, Google Ads or Pixel call.
+    // Draft (preview only): real POST to the Make.com webhook. Conversion tracking stays disabled.
     const payload = buildGebaeudePayload(new FormData(form));
-    console.info("[Gebäudereinigung Testmodus] Payload nicht versendet:", payload);
-    toast.success("Testmodus: Anfrage wurde geprüft, aber nicht versendet.");
-    form.reset();
-    setService("");
+    setSubmitting(true);
+    try {
+      const res = await fetch(GEBAEUDE_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      toast.success("Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet.");
+      form.reset();
+      setService("");
+    } catch {
+      toast.error("Fehler beim Senden. Bitte versuchen Sie es erneut.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -133,11 +146,11 @@ export default function Gebaeudereinigung() {
           <div className="absolute inset-x-0 bottom-0 h-48 hidden md:block bg-gradient-to-t from-[rgba(8,18,28,0.8)] to-transparent" aria-hidden />
 
           <div className="container mx-auto relative z-10 px-4 pt-3 md:hidden">
-            <p className="block w-full rounded-3xl border border-white/10 bg-white/15 backdrop-blur-sm px-3 py-2 text-[13px] leading-snug font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
+            <p className="block w-full rounded-3xl border border-white/10 bg-white/15 backdrop-blur-sm px-3 py-2 text-[13px] leading-snug font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet</p>
           </div>
           <div className="container mx-auto relative z-10 flex flex-col justify-end px-4 flex-1">
             <div className="max-w-xl md:max-w-[680px] w-full pt-10 md:pt-16">
-              <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
+              <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet</p>
               <h1 className="text-[25px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-1 md:mb-9">
                 <span className="text-white block">Wohnungs- &amp; Hausreinigung</span>
                 <span className="text-primary block">in Chemnitz und Umgebung</span>
@@ -331,7 +344,7 @@ export default function Gebaeudereinigung() {
         <section id="anfrage" className="bg-accent py-12 md:py-16 scroll-mt-20">
           <div className="container mx-auto px-4 max-w-2xl">
             <h2 className="text-2xl md:text-3xl font-bold text-[hsl(var(--gb-navy))] text-center mb-2">Unverbindliche Anfrage</h2>
-            <p className="text-center text-xs text-muted-foreground mb-6">Testmodus: Es werden keine Anfragen versendet.</p>
+            <p className="text-center text-xs text-muted-foreground mb-6">Vorschau: Anfragen werden echt an ReinWerk versendet.</p>
             <form onSubmit={onSubmit} className="bg-background rounded-2xl p-5 md:p-8 shadow-[var(--shadow-soft)] grid gap-4">
               <fieldset className="grid grid-cols-2 gap-2">
                 <legend className="text-sm font-medium mb-2">Kundentyp</legend>
@@ -395,7 +408,7 @@ export default function Gebaeudereinigung() {
                 <input type="checkbox" name="datenschutz" required className="mt-0.5" />
                 <span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zu. *</span>
               </label>
-              <Button type="submit" size="lg">Anfrage senden (Test)</Button>
+              <Button type="submit" size="lg" disabled={submitting}>{submitting ? "Wird gesendet…" : "Anfrage senden"}</Button>
             </form>
           </div>
         </section>

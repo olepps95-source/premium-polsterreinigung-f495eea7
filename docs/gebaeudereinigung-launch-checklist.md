@@ -141,6 +141,7 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - Prüfung dieser Änderung: Desktop 1280×900px – aktive Karte 312×185px (x=11) mit Rahmen, Schatten, 22px/800-Titel und dunklerem Verlauf; übrige drei Karten 303×180px, 20px/700, Deckkraft 0,96, kein Layout-Shift, keine Überlappung; Klick auf eine andere Karte verschiebt den Zustand korrekt. Mobil 393×745px – aktive Karte 22px/800 mit dunklerem Verlauf und Rahmen, keine Vergrößerung (Stapelung unverändert). Build erfolgreich.
 
 ## Make.com-Integration (vorbereitet, nicht aktiv)
-- [x] Payload-Builder `src/lib/gebaeudeInquiryPayload.ts` (source `gebaeudereinigung`), im Testmodus nur per console.info geloggt.
+- [x] Payload-Builder `src/lib/gebaeudeInquiryPayload.ts` (source `gebaeudereinigung`).
+- [x] Formular sendet im Preview-Draft echt per POST an `GEBAEUDE_WEBHOOK_URL`; Erfolgs-/Fehler-Toast nach `response.ok`.
+- [ ] Conversion-Tracking bleibt deaktiviert – vor Launch nur nach `response.ok` aktivieren.
 - [ ] Make.com-Szenario: Router-Filter `source = gebaeudereinigung` + Telegram-Nachricht anlegen und testen.
-- [ ] Vor Launch: POST an `GEBAEUDE_WEBHOOK_URL`, Erfolgs-Toast und Conversion-Tracking nur nach `response.ok` aktivieren.
