@@ -1,4 +1,5 @@
 // DRAFT – only mounted when GEBAEUDE_ENABLED (dev/preview). Form runs in test mode: no webhooks, no tracking.
+import { buildGebaeudePayload } from "@/lib/gebaeudeInquiryPayload";
 import { Fragment, useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
@@ -103,8 +104,8 @@ export default function Gebaeudereinigung() {
     }
     setContactError("");
     // TEST MODE: intentionally no webhook, Telegram, Google Ads or Pixel call.
-    const data = Object.fromEntries(new FormData(form).entries());
-    console.info("[Gebäudereinigung Testmodus] Anfrage nicht versendet:", data);
+    const payload = buildGebaeudePayload(new FormData(form));
+    console.info("[Gebäudereinigung Testmodus] Payload nicht versendet:", payload);
     toast.success("Testmodus: Anfrage wurde geprüft, aber nicht versendet.");
     form.reset();
     setService("");
