@@ -137,7 +137,7 @@ export default function Gebaeudereinigung() {
           <div className="container mx-auto relative z-10 flex flex-col justify-end px-4 flex-1">
             <div className="max-w-xl md:max-w-[680px] w-full pt-10 md:pt-16">
               <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus</p>
-              <h1 className="text-[31px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-2 md:mb-9">
+              <h1 className="text-[28px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-1 md:mb-9">
                 <span className="text-white block">Gebäudereinigung</span>
                 <span className="text-primary block">für Privat &amp; Gewerbe</span>
               </h1>
