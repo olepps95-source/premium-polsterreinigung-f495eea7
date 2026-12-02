@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { GebaeudeGallery } from "@/components/GebaeudeGallery";
 import { GebaeudeReviews } from "@/components/GebaeudeReviews";
 import { Button } from "@/components/ui/button";
@@ -62,9 +63,22 @@ export default function Gebaeudereinigung() {
   const [customerType, setCustomerType] = useState<"privat" | "gewerbe">("privat");
   const [service, setService] = useState("");
   const [selectedService, setSelectedService] = useState<GebaeudeServiceId>("wohnung-haus");
+  // Mobile only: cards toggle their details panel. Desktop always keeps one panel open.
+  const [openOnMobile, setOpenOnMobile] = useState(true);
   const [contactError, setContactError] = useState("");
 
+  const isMobile = useIsMobile();
+
   const selectedDetail = gebaeudeServiceDetails.find((detail) => detail.id === selectedService) ?? gebaeudeServiceDetails[0];
+
+  const onServiceCardClick = (id: GebaeudeServiceId) => {
+    if (isMobile && id === selectedService) {
+      setOpenOnMobile((open) => !open);
+      return;
+    }
+    setSelectedService(id);
+    setOpenOnMobile(true);
+  };
 
   const goToForm = (serviceTitle?: string, type?: "privat" | "gewerbe") => {
     if (serviceTitle) setService(serviceTitle);
@@ -165,16 +179,17 @@ export default function Gebaeudereinigung() {
             <div className="grid md:grid-cols-4 gap-3 md:gap-3">
               {gebaeudeServices.map((s) => {
                 const isSelected = selectedService === s.id;
+                const panelOpen = isSelected && (!isMobile || openOnMobile);
                 return (
                   <Fragment key={s.id}>
                     <Button
                       variant="ghost"
                       type="button"
                       aria-controls="reinigungsleistung-details"
-                      aria-expanded={isSelected}
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedService(s.id)}
-                      className={`gebaeude-service-card relative w-full h-[180px] md:row-start-1 block p-0 text-left whitespace-normal bg-transparent hover:bg-transparent rounded-[22px] overflow-hidden shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${isSelected ? "ring-2 ring-primary" : ""}`}
+                      aria-expanded={panelOpen}
+                      aria-pressed={panelOpen}
+                      onClick={() => onServiceCardClick(s.id)}
+                      className={`gebaeude-service-card relative w-full h-[180px] md:row-start-1 block p-0 text-left whitespace-normal bg-transparent hover:bg-transparent rounded-[22px] overflow-hidden shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] ${panelOpen ? "ring-2 ring-primary" : ""}`}
                     >
                       <img src={s.image} alt={s.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[80%_25%]" />
                       <div className="gebaeude-service-card-overlay absolute inset-0" aria-hidden="true" />
@@ -187,7 +202,7 @@ export default function Gebaeudereinigung() {
                       </div>
                     </Button>
 
-                    {isSelected && (
+                    {panelOpen && (
                       <div id="reinigungsleistung-details" className="md:col-span-4 md:row-start-2 mx-auto w-full max-w-[1120px] mt-3 md:mt-5">
                         <div className="bg-background rounded-2xl p-5 md:p-8 shadow-soft">
                           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr] md:gap-10 items-start">
