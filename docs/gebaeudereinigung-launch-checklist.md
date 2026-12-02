@@ -16,7 +16,7 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 | Banner „Entwurf – nur in der Vorschau sichtbar · Formular im Testmodus“ | oben in `Gebaeudereinigung.tsx` |
 | Formular-Testmodus: kein Webhook, Telegram, Google Ads, Meta Pixel; nur `console.info` + Test-Toast | `onSubmit` in `Gebaeudereinigung.tsx` |
 | Hinweis „Testmodus: Es werden keine Anfragen versendet.“ und Button „Anfrage senden (Test)“ | Formularbereich |
-| Google-Bewertungskarte ist Platzhalter (keine Sterne/Zahlen) | Abschnitt „Google Bewertungen“ |
+| Bewertungs-Carousel mit drei echten, allgemeinen ReinWerk-Google-Bewertungen (5,0 wie Startseite) | `src/components/GebaeudeReviews.tsx` |
 | Hero-Foto ist ein echtes ReinWerk-Foto; Leistungs- und Galeriebilder sind weiterhin generierte Beispielbilder | `src/assets/gebaeudereinigung/` |
 | Drei auswählbare Leistungskarten steuern ein dynamisches Detailpanel auf derselben Seite; es existieren keine zusätzlichen Leistungs-Unterseiten | `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeudereinigung.ts` |
 | Nicht in Sitemap, Navigation, Header, Footer oder internen Links | – |
@@ -27,7 +27,7 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 ### Inhalte
 - [ ] Drei Leistungsbereiche, Detailtexte, mögliche Leistungsumfänge, Zusatzarbeiten, Preisfaktoren und FAQ final vom Betreiber bestätigen (keine unbelegten Preise oder Garantien).
 - [ ] Beispielbilder durch echte Fotos ersetzen (oder ausdrücklich freigeben); Alt-Texte prüfen.
-- [ ] Google-Bewertungskarte: nur echte, bestätigte Bewertung bzw. Link zum Google-Profil; keine erfundenen Sterne/Zahlen.
+- [ ] Bewertungs-Carousel: Gesamtbewertung 5,0 und drei Bewertungen vor Launch mit dem Google-Profil abgleichen.
 - [ ] Entwurfsbanner, Testmodus-Hinweis und „(Test)“ im Button entfernen.
 
 ### Routing / Zugriff
@@ -89,3 +89,4 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - 2026-11-29: Galerie „Einblicke in unsere Arbeit" auf genau 4 Fotos umgestellt (Unterhalts- und Fenster-Beispielbild entfernt) und vollflächig über die gesamte Browserbreite gezogen; eckige Ecken, 2px Abstand, alle Fotos gleiche Größe. Überschrift und Untertitel bleiben im Inhaltscontainer, Klick vergrößert weiterhin in die Vollbild-Lightbox. Mobil bleibt waagerechtes Wisch-Carousel mit ca. 88vw großem Bild und angeschnittenem nächsten Bild. Desktoppfeile werden nur noch bei mehr als 4 Bildern gerendert. Entwurfsschutz, noindex/nofollow und Testmodus unverändert. Keine Veröffentlichung.
 - Prüfung dieser Galerieänderung: Desktop 1280px – 4 gleich große Bilder (je 318,5×238,9px) von x=0 bis x=1280, border-radius 0px, keine horizontale Überlappung, Lightbox per Klick geöffnet und mit Escape geschlossen; Mobil 390px – erstes Bild 343px breit, nächstes Bild angeschnitten sichtbar. Fotodateien wurden im lokalen Testbrowser nicht geladen (Asset-Pfade lokal nicht bedient), daher ist der Bildinhalt visuell ungeprüft. Build und Zugriffstests erfolgreich.
 - 2026-12-02: Zeile „Eigene, hochwertige Reinigungsmittel" aus der Liste im Abschnitt „Warum ReinWerk?" entfernt; die übrigen sechs Punkte, Layout, Karten, Formular, Testmodus, noindex/nofollow und Entwurfsschutz unverändert. Keine Veröffentlichung.
+- 2026-12-02: Bewertungs-Platzhalter durch Carousel (3 allgemeine Google-Bewertungen, Pfeile, Wischen, Google-Profil-Link) ersetzt.

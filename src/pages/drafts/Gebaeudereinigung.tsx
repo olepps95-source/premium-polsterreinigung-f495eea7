@@ -7,6 +7,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GebaeudeGallery } from "@/components/GebaeudeGallery";
+import { GebaeudeReviews } from "@/components/GebaeudeReviews";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
@@ -289,7 +290,7 @@ export default function Gebaeudereinigung() {
         </section>
 
         {/* Why + reviews */}
-        <section className="container mx-auto px-4 pb-8 md:pb-16 max-w-5xl grid grid-cols-[1fr_auto] md:grid-cols-[1fr_340px] gap-3 md:gap-10 items-center">
+        <section className="container mx-auto px-4 pb-8 md:pb-16 max-w-5xl grid grid-cols-1 md:grid-cols-[1fr_340px] gap-6 md:gap-10 items-center">
           <div>
             <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-3 md:mb-5">Warum ReinWerk?</h2>
             <ul className="space-y-1.5 md:space-y-3">
@@ -301,18 +302,7 @@ export default function Gebaeudereinigung() {
               ))}
             </ul>
           </div>
-          {/* Placeholder: overall rating + review count to be confirmed from the live Google profile before release */}
-          <div className="w-36 md:w-auto rounded-2xl bg-card ring-1 ring-border/60 p-3 md:p-6 shadow-[var(--shadow-medium)]">
-            <div className="flex items-center gap-2 mb-2 md:mb-3">
-              <span className="h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-accent flex items-center justify-center text-base md:text-lg font-extrabold text-primary">G</span>
-              <p className="text-sm md:text-lg font-bold text-[hsl(var(--gb-navy))] leading-tight">Google Bewertungen</p>
-            </div>
-            {/* TODO before release: insert verified overall rating, review count and profile link from the live Google profile here */}
-            <div data-google-review-slot className="rounded-lg border border-dashed border-border bg-accent/40 p-2.5 md:p-4 mb-2 md:mb-3">
-              <p className="text-xs md:text-sm text-[hsl(var(--gb-text))]">Hier wird die tatsächliche Google-Bewertung von ReinWerk eingebunden.</p>
-            </div>
-            <p className="text-[10px] md:text-xs text-muted-foreground border-t border-border pt-2">Platzhalter – es werden keine Bewertungen zu anderen Leistungen als Gebäudereinigung dargestellt.</p>
-          </div>
+          <GebaeudeReviews />
         </section>
 
         {/* Shared form */}
