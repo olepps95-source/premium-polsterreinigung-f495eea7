@@ -44,7 +44,7 @@ export function GebaeudeReviews() {
 
       <div className="relative" aria-roledescription="carousel" aria-label="Kundenbewertungen">
         <div
-          className="h-48 rounded-lg p-4 bg-background border border-border shadow-soft select-none"
+          className="h-36 rounded-lg p-4 bg-background border border-border shadow-soft select-none"
           onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => {
             if (touchX.current === null) return;
@@ -54,14 +54,14 @@ export function GebaeudeReviews() {
           }}
           aria-live="polite"
         >
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-sm font-semibold text-foreground shrink-0">{r.name.charAt(0)}</div>
               <span className="text-sm font-semibold text-foreground truncate">{r.name}</span>
             </div>
             <GoogleLogo className="w-5 h-5 shrink-0" />
           </div>
-          <div className="mb-3"><Stars size="w-4 h-4" /></div>
+          <div className="mb-2"><Stars size="w-4 h-4" /></div>
           <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4">{r.text}</p>
         </div>
 
@@ -82,7 +82,7 @@ export function GebaeudeReviews() {
       </div>
 
       <div className="mt-3 text-center">
-        <Button variant="outline" size="lg" className="font-semibold max-md:h-9 max-md:px-3 max-md:text-sm w-full" asChild>
+        <Button variant="outline" size="sm" className="font-semibold px-4" asChild>
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Alle Bewertungen auf Google ansehen</a>
         </Button>
       </div>
