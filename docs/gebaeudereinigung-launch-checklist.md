@@ -121,3 +121,5 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - Mobile hero matched to reference (notice pill, gradient, tighter text leading).
 - Mobile hero text lowered (12px gap to benefits).
 - Mobile hero text lowered further (no extra gap to benefits).
+- 2026-12-02: Vorteilsreihe im Mobil-Hero („Privathaushalte", „Büros & Gewerbe", „Flexible Termine", „Gründlich & schonend") 16px nach unten gesetzt: oberer Abstand der Reihe 0px → 16px (`mt-4`), oberer Abstand des CTA-Blocks darunter 24px → 8px (`pt-2`). Dadurch rückt die Reihe von 441px auf 457px; Überschrift (303px), Beschreibung und beide Buttons (Oberkante 581px) bleiben exakt an gleicher Stelle. Desktop unverändert (`md:mt-0`, CTA-Block auf Desktop ausgeblendet), Icons, Texte, Hintergrundfoto, Verläufe, andere Abschnitte, Testmodus, noindex/nofollow und Entwurfsschutz unverändert. Keine Veröffentlichung.
+- Prüfung dieser Änderung: Mobil 393×745px – Vorteilsreihe 441→457px (16px tiefer), H1 unverändert 303–371px, erster Button unverändert 581–645px, Hero-Höhe 745px ohne Überlauf. Build erfolgreich.

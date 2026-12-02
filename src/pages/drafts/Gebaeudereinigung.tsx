@@ -147,7 +147,7 @@ export default function Gebaeudereinigung() {
           </div>
 
           {/* Benefits over the photo */}
-          <ul className="container mx-auto relative z-10 px-4 grid grid-cols-2 md:grid-cols-4 md:pb-10">
+          <ul className="container mx-auto relative z-10 px-4 mt-4 md:mt-0 grid grid-cols-2 md:grid-cols-4 md:pb-10">
             {benefits.map(({ icon: Icon, label }, i) => (
               <li key={label} className={`flex items-center gap-2 md:gap-3 py-3 md:py-0 md:px-4 text-sm md:text-lg font-bold text-white ${i % 2 === 1 ? "pl-3 border-l border-white/20" : ""} ${i >= 2 ? "border-t border-white/20 md:border-t-0" : ""} ${i > 0 ? "md:border-l md:pl-4" : "md:pl-0"} ${i === 2 ? "md:border-white/20" : ""}`}>
                 <span className="w-8 h-8 md:w-12 md:h-12 rounded-full border border-white/60 flex items-center justify-center shrink-0">
@@ -157,7 +157,7 @@ export default function Gebaeudereinigung() {
               </li>
             ))}
           </ul>
-          <div className="container mx-auto relative z-10 px-4 pt-6 pb-6 md:hidden flex flex-col gap-3">
+          <div className="container mx-auto relative z-10 px-4 pt-2 pb-6 md:hidden flex flex-col gap-3">
             <Button size="lg" onClick={() => goToForm()} className="w-full min-h-[4rem] h-auto py-3.5 px-4 font-semibold justify-start gap-4 rounded-xl">
               <FileText className="w-6 h-6 text-white shrink-0" />
               <div className="flex flex-col items-start text-left">
