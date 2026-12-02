@@ -39,7 +39,6 @@ const steps = [
 const reasons = [
   "Erfahrenes und zuverlässiges Team",
   "Reinigung für Privat- und Gewerbekunden",
-  "Eigene, hochwertige Reinigungsmittel",
   "Individuell abgestimmte Reinigungsleistungen",
   "Flexible Termine nach Verfügbarkeit",
   "Transparente und faire Preise",
