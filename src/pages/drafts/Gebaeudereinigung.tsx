@@ -272,8 +272,7 @@ export default function Gebaeudereinigung() {
         {/* Gallery – heading in the content container, photo row full-bleed */}
         <section className="pb-8 md:pb-16">
           <div className="container mx-auto px-4">
-            <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-1 md:mb-2">Einblicke in unsere Arbeit</h2>
-            <p className="text-[11px] md:text-xs text-muted-foreground mb-3 md:mb-6">Beispielbilder – werden durch eigene ReinWerk-Fotos ersetzt.</p>
+            <h2 className="text-xl md:text-3xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] mb-4 md:mb-8">Einblicke in unsere Arbeit</h2>
           </div>
           <GebaeudeGallery images={gallery} />
         </section>

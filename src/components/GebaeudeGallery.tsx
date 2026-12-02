@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 type GalleryImage = { src: string; alt: string };
@@ -16,12 +16,29 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
     setActiveIndex((activeIndex + direction + images.length) % images.length);
   };
 
+  // Pagination dots follow the carousel's current slide.
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+    const onSelect = (carousel: CarouselApi) => setCurrent(carousel.selectedScrollSnap());
+    setCurrent(api.selectedScrollSnap());
+    api.on("select", onSelect);
+    api.on("reInit", onSelect);
+    return () => {
+      api.off("select", onSelect);
+      api.off("reInit", onSelect);
+    };
+  }, [api]);
+
   return (
     <Dialog open={activeIndex !== null} onOpenChange={(open) => { if (!open) setActiveIndex(null); }}>
-      <Carousel opts={{ align: "start", slidesToScroll: 1, loop: true, containScroll: false, breakpoints: { "(min-width: 768px)": { align: "center", startIndex: 2 } } }} aria-label="Einblicke in unsere Arbeit" className="w-full touch-pan-y">
-        <CarouselContent className="-ml-0.5">
+      <div className="w-full">
+      <Carousel setApi={setApi} opts={{ align: "start", slidesToScroll: 1, loop: true, containScroll: false, breakpoints: { "(min-width: 768px)": { align: "center", startIndex: 2 } } }} aria-label="Einblicke in unsere Arbeit" className="w-full touch-pan-y">
+        <CarouselContent className="-ml-2">
           {images.map((image, index) => (
-            <CarouselItem key={image.alt} className="pl-0.5 basis-[calc(88vw+2px)] md:basis-1/4">
+            <CarouselItem key={image.alt} className="pl-2 basis-[calc(88vw+8px)] md:basis-1/4">
               <DialogTrigger asChild>
                 <Button
                   variant="ghost"
@@ -37,11 +54,18 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
         </CarouselContent>
         {images.length > 4 && (
           <>
-            <CarouselPrevious aria-label="Vorherige Bilder" title="Vorherige Bilder" className="hidden md:flex left-3 h-10 w-10 bg-background shadow-soft" />
-            <CarouselNext aria-label="Nächste Bilder" title="Nächste Bilder" className="hidden md:flex right-3 h-10 w-10 bg-background shadow-soft" />
+            <CarouselPrevious aria-label="Vorherige Bilder" title="Vorherige Bilder" className="left-3 h-9 w-9 bg-background shadow-soft md:h-10 md:w-10" />
+            <CarouselNext aria-label="Nächste Bilder" title="Nächste Bilder" className="right-3 h-9 w-9 bg-background shadow-soft md:h-10 md:w-10" />
           </>
         )}
       </Carousel>
+        <div className="mt-3 flex items-center justify-center gap-1.5" aria-hidden="true">
+          {images.map((image, index) => (
+            <span key={image.alt} className={`h-1.5 rounded-full transition-all duration-300 ${index === current ? "w-5 bg-primary" : "w-1.5 bg-muted-foreground/30"}`} />
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">{`Bild ${current + 1} von ${images.length}`}</p>
+      </div>
 
       <DialogContent
         aria-describedby="gebaeude-gallery-description"
