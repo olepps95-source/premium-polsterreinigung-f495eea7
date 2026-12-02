@@ -18,9 +18,12 @@ import { toast } from "sonner";
 import heroImg from "@/assets/gebaeudereinigung/hero_reinwerk_team.jpg.asset.json";
 import heroImgMobile from "@/assets/gebaeudereinigung/hero_reinwerk_team_mobile.jpg.asset.json";
 import logo from "@/assets/reinwerk-logo.png";
-import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
-import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
-import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
+import galleryWohnungChemnitz from "@/assets/gebaeudereinigung/wohnungsreinigung_chemnitz.jpg.asset.json";
+import galleryWohnungDresden from "@/assets/gebaeudereinigung/wohnungsreinigung_dresden.jpg.asset.json";
+import galleryWohnungLeipzig from "@/assets/gebaeudereinigung/wohnungsreinigung_leipzig.jpg.asset.json";
+import galleryGrundDresden from "@/assets/gebaeudereinigung/grundreinigung_dresden.jpg.asset.json";
+import galleryGrundChemnitz from "@/assets/gebaeudereinigung/grundreinigung_chemnitz.jpg.asset.json";
+import galleryGebaeudeDresden from "@/assets/gebaeudereinigung/gebaeudereinigung_dresden.jpg.asset.json";
 import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFaqs, isValidPhoneOrEmail, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
 import "./gebaeudereinigung-cards.css";
 
@@ -51,11 +54,12 @@ const reasons = [
 
 // Gallery: five independently replaceable photos in the full-bleed carousel.
 const gallery = [
-  { src: gebaeudeServices[0].image, alt: "Beispielbild: gereinigtes Wohnzimmer" },
-  { src: kuecheImg.url, alt: "Beispielbild: saubere Küche" },
-  { src: badImg.url, alt: "Beispielbild: gereinigtes Badezimmer" },
-  { src: gebaeudeServices[2].image, alt: "Beispielbild: saubere Büroräume" },
-  { src: unterhaltImg.url, alt: "Beispielbild: gereinigte Oberflächen" },
+  { src: galleryWohnungChemnitz.url, alt: "Vorher-Nachher: Hochflorteppich im Wohnzimmer vor und nach der Reinigung in Chemnitz" },
+  { src: galleryWohnungDresden.url, alt: "Vorher-Nachher: Dachfenster vor und nach der Reinigung in Dresden" },
+  { src: galleryWohnungLeipzig.url, alt: "Vorher-Nachher: Polstersessel vor und nach der Reinigung in Leipzig" },
+  { src: galleryGrundDresden.url, alt: "Vorher-Nachher: Badezimmerfliesen vor und nach der Grundreinigung in Dresden" },
+  { src: galleryGrundChemnitz.url, alt: "Vorher-Nachher: Heizkörper vor und nach der Grundreinigung in Chemnitz" },
+  { src: galleryGebaeudeDresden.url, alt: "Vorher-Nachher: Küchenboden vor und nach der Grundreinigung in Dresden" },
 ];
 
 const selectCls = "flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
