@@ -91,3 +91,4 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - 2026-12-02: Zeile „Eigene, hochwertige Reinigungsmittel" aus der Liste im Abschnitt „Warum ReinWerk?" entfernt; die übrigen sechs Punkte, Layout, Karten, Formular, Testmodus, noindex/nofollow und Entwurfsschutz unverändert. Keine Veröffentlichung.
 - 2026-12-02: Bewertungs-Platzhalter durch Carousel (3 allgemeine Google-Bewertungen, Pfeile, Wischen, Google-Profil-Link) ersetzt.
 - 2026-12-02: Bewertungskarten ~25 % niedriger, Google-Button kleiner und zentriert.
+- 2026-12-02: „Alle Bewertungen auf Google ansehen" auf Mobil ausgeblendet (nur Desktop sichtbar); Carousel, Pfeile, Punkte, Bewertungen, Google-Logo und Gesamtbewertung unverändert. Keine Veröffentlichung.

@@ -81,7 +81,7 @@ export function GebaeudeReviews() {
         </div>
       </div>
 
-      <div className="mt-3 text-center">
+      <div className="mt-3 text-center max-md:hidden">
         <Button variant="outline" size="sm" className="font-semibold px-4" asChild>
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Alle Bewertungen auf Google ansehen</a>
         </Button>
