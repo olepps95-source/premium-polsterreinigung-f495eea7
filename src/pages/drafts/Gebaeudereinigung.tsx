@@ -184,6 +184,13 @@ export default function Gebaeudereinigung() {
           </div>
         </section>
 
+        {/* Mobile only: Google reviews directly below the hero (desktop keeps them next to "Warum ReinWerk?") */}
+        {isMobile && (
+          <section className="container mx-auto px-4 py-6">
+            <GebaeudeReviews />
+          </section>
+        )}
+
         {/* Selectable services with one responsive detail panel */}
         <section className="gebaeude-services-section pt-6 pb-8 md:pt-10 md:pb-12">
           <div className="container mx-auto px-4 max-w-[1440px]">
@@ -312,7 +319,7 @@ export default function Gebaeudereinigung() {
               ))}
             </ul>
           </div>
-          <GebaeudeReviews />
+          {!isMobile && <GebaeudeReviews />}
         </section>
 
         {/* Shared form */}
