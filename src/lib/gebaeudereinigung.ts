@@ -120,7 +120,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     ],
     quote: {
       title: "Individuelles Angebot für Ihr Unternehmen",
-      text: "Der Preis richtet sich nach Fläche, Leistungsumfang und Reinigungsintervall.",
+      text: "Die Kosten werden individuell auf Grundlage Ihrer Räumlichkeiten, des Reinigungsumfangs und der gewünschten Reinigungsintervalle kalkuliert.",
       hint: "Ihr Angebot ist kostenlos und unverbindlich.",
     },
   },
