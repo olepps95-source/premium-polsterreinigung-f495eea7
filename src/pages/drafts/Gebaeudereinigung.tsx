@@ -14,7 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import heroImg from "@/assets/gebaeudereinigung/hero_reinwerk.jpg.asset.json";
+import heroImg from "@/assets/gebaeudereinigung/hero_reinwerk_team.jpg.asset.json";
 import logo from "@/assets/reinwerk-logo.png";
 import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
@@ -117,7 +117,7 @@ export default function Gebaeudereinigung() {
       <main>
         {/* Hero – mirrors homepage hero (full-screen photo, dark gradient, transparent header) */}
         <section className="relative w-full min-h-[100svh] md:min-h-screen overflow-hidden flex flex-col pt-16 md:pt-32">
-          <img src={heroImg.url} alt="ReinWerk-Reinigungskraft in Uniform saugt einen Teppich in einem hellen Wohnzimmer" className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center" fetchPriority="high" />
+          <img src={heroImg.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Glastisch, ein Kollege saugt den Teppich, eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 h-full w-full object-cover object-[62%_center] md:object-center" fetchPriority="high" />
           <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(8,18,28,0.82) 0%, rgba(8,18,28,0.68) 28%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.00) 65%)" }} aria-hidden />
           <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(90deg, rgba(8,18,28,0.88) 0%, rgba(8,18,28,0.72) 45%, rgba(8,18,28,0.45) 75%, rgba(8,18,28,0.30) 100%)" }} aria-hidden />
           <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[rgba(8,18,28,0.8)] to-transparent" aria-hidden />
