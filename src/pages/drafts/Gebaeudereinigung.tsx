@@ -54,12 +54,12 @@ const reasons = [
 
 // Gallery: five independently replaceable photos in the full-bleed carousel.
 const gallery = [
-  { src: galleryWohnungChemnitz.url, alt: "Vorher-Nachher: Hochflorteppich im Wohnzimmer vor und nach der Reinigung in Chemnitz" },
+  { src: galleryGebaeudeDresden.url, alt: "Vorher-Nachher: Küchenboden vor und nach der Grundreinigung in Dresden" },
   { src: galleryWohnungDresden.url, alt: "Vorher-Nachher: Dachfenster vor und nach der Reinigung in Dresden" },
   { src: galleryWohnungLeipzig.url, alt: "Vorher-Nachher: Polstersessel vor und nach der Reinigung in Leipzig" },
   { src: galleryGrundDresden.url, alt: "Vorher-Nachher: Badezimmerfliesen vor und nach der Grundreinigung in Dresden" },
   { src: galleryGrundChemnitz.url, alt: "Vorher-Nachher: Heizkörper vor und nach der Grundreinigung in Chemnitz" },
-  { src: galleryGebaeudeDresden.url, alt: "Vorher-Nachher: Küchenboden vor und nach der Grundreinigung in Dresden" },
+  { src: galleryWohnungChemnitz.url, alt: "Vorher-Nachher: Hochflorteppich im Wohnzimmer vor und nach der Reinigung in Chemnitz" },
 ];
 
 const selectCls = "flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
