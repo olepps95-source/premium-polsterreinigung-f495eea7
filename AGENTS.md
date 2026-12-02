@@ -6,3 +6,4 @@
 - Keep the draft gallery in GebaeudeGallery using the existing carousel and dialog controls — isolates image navigation and accessible lightbox behavior from the test form.
 - Keep Gebäudereinigung inquiry conversions in its isolated success-completion adapter, default-denied on Preview/development/unknown hosts, reusing existing provider helpers — preserves other tracking and prevents duplicate or consent-replayed events.
 - Keep Gebäudereinigung metadata and its Service/Breadcrumb business graph draft-only, reusing the established organization identity with a verified LocalBusiness projection; suppress overridden static metadata only while mounted and restore it on exit — avoids duplicate tags, changes to other pages or implied branches.
+- Share draft navigation link definitions between header and footer and gate them with DRAFTS_ENABLED — keeps preview navigation consistent with route access and hides unreleased links in production.

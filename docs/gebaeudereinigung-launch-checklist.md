@@ -19,7 +19,7 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 | Bewertungs-Carousel mit drei echten, allgemeinen ReinWerk-Google-Bewertungen (5,0 wie Startseite) | `src/components/GebaeudeReviews.tsx` |
 | Hero-Foto ist ein echtes ReinWerk-Foto (drei Reinigungskräfte in einem hellen Wohnzimmer, hochgeladen 2026-12-02); Galeriebilder sind sechs echte ReinWerk-Vorher-Nachher-Fotos (hochgeladen 2026-12-02); Leistungsbilder sind weiterhin generierte Beispielbilder | `src/assets/gebaeudereinigung/hero_reinwerk_team.jpg.asset.json`, `src/assets/gebaeudereinigung/wohnungsreinigung_*.jpg.asset.json`, `src/assets/gebaeudereinigung/grundreinigung_*.jpg.asset.json`, `src/assets/gebaeudereinigung/gebaeudereinigung_dresden.jpg.asset.json` |
 | Vier auswählbare Leistungskarten steuern ein dynamisches Detailpanel auf derselben Seite; es existieren keine zusätzlichen Leistungs-Unterseiten | `src/pages/drafts/Gebaeudereinigung.tsx`, `src/lib/gebaeudereinigung.ts` |
-| Nicht in Sitemap, Navigation, Header, Footer oder internen Links | – |
+| Nicht in Sitemap oder produktiver Navigation; Vorschau-Link im Desktop-Leistungsmenü, mobilen Leistungsmenü und Footer nur bei `DRAFTS_ENABLED` | `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/lib/draftNavigation.ts` |
 | JSON-LD vorbereitet: ein LocalBusiness mit bestätigter Chemnitzer Adresse, Service und BreadcrumbList; keine FAQ-/Bewertungs-Schemas, keine erfundenen Niederlassungen | `src/lib/gebaeudeSeo.ts` |
 
 ## 2. Freigabe-Schritte
@@ -57,7 +57,8 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - [ ] In `public/sitemap.xml` aufnehmen.
 
 ### Navigation & interne Links
-- [ ] Platzierung in Navigation/Mobilmenü/Footer mit Betreiber abstimmen und einfügen.
+- [x] „Gebäudereinigung“ → `/gebaeudereinigung` im Desktop-Leistungsmenü, mobilen Leistungsmenü und Footer vorbereiten; bestehende Stile und Links erhalten, nur bei `DRAFTS_ENABLED` sichtbar.
+- [ ] Nach ausdrücklicher Launch-Freigabe Navigationslink unabhängig von `DRAFTS_ENABLED` freischalten (zusammen mit produktiver Route, nicht vorher).
 - [ ] Interne Links von passenden Seiten (z. B. Startseite, Gewerbe) ergänzen.
 - [ ] Keine Links auf nicht existierende Leistungs-Unterseiten setzen.
 
@@ -68,6 +69,8 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - [ ] Mobil/Desktop prüfen, Build fehlerfrei, Security-Scan, dann ausdrücklich freigegebene Veröffentlichung.
 
 ## Änderungsprotokoll
+- 2026-12-02: Vorschau-Navigation vorbereitet: „Gebäudereinigung“ als vierter Link im bestehenden Desktop-Leistungsdropdown und mobilen Leistungsakkordeon; identischer Link dezent unter dem bestehenden Markenabsatz im Footer, ohne zusätzliche Spalte oder Änderung der rechtlichen Links. Gemeinsame Linkdefinition in `draftNavigation.ts`, überall über unverändertes `DRAFTS_ENABLED` freigegeben. Produktion/ unbekannte Hosts bleiben ohne neuen Link; Entwurfsroute, `noindex, nofollow`, Sitemap, Formular und Tracking unverändert. Keine Veröffentlichung.
+- Prüfung Navigation: vier Tests bestanden (Vorschau-Links, produktive/unbekannte Hosts, bestehende Host-Allowlist), Build OK. Browser 1023×745 und 393×745: Desktop-Dropdown bzw. mobiles Akkordeon öffnen den Draft, aktiver Link erhält `aria-current=page`, mobile Navigation schließt beim Seitenwechsel; Fensterreinigungslink und alle vier rechtlichen Footer-Links erhalten. Footer-Link öffnet den Draft, weiterhin `noindex, nofollow`, kein horizontaler Überlauf oder Laufzeitfehler. Separater Browsertest mit simuliertem `DRAFTS_ENABLED=false`: kein neuer Navigationslink und keine erreichbare Entwurfsseite. Keine echten Anfragen versendet und nicht veröffentlicht.
 - 2026-12-02: SEO-Audit und Optimierung ausschließlich für den Draft: Title „Gebäudereinigung Chemnitz | Wohnungen & Büros | ReinWerk“, Description „ReinWerk: Wohnungs-, Büro- und Grundreinigung in Chemnitz. Auch in Dresden und Leipzig nach Absprache. Einmalig oder regelmäßig. Unverbindlich anfragen.“; selbstreferenzierender Canonical auf der vorgegebenen Projekt-Domain und übereinstimmende OG-/Twitter-Texte. Bestehende Unternehmens-@id bewusst unverändert; LocalBusiness nutzt nur bestätigte Adresse/Telefon/E-Mail, kein ungeprüftes Schema-Bild und kein nicht unterstützter CleaningService-Typ. Service und BreadcrumbList ergänzt; keine erfundenen Preise, Öffnungszeiten, Bewertungen oder Niederlassungen.
 - Audit Überschriften: genau eine vorhandene H1 mit Wohnungs-/Hausreinigung + Chemnitz bleibt visuell unverändert; Leerzeichen zwischen den zwei Zeilen ergänzt. H2-Abschnitte und H3-Leistungstitel erhalten; unsichtbare H2 vor dem Einsatzgebiet ergänzt, damit dessen bestehende H3 nicht dem Anfrageformular untergeordnet bleibt. H4 im Leistungsdetail und FAQ-H3 beibehalten. Wiederholter Titel im dynamischen Detail ist eine Bedienhilfe, kein duplizierter Seitentext; keine neuen Stadtseiten erstellt.
 - Audit Bilder/Inhalte: bestehende echte Hero-/Galerie-Alt-Texte sind beschreibend und bleiben erhalten; vier generierte Leistungsbilder in den Alt-Texten ausdrücklich als Beispielbilder bezeichnet, ohne erfundene Einsatzorte. Dekoratives Logo bleibt mit leerem Alt-Text. Orts-FAQ mit Unternehmenssitz Chemnitz und Dresden/Leipzig ausschließlich als Einsatzgebiete präzisiert; bestehender Sachsen-Abschnitt, Layout und Funktionen bleiben erhalten.
