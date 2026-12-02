@@ -104,7 +104,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     quote: {
       title: "Reinigungs- oder Übergabetermin",
       text: "Der Preis richtet sich nach Fläche, Zustand und Aufwand.",
-      hint: "Bevorzugten Reinigungs- oder Übergabetermin, PLZ und ungefähre Fläche angeben.",
+      hint: "Ihr Angebot ist kostenlos und unverbindlich.",
     },
   },
   {
