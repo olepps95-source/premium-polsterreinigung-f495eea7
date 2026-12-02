@@ -217,7 +217,7 @@ export default function Gebaeudereinigung() {
                                   selectedDetail.id === "buero-gewerbe" ? "gewerbe" : "privat",
                                 )}
                               >
-                                Angebot anfragen <ArrowRight className="ml-1 h-4 w-4" />
+                                Preis anfragen <ArrowRight className="ml-1 h-4 w-4" />
                               </Button>
                               {selectedDetail.quote.hint && <p className="text-xs md:text-sm text-[hsl(var(--gb-text))] leading-relaxed mt-3">{selectedDetail.quote.hint}</p>}
                             </aside>
