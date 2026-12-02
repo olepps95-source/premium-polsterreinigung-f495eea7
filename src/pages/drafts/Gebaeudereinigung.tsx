@@ -1,6 +1,7 @@
-// DRAFT – only mounted when GEBAEUDE_ENABLED (dev/preview). Form posts to Make.com webhook; no conversion tracking.
+// DRAFT – preview-only route. Real webhook submission; conversions blocked in Preview.
 import { buildGebaeudePayload, GEBAEUDE_WEBHOOK_URL } from "@/lib/gebaeudeInquiryPayload";
-import { Fragment, useState, FormEvent, type CSSProperties } from "react";
+import { prepareGebaeudeInquiryTracking } from "@/lib/gebaeudeInquiryTracking";
+import { Fragment, useRef, useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
   Home, Building2, MessageCircle, CalendarDays, ShieldCheck, ArrowRight, Sparkles, Check, Plus, Minus, Calendar, FileText,
@@ -74,6 +75,7 @@ export default function Gebaeudereinigung() {
   const [openOnMobile, setOpenOnMobile] = useState(true);
   const [contactError, setContactError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const submissionInFlight = useRef(false);
 
   const isMobile = useIsMobile();
 
@@ -96,6 +98,7 @@ export default function Gebaeudereinigung() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submissionInFlight.current) return;
     const form = e.currentTarget;
     const contact = String(new FormData(form).get("telefon") ?? "");
     if (!isValidPhoneOrEmail(contact)) {
@@ -104,8 +107,10 @@ export default function Gebaeudereinigung() {
       return;
     }
     setContactError("");
-    // Draft (preview only): real POST to the Make.com webhook. Conversion tracking stays disabled.
+    // Production-ready success tracking; Preview never sends these conversion events.
     const payload = buildGebaeudePayload(new FormData(form));
+    const completeTracking = prepareGebaeudeInquiryTracking();
+    submissionInFlight.current = true;
     setSubmitting(true);
     try {
       const res = await fetch(GEBAEUDE_WEBHOOK_URL, {
@@ -114,12 +119,15 @@ export default function Gebaeudereinigung() {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error("Request failed");
+      completeTracking(true);
       toast.success("Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet.");
       form.reset();
       setService("");
     } catch {
+      completeTracking(false);
       toast.error("Fehler beim Senden. Bitte versuchen Sie es erneut.");
     } finally {
+      submissionInFlight.current = false;
       setSubmitting(false);
     }
   };

@@ -4,3 +4,4 @@
 - Every change to the Gebäudereinigung draft must also update docs/gebaeudereinigung-launch-checklist.md — keeps release blockers tracked in one place.
 - Keep draft service-card overlay tokens in its scoped stylesheet — isolates the reference styling from other pages and draft sections.
 - Keep the draft gallery in GebaeudeGallery using the existing carousel and dialog controls — isolates image navigation and accessible lightbox behavior from the test form.
+- Keep Gebäudereinigung inquiry conversions in its isolated success-completion adapter, default-denied on Preview/development/unknown hosts, reusing existing provider helpers — preserves other tracking and prevents duplicate or consent-replayed events.
