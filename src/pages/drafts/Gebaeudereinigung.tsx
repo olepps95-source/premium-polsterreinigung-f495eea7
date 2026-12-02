@@ -18,7 +18,7 @@ import logo from "@/assets/reinwerk-logo.png";
 import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
 import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
-import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, isValidPhoneOrEmail, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
+import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFaqs, isValidPhoneOrEmail, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
 import "./gebaeudereinigung-cards.css";
 
 // Same direct WhatsApp link as the homepage; no tracking on this draft.
@@ -65,8 +65,6 @@ export default function Gebaeudereinigung() {
   const [contactError, setContactError] = useState("");
 
   const selectedDetail = gebaeudeServiceDetails.find((detail) => detail.id === selectedService) ?? gebaeudeServiceDetails[0];
-  const isMovingService = service === "Grundreinigung" || service === "Umzugsreinigung";
-  const showFrequency = !isMovingService;
 
   const goToForm = (serviceTitle?: string, type?: "privat" | "gewerbe") => {
     if (serviceTitle) setService(serviceTitle);
@@ -314,22 +312,14 @@ export default function Gebaeudereinigung() {
                 </select>
               </label>
 
-              <label className={labelCls}>Postleitzahl
-                <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
-              </label>
-
-              <label className={labelCls}>Ungefähre Fläche in m²
-                <Input name="flaeche" type="number" min={0} inputMode="decimal" placeholder="z. B. 80" />
-              </label>
-
-              {showFrequency && (
-                <label className={labelCls}>Reinigungshäufigkeit (optional)
-                  <select name="haeufigkeit" defaultValue="" className={selectCls}>
-                    <option value="">Bitte auswählen</option>
-                    {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
-                  </select>
+              <div className="grid grid-cols-2 gap-4">
+                <label className={labelCls}>Postleitzahl
+                  <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
                 </label>
-              )}
+                <label className={labelCls}>Ungefähre Fläche in m²
+                  <Input name="flaeche" type="number" min={0} inputMode="decimal" placeholder="z. B. 80" />
+                </label>
+              </div>
 
               <div className="border-t border-border pt-4 grid gap-4">
                 <h3 className="text-base font-bold text-[hsl(var(--gb-navy))]">Ihre Kontaktdaten</h3>

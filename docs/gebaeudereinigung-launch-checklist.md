@@ -37,8 +37,8 @@ Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/
 - [ ] Direktaufruf + Neuladen auf reinwerk-service.de prüfen (kein 404).
 
 ### Formular & Integrationen
-- [ ] Ziel-Webhook festlegen (Make.com → Telegram) analog zu bestehenden Formularen; Payload-Felder (Kundentyp, ggf. Firma, Leistung, Postleitzahl, ungefähre Fläche, optionale Häufigkeit, Name, Telefonnummer oder E-Mail, Nachricht, Quelle „gebaeudereinigung“) mit Make-Szenario abstimmen.
-- [ ] Automatische Leistungsauswahl aus allen vier Angebotsboxen sowie das bedingte Häufigkeitsfeld auch mit produktivem Versand prüfen.
+- [ ] Ziel-Webhook festlegen (Make.com → Telegram) analog zu bestehenden Formularen; Payload-Felder (Kundentyp, ggf. Firma, Leistung, Postleitzahl, ungefähre Fläche, Name, Telefonnummer oder E-Mail, Nachricht, Quelle „gebaeudereinigung“) mit Make-Szenario abstimmen.
+- [ ] Automatische Leistungsauswahl aus allen vier Angebotsboxen auch mit produktivem Versand prüfen.
 - [ ] Pflichtfeld „Telefonnummer (oder E-Mail)“: Validierung (Telefon **oder** E-Mail) vor produktivem Versand beibehalten; Payload-Verarbeitung in Make für beide Varianten abstimmen.
 - [ ] Erfolgs-/Fehler-Toasts wie auf bestehenden Seiten; Conversion nur bei Erfolg.
 - [ ] Testanfrage end-to-end bis Telegram prüfen.
