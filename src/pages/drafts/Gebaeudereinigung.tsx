@@ -122,6 +122,8 @@ export default function Gebaeudereinigung() {
           <img src={heroImg.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Glastisch, ein Kollege saugt den Teppich, eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" fetchPriority="high" />
           <div className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, rgba(8,18,28,0.82) 0%, rgba(8,18,28,0.68) 28%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.00) 65%)" }} aria-hidden />
           <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, rgba(8,18,28,0.35) 0%, rgba(8,18,28,0.05) 15%, rgba(8,18,28,0.00) 30%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.75) 64%, rgba(8,18,28,0.92) 80%, rgba(8,18,28,0.96) 100%)" }} aria-hidden />
+          {/* Mobile-only contrast band behind headline, description, benefits and CTAs – top of the photo stays bright */}
+          <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, rgba(8,18,28,0) 28%, rgba(8,18,28,0.55) 44%, rgba(8,18,28,0.50) 56%, rgba(8,18,28,0.30) 70%, rgba(8,18,28,0.12) 85%, rgba(8,18,28,0.05) 100%)" }} aria-hidden />
           <div className="absolute inset-x-0 bottom-0 h-48 hidden md:block bg-gradient-to-t from-[rgba(8,18,28,0.8)] to-transparent" aria-hidden />
 
           <div className="container mx-auto relative z-10 px-4 pt-3 md:hidden">
