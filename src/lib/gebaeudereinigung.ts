@@ -103,7 +103,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     separateAgreement: "Fenster sowie die Innenreinigung von Schränken und Geräten vereinbaren wir separat.",
     quote: {
       title: "Reinigungs- oder Übergabetermin",
-      text: "Der Preis richtet sich nach Fläche, Zustand und Aufwand.",
+      text: "Der Preis richtet sich nach dem Reinigungsumfang, dem Arbeitsaufwand und möglichen Zusatzleistungen. Daher wird der Preis individuell vereinbart.",
       hint: "Ihr Angebot ist kostenlos und unverbindlich.",
     },
   },
