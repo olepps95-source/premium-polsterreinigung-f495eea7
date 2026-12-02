@@ -6,6 +6,19 @@ import umzug from "@/assets/gebaeudereinigung/umzug.webp.asset.json";
 
 export { DRAFTS_ENABLED as GEBAEUDE_ENABLED } from "@/lib/draftAccess";
 
+// The draft inquiry form has one required contact field that accepts either a
+// phone number or an email address.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_PATTERN = /^\+?[0-9][0-9\s()/.-]{4,19}$/;
+
+export function isValidPhoneOrEmail(value: string): boolean {
+  const input = value.trim();
+  if (!input) return false;
+  if (input.includes("@")) return EMAIL_PATTERN.test(input);
+  const digits = input.replace(/\D/g, "");
+  return PHONE_PATTERN.test(input) && digits.length >= 6 && digits.length <= 15;
+}
+
 export type GebaeudeServiceId = "wohnung-haus" | "grundreinigung" | "umzugsreinigung" | "buero-gewerbe";
 
 export type GebaeudeService = {

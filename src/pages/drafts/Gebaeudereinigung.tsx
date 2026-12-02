@@ -18,7 +18,7 @@ import logo from "@/assets/reinwerk-logo.png";
 import kuecheImg from "@/assets/gebaeudereinigung/kueche.webp.asset.json";
 import badImg from "@/assets/gebaeudereinigung/bad.webp.asset.json";
 import unterhaltImg from "@/assets/gebaeudereinigung/unterhalt.webp.asset.json";
-import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
+import { gebaeudeServices, gebaeudeServiceDetails, gebaeudeFormServices, gebaeudeFrequencies, gebaeudeFaqs, isValidPhoneOrEmail, type GebaeudeServiceId } from "@/lib/gebaeudereinigung";
 import "./gebaeudereinigung-cards.css";
 
 // Same direct WhatsApp link as the homepage; no tracking on this draft.
@@ -62,12 +62,11 @@ export default function Gebaeudereinigung() {
   const [customerType, setCustomerType] = useState<"privat" | "gewerbe">("privat");
   const [service, setService] = useState("");
   const [selectedService, setSelectedService] = useState<GebaeudeServiceId>("wohnung-haus");
+  const [contactError, setContactError] = useState("");
 
   const selectedDetail = gebaeudeServiceDetails.find((detail) => detail.id === selectedService) ?? gebaeudeServiceDetails[0];
   const isMovingService = service === "Grundreinigung" || service === "Umzugsreinigung";
-  const isOfficeService = service === "Büro- & Gewerbereinigung";
   const showFrequency = !isMovingService;
-  const showDate = !isOfficeService;
 
   const goToForm = (serviceTitle?: string, type?: "privat" | "gewerbe") => {
     if (serviceTitle) setService(serviceTitle);
@@ -77,11 +76,19 @@ export default function Gebaeudereinigung() {
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const contact = String(new FormData(form).get("telefon") ?? "");
+    if (!isValidPhoneOrEmail(contact)) {
+      setContactError("Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.");
+      form.querySelector<HTMLInputElement>('[name="telefon"]')?.focus();
+      return;
+    }
+    setContactError("");
     // TEST MODE: intentionally no webhook, Telegram, Google Ads or Pixel call.
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const data = Object.fromEntries(new FormData(form).entries());
     console.info("[Gebäudereinigung Testmodus] Anfrage nicht versendet:", data);
     toast.success("Testmodus: Anfrage wurde geprüft, aber nicht versendet.");
-    e.currentTarget.reset();
+    form.reset();
     setService("");
   };
 
@@ -307,35 +314,21 @@ export default function Gebaeudereinigung() {
                 </select>
               </label>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <label className={labelCls}>Postleitzahl
-                  <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
-                </label>
-                <label className={labelCls}>Ort
-                  <Input name="ort" autoComplete="address-level2" placeholder="z. B. Chemnitz" />
-                </label>
-              </div>
+              <label className={labelCls}>Postleitzahl
+                <Input name="postleitzahl" inputMode="numeric" autoComplete="postal-code" placeholder="z. B. 09113" />
+              </label>
 
               <label className={labelCls}>Ungefähre Fläche in m²
                 <Input name="flaeche" type="number" min={0} inputMode="decimal" placeholder="z. B. 80" />
               </label>
 
-              {(showFrequency || showDate) && (
-                <div className={`grid gap-4 ${showFrequency && showDate ? "sm:grid-cols-2" : ""}`}>
-                  {showFrequency && (
-                    <label className={labelCls}>Reinigungshäufigkeit (optional)
-                      <select name="haeufigkeit" defaultValue="" className={selectCls}>
-                        <option value="">Bitte auswählen</option>
-                        {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
-                      </select>
-                    </label>
-                  )}
-                  {showDate && (
-                    <label className={labelCls}>{isMovingService ? "Bevorzugter Reinigungs- oder Übergabetermin (optional)" : "Wunschtermin (optional)"}
-                      <Input name="termin" type="date" />
-                    </label>
-                  )}
-                </div>
+              {showFrequency && (
+                <label className={labelCls}>Reinigungshäufigkeit (optional)
+                  <select name="haeufigkeit" defaultValue="" className={selectCls}>
+                    <option value="">Bitte auswählen</option>
+                    {gebaeudeFrequencies.map((f) => <option key={f}>{f}</option>)}
+                  </select>
+                </label>
               )}
 
               <div className="border-t border-border pt-4 grid gap-4">
@@ -348,14 +341,23 @@ export default function Gebaeudereinigung() {
                     <Input name="firma" autoComplete="organization" placeholder="Firmenname" />
                   </label>
                 )}
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <label className={labelCls}>Telefonnummer *
-                    <Input name="telefon" type="tel" required autoComplete="tel" placeholder="Telefonnummer" />
-                  </label>
-                  <label className={labelCls}>E-Mail-Adresse
-                    <Input name="email" type="email" autoComplete="email" placeholder="E-Mail-Adresse" />
-                  </label>
-                </div>
+                <label className={labelCls}>Telefonnummer (oder E-Mail) *
+                  <Input
+                    name="telefon"
+                    type="text"
+                    required
+                    autoComplete="tel"
+                    placeholder="Telefonnummer oder E-Mail-Adresse"
+                    aria-invalid={contactError ? true : undefined}
+                    aria-describedby={contactError ? "telefon-error" : undefined}
+                    onChange={() => { if (contactError) setContactError(""); }}
+                  />
+                  {contactError && (
+                    <span id="telefon-error" className="text-xs font-medium text-destructive">
+                      Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.
+                    </span>
+                  )}
+                </label>
               </div>
 
               <label className={labelCls}>Nachricht
