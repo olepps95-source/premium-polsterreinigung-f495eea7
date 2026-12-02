@@ -85,7 +85,7 @@ export const gebaeudeServiceDetails: GebaeudeServiceDetail[] = [
     quote: {
       title: "Was kostet die Grundreinigung?",
       text: "Der Preis richtet sich nach Fläche, Zustand und Aufwand.",
-      hint: "PLZ, ungefähre Fläche und Wunschtermin angeben.",
+      hint: "Ihr Angebot ist kostenlos und unverbindlich.",
     },
   },
   {
