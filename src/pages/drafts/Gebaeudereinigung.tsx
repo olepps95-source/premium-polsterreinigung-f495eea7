@@ -155,9 +155,9 @@ export default function Gebaeudereinigung() {
 
         {/* Selectable services with one responsive detail panel */}
         <section className="gebaeude-services-section pt-6 pb-8 md:pt-10 md:pb-12">
-          <div className="container mx-auto px-4 max-w-6xl">
+          <div className="container mx-auto px-4 max-w-[1440px]">
             <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight text-[hsl(var(--gb-navy))] text-center mb-5 md:mb-10">Unsere Reinigungsleistungen</h2>
-            <div className="grid md:grid-cols-4 gap-3 md:gap-4">
+            <div className="grid md:grid-cols-4 gap-3 md:gap-3">
               {gebaeudeServices.map((s) => {
                 const isSelected = selectedService === s.id;
                 return (
