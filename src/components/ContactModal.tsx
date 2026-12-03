@@ -1,5 +1,5 @@
 import { Phone, Mail, MessageCircle } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { trackContact } from "@/lib/meta-pixel";
 
 interface ContactModalProps {
@@ -13,6 +13,7 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
       <DialogContent className="sm:max-w-md bg-background rounded-2xl shadow-2xl border-0 top-[10%] translate-y-0 sm:top-[15%]">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-foreground">Kontakt ReinWerk</DialogTitle>
+          <DialogDescription className="sr-only">Kontaktieren Sie ReinWerk per Telefon, E-Mail oder WhatsApp.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-3 pt-2">
           <a

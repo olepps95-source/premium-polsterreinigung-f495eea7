@@ -169,8 +169,8 @@ export default function Gebaeudereinigung() {
       <main>
         {/* Hero – mirrors homepage hero (full-screen photo, dark gradient, transparent header) */}
         <section className="relative w-full min-h-[100svh] md:min-h-screen overflow-hidden flex flex-col pt-16 md:pt-32">
-          <img src={heroImgMobile.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Couchtisch, im Hintergrund saugt ein Kollege den Teppich und eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" fetchPriority="high" />
-          <img src={heroImg.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Glastisch, ein Kollege saugt den Teppich, eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" fetchPriority="high" />
+          <img src={heroImgMobile.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Couchtisch, im Hintergrund saugt ein Kollege den Teppich und eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 h-full w-full object-cover object-center md:hidden" {...{ fetchpriority: "high" }} />
+          <img src={heroImg.url} alt="ReinWerk-Reinigungsteam in Uniform reinigt ein helles Wohnzimmer: eine Mitarbeiterin wischt einen Glastisch, ein Kollege saugt den Teppich, eine Mitarbeiterin reinigt die Glasfront" className="absolute inset-0 hidden h-full w-full object-cover object-center md:block" {...{ fetchpriority: "high" }} />
           <div className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, rgba(8,18,28,0.82) 0%, rgba(8,18,28,0.68) 28%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.00) 65%)" }} aria-hidden />
           <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, rgba(8,18,28,0.35) 0%, rgba(8,18,28,0.05) 15%, rgba(8,18,28,0.00) 30%, rgba(8,18,28,0.30) 48%, rgba(8,18,28,0.75) 64%, rgba(8,18,28,0.92) 80%, rgba(8,18,28,0.96) 100%)" }} aria-hidden />
           {/* Mobile-only contrast band behind headline, description, benefits and CTAs – top of the photo stays bright */}
@@ -262,7 +262,7 @@ export default function Gebaeudereinigung() {
                     >
                       <img src={s.image} alt={s.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[80%_25%]" />
                       <div className="gebaeude-service-card-overlay absolute inset-0" aria-hidden="true" />
-                      <div className="absolute top-0 left-0 right-[25%] pl-[18px] pr-[12px] pt-[12px]">
+                      <div lang="de" className="gebaeude-service-card-copy absolute top-0 left-0 right-[25%] pl-[18px] pr-[12px] pt-[12px]">
                         <h3 className={`tracking-normal leading-tight ${panelOpen ? "text-[22px] font-extrabold text-primary-foreground" : "text-[20px] font-bold text-primary-foreground/90"}`}>{s.title}</h3>
                         <p className={`text-[13px] mt-[7px] leading-snug ${panelOpen ? "font-medium text-primary-foreground/95" : "font-normal text-primary-foreground/85"}`}>{s.description}</p>
                       </div>

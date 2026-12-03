@@ -22,6 +22,30 @@
   }
 }
 
+/* Tablet only: reserve space for the label and let long service names wrap.
+   Mobile (<768px) and desktop (>=1024px) retain their existing geometry. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .gebaeude-service-card {
+    height: 220px;
+  }
+
+  .gebaeude-service-card-copy {
+    right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .gebaeude-service-card-copy h3 {
+    font-size: 18px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .gebaeude-service-card.is-active .gebaeude-service-card-copy h3 {
+    font-size: 20px;
+  }
+}
+
 /* Light-blue backdrop for the whole service-selection section on the draft page. */
 .gebaeude-services-section {
   background-color: #F3F9FD;

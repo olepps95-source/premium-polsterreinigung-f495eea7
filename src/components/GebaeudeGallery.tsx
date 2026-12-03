@@ -68,7 +68,6 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
       </div>
 
       <DialogContent
-        aria-describedby="gebaeude-gallery-description"
         className="left-0 top-0 w-screen max-w-none h-[100dvh] translate-x-0 translate-y-0 grid-rows-[auto_minmax(0,1fr)] gap-0 border-0 p-0 rounded-none sm:rounded-none [&>button:last-child]:hidden"
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -79,7 +78,7 @@ export function GebaeudeGallery({ images }: { images: GalleryImage[] }) {
       >
         <div className="flex items-center justify-between px-4 py-3">
           <DialogTitle className="sr-only">Einblicke in unsere Arbeit</DialogTitle>
-          <DialogDescription id="gebaeude-gallery-description" className="sr-only">{activeImage?.alt}</DialogDescription>
+          <DialogDescription className="sr-only">{activeImage?.alt}</DialogDescription>
           <span className="text-sm tabular-nums text-muted-foreground">{activeIndex === null ? 0 : activeIndex + 1} / {images.length}</span>
           <DialogClose asChild>
             <Button variant="ghost" size="icon" aria-label="Bild schließen" title="Bild schließen"><X className="h-5 w-5" /></Button>

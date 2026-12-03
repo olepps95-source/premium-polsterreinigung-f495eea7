@@ -2,6 +2,14 @@
 
 Status: **unveröffentlichter Entwurf**. Diese Datei bei jeder Änderung an der Entwurfsseite aktualisieren.
 
+## Korrekturen aus dem Pre-Launch-Audit (2026-12-02)
+
+- Tablet-Leistungskarten (768–1023px): Textbereich verbreitert, lange Titel umbrechbar gemacht und Bild-/Kartenhöhe auf 220px begrenzt angepasst, damit Beschreibungen oberhalb der unveränderten „Details ansehen“-Plakette bleiben. Vier-Spalten-Anordnung, Inhalt und Detailpanel unverändert.
+- React-18-Warnung zum Hero-Bild: natives `fetchpriority="high"` statt nicht unterstütztem React-Prop; Bildpriorität und Darstellung bleiben erhalten.
+- Kontaktmodal: unsichtbare Dialogbeschreibung ergänzt. Galerie: Radix-generierte Beschreibungs-ID wiederverwenden statt eigener ID, damit ARIA-Verknüpfung und Radix-Prüfung übereinstimmen. Keine sichtbare Änderung.
+- Mobile-/Desktopgestaltung und Floating-WhatsApp ausdrücklich unverändert; das zuvor gemeldete mobile WhatsApp-Überlappen wird auf Nutzerwunsch nicht bearbeitet.
+- Nachprüfung erfolgreich: alle vier Leistungsauswahlen und Detailpanels auf 393/768/820/1023/1280px; auf Tablet keine abgeschnittenen Titel oder Beschreibungsüberlappung, keine horizontale Überbreite. Formularvorwahl für Gewerbekunden geprüft, ohne Versand. Kontaktmodal sowie Galerie öffnen/schließen, Galerie vor/zurück und gültige ARIA-Beschreibungen geprüft; keine `fetchPriority`- oder Dialogbeschreibung-Warnungen und keine Laufzeitfehler. Die vorhandenen React-Router-v7-Hinweise bleiben unberührt. 18 Regressionstests bestanden; Build erfolgreich. Desktop-Hero/Karten und mobiler Hero pixelidentisch; mobile Kartengeometrie unverändert (Screenshot-Unterschied nur durch laufende Detailpanel-Animation). Entwurfsschutz, `noindex, nofollow`, Formulare und Tracking unverändert; keine Veröffentlichung.
+
 Betroffene Dateien: `src/pages/drafts/Gebaeudereinigung.tsx`, `src/pages/drafts/gebaeudereinigung-cards.css`, `src/lib/gebaeudereinigung.ts`, `src/lib/draftAccess.ts`, `src/App.tsx`, `src/assets/gebaeudereinigung/`.
 
 ## 1. Aktuelle temporäre Einschränkungen (vor Launch aufheben)
