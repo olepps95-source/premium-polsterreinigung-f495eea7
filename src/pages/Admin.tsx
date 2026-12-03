@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 export default function Admin() {
   const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
-  const { data: prices, isLoading: pricesLoading, refetch } = useAllPrices();
+  const { data: prices, isLoading: pricesLoading, refetch } = useAllPrices(!loading && !!user && isAdmin);
   const updatePrice = useUpdatePrice();
   const { toast } = useToast();
   

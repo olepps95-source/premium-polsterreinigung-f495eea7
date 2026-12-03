@@ -28,9 +28,11 @@ export function usePrices() {
 }
 
 // Fetch all prices (for admin)
-export function useAllPrices() {
+// Runs only after owner authorization has been confirmed by the caller.
+export function useAllPrices(enabled: boolean) {
   return useQuery({
     queryKey: ['prices', 'all'],
+    enabled,
     queryFn: async (): Promise<Price[]> => {
       const { data, error } = await supabase
         .from('prices')
