@@ -80,3 +80,19 @@ Stand: **2026-12-03**. Status: **geschützter, unveröffentlichter Entwurf**. Di
 
 ## Aktualisierung
 2026-12-03: Historische, überholte Layout-/Galerie-/Testmodus-Einträge entfernt und durch diesen aktuellen Stand ersetzt. Telegram als vom Betreiber manuell verifiziert markiert. Karte/Bilder und Browserverhalten erneut geprüft; kompatible Sicherheitsupdates vorgenommen. Keine echte Testanfrage, keine Änderung von Layouts, Integrationen, Tracking, Entwurfssperren oder Rechtstexten und keine Veröffentlichung.
+
+## Launch preparation (2026-12-03) – switch prepared, NOT activated
+
+- Single launch switch `GEBAEUDE_LAUNCHED` in `src/lib/draftAccess.ts` (currently `false`). Setting it to `true` together opens: public route, desktop/mobile/footer links, `robots: index, follow`, and hides the three draft/preview notices. Preview behaviour unchanged while `false`.
+- Canonical, Service `url`/`@id` and breadcrumb now use the production domain `https://reinwerk-service.de/gebaeudereinigung` (still `noindex, nofollow`).
+- Form: same Make.com webhook in preview and production; no host gate on submission.
+- Conversions: already allowlisted for `reinwerk-service.de` / `www.reinwerk-service.de`, consent `all`, no GPC, once per submission.
+
+### Remaining blockers / launch-day steps
+- [ ] Explicit owner approval, then set `GEBAEUDE_LAUNCHED = true`.
+- [ ] Add `https://reinwerk-service.de/gebaeudereinigung` to `public/sitemap.xml` in the same change (not added now – it would point search engines to a 404).
+- [ ] Deploy to the production host for reinwerk-service.de and publish; verify direct reload of `/gebaeudereinigung` (SPA fallback) there.
+- [ ] `www.reinwerk-service.de` does not redirect to the root domain (earlier finding) – canonical covers it, redirect recommended.
+- [ ] Provider receipt of Google Ads conversion and Meta `Lead` unverified; Meta connection missing.
+- [ ] Open legal items (processor agreements, third-country transfers, actual deletion practice, ad-consent proof, consumer contract terms).
+- [ ] Head tags are client-side only (no server-rendered social previews).

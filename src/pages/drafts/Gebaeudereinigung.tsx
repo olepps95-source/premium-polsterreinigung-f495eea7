@@ -2,6 +2,7 @@
 import { buildGebaeudePayload, GEBAEUDE_WEBHOOK_URL } from "@/lib/gebaeudeInquiryPayload";
 import { prepareGebaeudeInquiryTracking } from "@/lib/gebaeudeInquiryTracking";
 import { gebaeudeSeo, gebaeudeStructuredData } from "@/lib/gebaeudeSeo";
+import { GEBAEUDE_LAUNCHED } from "@/lib/draftAccess";
 import { Fragment, useEffect, useRef, useState, FormEvent, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import {
@@ -177,12 +178,14 @@ export default function Gebaeudereinigung() {
           <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, rgba(8,18,28,0) 28%, rgba(8,18,28,0.55) 44%, rgba(8,18,28,0.50) 56%, rgba(8,18,28,0.30) 70%, rgba(8,18,28,0.12) 85%, rgba(8,18,28,0.05) 100%)" }} aria-hidden />
           <div className="absolute inset-x-0 bottom-0 h-48 hidden md:block bg-gradient-to-t from-[rgba(8,18,28,0.8)] to-transparent" aria-hidden />
 
+          {!GEBAEUDE_LAUNCHED && (
           <div className="container mx-auto relative z-10 px-4 pt-3 md:hidden">
             <p className="block w-full rounded-3xl border border-white/10 bg-white/15 backdrop-blur-sm px-3 py-2 text-[13px] leading-snug font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet</p>
           </div>
+          )}
           <div className="container mx-auto relative z-10 flex flex-col justify-end px-4 flex-1">
             <div className="max-w-xl md:max-w-[680px] w-full pt-10 md:pt-16">
-              <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet</p>
+              {!GEBAEUDE_LAUNCHED && <p className="hidden md:inline-block mb-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">Entwurf – nur in der Vorschau sichtbar · Testanfragen werden echt versendet</p>}
               <h1 className="text-[25px] md:text-5xl font-extrabold tracking-tight leading-[1.1] md:leading-[1.15] text-left mb-1 md:mb-9">
                 <span className="text-white block">Wohnungs- &amp; Hausreinigung</span>{" "}
                 <span className="text-primary block">in Chemnitz und Umgebung</span>
@@ -376,7 +379,7 @@ export default function Gebaeudereinigung() {
         <section id="anfrage" className="bg-accent py-12 md:py-16 scroll-mt-20">
           <div className="container mx-auto px-4 max-w-2xl">
             <h2 className="text-2xl md:text-3xl font-bold text-[hsl(var(--gb-navy))] text-center mb-2">Unverbindliche Anfrage</h2>
-            <p className="text-center text-xs text-muted-foreground mb-6">Vorschau: Anfragen werden echt an ReinWerk versendet.</p>
+            {GEBAEUDE_LAUNCHED ? <div className="mb-6" /> : <p className="text-center text-xs text-muted-foreground mb-6">Vorschau: Anfragen werden echt an ReinWerk versendet.</p>}
             <form onSubmit={onSubmit} className="bg-background rounded-2xl p-5 md:p-8 shadow-[var(--shadow-soft)] grid gap-4">
               <fieldset className="grid grid-cols-2 gap-2">
                 <legend className="text-sm font-medium mb-2">Kundentyp</legend>

@@ -12,5 +12,15 @@ export function isDraftHost(hostname: string): boolean {
   return PREVIEW_HOST_PATTERNS.some((re) => re.test(hostname.toLowerCase()));
 }
 
+// Single launch switch for /gebaeudereinigung. Keep false until the owner explicitly
+// approves launch; flipping it opens route, navigation, indexing and hides draft notices.
+export const GEBAEUDE_LAUNCHED = false;
+
+export function isGebaeudePublic(launched: boolean, draftsEnabled: boolean): boolean {
+  return launched || draftsEnabled;
+}
+
 export const DRAFTS_ENABLED =
   import.meta.env.DEV || (typeof window !== "undefined" && isDraftHost(window.location.hostname));
+
+export const GEBAEUDE_PUBLIC = isGebaeudePublic(GEBAEUDE_LAUNCHED, DRAFTS_ENABLED);

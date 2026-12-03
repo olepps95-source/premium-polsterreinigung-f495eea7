@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ContactModal } from "@/components/ContactModal";
 import reinwerkLogo from "@/assets/reinwerk-logo.png";
-import { DRAFTS_ENABLED } from "@/lib/draftAccess";
+import { GEBAEUDE_PUBLIC } from "@/lib/draftAccess";
 import { getDraftServiceLinks } from "@/lib/draftNavigation";
 
 type ServiceLink = { label: string; description: string; href: string };
@@ -13,7 +13,7 @@ const serviceLinks: ServiceLink[] = [
   { label: "Polsterreinigung", description: "Sofas, Sessel & Polstermöbel", href: "/polsterreinigung" },
   { label: "Teppichbodenreinigung", description: "Teppichböden für Privat & Gewerbe", href: "/teppichbodenreinigung" },
   { label: "Fensterreinigung", description: "Fenster, Glas & Wintergärten", href: "/fensterreinigung" },
-  ...getDraftServiceLinks(DRAFTS_ENABLED),
+  ...getDraftServiceLinks(GEBAEUDE_PUBLIC),
 ];
 
 export function Header() {

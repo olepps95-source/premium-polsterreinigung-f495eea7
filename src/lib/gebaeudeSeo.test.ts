@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gebaeudeSeo, gebaeudeStructuredData } from "./gebaeudeSeo";
+import { gebaeudeRobots, gebaeudeSeo, gebaeudeStructuredData } from "./gebaeudeSeo";
 import { organizationSchema } from "./organizationSchema";
 
 describe("Gebäudereinigung draft SEO safeguards", () => {
@@ -7,8 +7,13 @@ describe("Gebäudereinigung draft SEO safeguards", () => {
     expect(gebaeudeSeo.robots.split(/,\s*/)).toEqual(["noindex", "nofollow"]);
   });
 
+  it("switches to index, follow only when launched", () => {
+    expect(gebaeudeRobots(true)).toBe("index, follow");
+    expect(gebaeudeRobots(false)).toBe("noindex, nofollow");
+  });
+
   it("self-references the specified project domain, not its homepage", () => {
-    expect(gebaeudeSeo.canonical).toBe("https://polster-frische-glanz.lovable.app/gebaeudereinigung");
+    expect(gebaeudeSeo.canonical).toBe("https://reinwerk-service.de/gebaeudereinigung");
     const service = gebaeudeStructuredData["@graph"].find((node) => node["@type"] === "Service");
     expect(service).toMatchObject({ url: gebaeudeSeo.canonical, provider: { "@id": organizationSchema["@id"] } });
   });

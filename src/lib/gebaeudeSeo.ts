@@ -1,11 +1,14 @@
 import { organizationSchema } from "./organizationSchema";
+import { GEBAEUDE_LAUNCHED } from "./draftAccess";
 
-// Draft-only metadata; the canonical is prepared without enabling indexing.
+export const gebaeudeRobots = (launched: boolean) => (launched ? "index, follow" : "noindex, nofollow");
+
+// Production canonical; indexing follows the single launch switch.
 export const gebaeudeSeo = {
   title: "Gebäudereinigung Chemnitz | Wohnungen & Büros | ReinWerk",
   description: "ReinWerk: Wohnungs-, Büro- und Grundreinigung in Chemnitz. Auch in Dresden und Leipzig nach Absprache. Einmalig oder regelmäßig. Unverbindlich anfragen.",
-  canonical: "https://polster-frische-glanz.lovable.app/gebaeudereinigung",
-  robots: "noindex, nofollow",
+  canonical: "https://reinwerk-service.de/gebaeudereinigung",
+  robots: gebaeudeRobots(GEBAEUDE_LAUNCHED),
 } as const;
 
 // Keep the established business identity; do not infer branches from service areas.
@@ -32,7 +35,7 @@ export const gebaeudeStructuredData = {
       "@type": "BreadcrumbList",
       "@id": `${gebaeudeSeo.canonical}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Startseite", item: "https://polster-frische-glanz.lovable.app/" },
+        { "@type": "ListItem", position: 1, name: "Startseite", item: "https://reinwerk-service.de/" },
         { "@type": "ListItem", position: 2, name: "Gebäudereinigung", item: gebaeudeSeo.canonical },
       ],
     },

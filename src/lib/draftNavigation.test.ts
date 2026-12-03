@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getDraftServiceLinks } from "./draftNavigation";
-import { isDraftHost } from "./draftAccess";
+import { GEBAEUDE_LAUNCHED, isDraftHost, isGebaeudePublic } from "./draftAccess";
 
 describe("Gebäudereinigung draft navigation", () => {
   it("offers the protected page in preview navigation", () => {
@@ -16,5 +16,11 @@ describe("Gebäudereinigung draft navigation", () => {
       expect(getDraftServiceLinks(isDraftHost(host))).toEqual([]);
     }
     expect(getDraftServiceLinks(false)).toEqual([]);
+  });
+
+  it("stays hidden in production until the launch switch is on", () => {
+    expect(GEBAEUDE_LAUNCHED).toBe(false);
+    expect(isGebaeudePublic(false, isDraftHost("reinwerk-service.de"))).toBe(false);
+    expect(isGebaeudePublic(true, isDraftHost("reinwerk-service.de"))).toBe(true);
   });
 });

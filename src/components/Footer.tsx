@@ -1,6 +1,6 @@
 import { Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { DRAFTS_ENABLED } from '@/lib/draftAccess';
+import { GEBAEUDE_PUBLIC } from '@/lib/draftAccess';
 import { getDraftServiceLinks } from '@/lib/draftNavigation';
 
 export function Footer() {
@@ -16,7 +16,7 @@ export function Footer() {
             <p className="mt-4 text-muted-foreground max-w-sm">
               Professionelle Polster-, Teppich-, Fenster- und Bodenreinigung für Privat- und Gewerbekunden in Sachsen. Chemnitz · Dresden · Leipzig & Umgebung.
             </p>
-            {getDraftServiceLinks(DRAFTS_ENABLED).map((service) => (
+            {getDraftServiceLinks(GEBAEUDE_PUBLIC).map((service) => (
               <Link key={service.href} to={service.href} className="inline-block mt-4 text-muted-foreground hover:text-primary transition-colors">
                 {service.label}
               </Link>
