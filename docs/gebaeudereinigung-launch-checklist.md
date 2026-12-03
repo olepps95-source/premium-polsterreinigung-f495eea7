@@ -2,6 +2,14 @@
 
 Status: **unveröffentlichter Entwurf**. Diese Datei bei jeder Änderung an der Entwurfsseite aktualisieren.
 
+## Datenschutz-Abgleich (2026-12-03)
+
+- Datenschutzerklärung, Abschnitt 4: erforderliche Angaben (Kundentyp, Leistung, Name, Telefon oder E-Mail, Kenntnisnahmebestätigung) und freiwillige Angaben (Postleitzahl, Fläche, Nachricht, Firmenname bei Gewerbekunden) für das Gebäudereinigungsformular erläutert; technische Quelle/Seitenpfad/Kontaktart benannt.
+- Anfrage ausdrücklich unverbindlich, kein Auftrag; Pflichtbestätigung ist nur Kenntnisnahme, keine Werbeeinwilligung. Formularbeschriftung entsprechend angepasst; `required`, Feldnamen, Validierung, Payload, Webhook und Tracking unverändert. Optionale Werbeeinwilligung bleibt separat im bestehenden Cookie-Banner.
+- Verifizierte Lovable-Hosting-/Statistikangaben für die Lovable-Veröffentlichung ergänzt; keine Änderung an Hosting-, Cookie- oder Analytics-Einstellungen. Keine neuen Behauptungen zu Verträgen, Drittlandgarantien oder Löschfristen der übrigen Anbieter.
+- Offen bleiben die Prüfung der Anbieter-/Empfängerrollen, Verträge, Drittlandübermittlungen und tatsächlichen Löschpraxis sowie die bereits dokumentierten übrigen rechtlichen Launch-Punkte.
+- Nachprüfung erfolgreich auf 393px und 1023px: neue Datenschutzhinweise und Kenntnisnahmebeschriftung sichtbar; fehlende Pflichtangaben/Bestätigung blockieren weiterhin, freiwillige Felder können leer bleiben. Anfrage mit ausschließlich erforderlichen Angaben lokal abgefangen und Erfolg simuliert; keine echte Anfrage versendet, Werbeauswahl unverändert, keine Laufzeitfehler oder horizontale Überbreite. 14 Tests bestanden, Build erfolgreich. Entwurfsschutz und `noindex, nofollow` bleiben aktiv. Keine Veröffentlichung.
+
 ## Korrekturen aus dem Pre-Launch-Audit (2026-12-02)
 
 - Tablet-Leistungskarten (768–1023px): Textbereich verbreitert, lange Titel umbrechbar gemacht und Bild-/Kartenhöhe auf 220px begrenzt angepasst, damit Beschreibungen oberhalb der unveränderten „Details ansehen“-Plakette bleiben. Vier-Spalten-Anordnung, Inhalt und Detailpanel unverändert.

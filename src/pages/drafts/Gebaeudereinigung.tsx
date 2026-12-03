@@ -438,7 +438,7 @@ export default function Gebaeudereinigung() {
               </label>
               <label className="flex items-start gap-2 text-xs text-muted-foreground">
                 <input type="checkbox" name="datenschutz" required className="mt-0.5" />
-                <span>Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zu. *</span>
+                <span>Ich habe die <a href="/datenschutz" className="underline">Datenschutzerklärung</a> zur Kenntnis genommen. *</span>
               </label>
               <Button type="submit" size="lg" disabled={submitting}>{submitting ? "Wird gesendet…" : "Anfrage senden"}</Button>
             </form>

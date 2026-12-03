@@ -12,4 +12,28 @@ describe("buildGebaeudePayload", () => {
     expect(p.firma).toBe("");
     expect(p.datenschutz).toBe(true);
   });
+
+  it("keeps optional inquiry fields empty when only necessary information is provided", () => {
+    const fd = new FormData();
+    fd.set("kundentyp", "gewerbe");
+    fd.set("leistung", "Büro- & Gewerbereinigung");
+    fd.set("name", "Testkunde");
+    fd.set("telefon", "test@example.com");
+    fd.set("datenschutz", "on");
+
+    expect(buildGebaeudePayload(fd)).toEqual({
+      source: "gebaeudereinigung",
+      page: "/gebaeudereinigung",
+      kundentyp: "gewerbe",
+      leistung: "Büro- & Gewerbereinigung",
+      name: "Testkunde",
+      kontakt: "test@example.com",
+      kontaktart: "email",
+      datenschutz: true,
+      postleitzahl: "",
+      flaeche: "",
+      firma: "",
+      nachricht: "",
+    });
+  });
 });

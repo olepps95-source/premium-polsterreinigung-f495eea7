@@ -19,13 +19,18 @@ const sections: Section[] = [
     paragraphs: [
       'Diese Website wird bei der Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf der Website werden durch den Hoster automatisch technische Daten verarbeitet, insbesondere IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, Referrer-URL, Browsertyp und Betriebssystem (Server-Logfiles).',
       'Zweck ist die technische Bereitstellung, Stabilität und Sicherheit der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Dabei kann eine Übermittlung in die USA stattfinden. Die Speicherdauer der Logfiles richtet sich nach den Vorgaben des Hosters.',
+      'Bei einer Bereitstellung dieser Website über Lovable setzt der Hosting-Anbieter ein unbedingt erforderliches Cookie. Es stellt sicher, dass alle von Ihnen geladenen Seiten aus derselben Version der Website stammen. Es enthält keine Informationen über Sie und läuft innerhalb von sieben Tagen ab.',
     ],
   },
   {
     title: '4. Kontakt- und Anfrageformulare',
     paragraphs: [
       'Wenn Sie uns über ein Formular auf dieser Website kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten, z. B. Name, Telefonnummer und/oder E-Mail-Adresse, Ort, gewünschte Leistungen und Ihre Nachricht.',
+      'Für das Anfrageformular zur Gebäudereinigung sind der Kundentyp (Privat- oder Gewerbekunde), die gewünschte Reinigungsleistung, Ihr Vor- und Nachname und eine Telefonnummer oder E-Mail-Adresse erforderlich. Ohne diese Angaben kann die Anfrage über dieses Formular nicht abgesendet werden. Freiwillig sind die Postleitzahl, die ungefähre Fläche in Quadratmetern, eine Nachricht sowie bei Gewerbekunden der Firmenname. Diese freiwilligen Angaben helfen uns, Ihren Reinigungsbedarf besser einzuschätzen; Sie können die Anfrage auch ohne sie absenden.',
+      'Zusätzlich wird die erforderliche Bestätigung der Kenntnisnahme dieser Datenschutzerklärung übermittelt. Zur Zuordnung der Anfrage werden die Formularquelle, der Seitenpfad und die aus Ihrer Kontaktangabe abgeleitete Kontaktart (Telefon oder E-Mail) übertragen.',
       'Zweck ist die Bearbeitung Ihrer Anfrage und die Erstellung eines Angebots. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Beantwortung von Anfragen).',
+      'Das Absenden einer Anfrage zur Gebäudereinigung ist unverbindlich und stellt keine verbindliche Bestellung oder Beauftragung dar. Ein Vertrag kommt erst durch eine gesonderte Vereinbarung über das Angebot und den Leistungsumfang zustande.',
+      'Die Pflichtbestätigung im Anfrageformular dokumentiert ausschließlich, dass Sie diese Datenschutzerklärung zur Kenntnis genommen haben. Sie ist keine Einwilligung in Werbung oder Werbemessung und ändert nicht die Rechtsgrundlage der vorvertraglichen Anfragebearbeitung. Eine optionale Einwilligung in Google Ads und Meta Pixel wird davon getrennt über den Cookie-Banner verwaltet. Sie können auch ohne diese Werbeeinwilligung eine Anfrage senden.',
       'Die Formulardaten werden technisch über einen Webhook der Celonis SE bzw. Make.com (Plattform „Make“, Rechenzentrumsregion EU) verarbeitet und als Nachricht über den Messenger-Dienst Telegram an uns weitergeleitet. Telegram (Telegram Messenger Inc.) hat seinen Sitz außerhalb der EU; eine Übermittlung in ein Drittland kann daher nicht ausgeschlossen werden.',
       'Die weitergeleiteten Anfragen verbleiben in unserem Telegram-Konto. Eine automatische oder regelmäßige Löschung ist derzeit nicht eingerichtet. Wir speichern Anfragedaten grundsätzlich nur so lange, wie es für die Bearbeitung der Anfrage, die Durchführung eines Auftrags oder die Erfüllung gesetzlicher Aufbewahrungspflichten erforderlich ist. Auf Ihren Wunsch löschen wir Ihre Daten, soweit keine gesetzlichen Pflichten entgegenstehen.',
     ],
@@ -99,6 +104,15 @@ const sections: Section[] = [
       'Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig für uns ist: Sächsische Datenschutz- und Transparenzbeauftragte, Devrientstraße 5, 01067 Dresden.',
     ],
   },
+  {
+    title: '15. Besucherstatistik bei Bereitstellung über Lovable',
+    paragraphs: [
+      'Für die über Lovable veröffentlichte Website ist die Besucherstatistik einschließlich Klickerfassung aktiviert. Die Editor-Vorschau wird nicht gezählt. Erfasst werden besuchte Seiten, die Herkunft der Besucher, das Land, Browser, Betriebssystem und Gerätetyp, Aufenthaltsdauer, Ladegeschwindigkeit und Fehler sowie Klicks auf Schaltflächen und Links.',
+      'Lovables Besucherstatistik verwendet keine Cookies, speichert nichts auf Ihrem Gerät, bewahrt keine IP-Adressen auf und identifiziert Besucher nicht. Detaillierte Daten werden 90 Tage und tägliche Zusammenfassungen ein Jahr lang aufbewahrt.',
+      'Klicks werden für alle Besucher erfasst, sofern Ihr Browser kein Global-Privacy-Control-Signal sendet. Der aktuelle Cookie-Banner steuert Google Ads und Meta Pixel, übermittelt Ihre Auswahl jedoch nicht an Lovables Besucherstatistik.',
+      'Grundlegende Besuchsstatistiken – besuchte Seiten, Aufenthaltsdauer, Ladegeschwindigkeit und Fehler – werden für alle Besucher erfasst, unabhängig von Ihrer Auswahl im Cookie-Banner. Dies verwendet keine Cookies und identifiziert Sie nicht.',
+    ],
+  },
 ];
 
 export default function Datenschutz() {
@@ -146,10 +160,17 @@ export default function Datenschutz() {
                     Cookie-Einstellungen ändern
                   </Button>
                 )}
+                {s.title.startsWith('15.') && (
+                  <p>
+                    Lovable erhebt diese Daten für uns. Die{' '}
+                    <a href="https://lovable.dev/privacy" className="underline" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Lovable</a>{' '}
+                    erläutert, wie Lovable damit umgeht.
+                  </p>
+                )}
               </section>
             ))}
 
-            <p className="text-sm">Stand: Oktober 2026</p>
+            <p className="text-sm">Stand: Dezember 2026</p>
           </div>
         </div>
       </main>
