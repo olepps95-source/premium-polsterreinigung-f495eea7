@@ -89,8 +89,8 @@ Stand: **2026-12-03**. Status: **geschützter, unveröffentlichter Entwurf**. Di
 - Conversions: already allowlisted for `reinwerk-service.de` / `www.reinwerk-service.de`, consent `all`, no GPC, once per submission.
 
 ### Remaining blockers / launch-day steps
-- [ ] Explicit owner approval, then set `GEBAEUDE_LAUNCHED = true`.
-- [ ] Add `https://reinwerk-service.de/gebaeudereinigung` to `public/sitemap.xml` in the same change (not added now – it would point search engines to a 404).
+- [x] Explicit owner approval (2026-12-03); `GEBAEUDE_LAUNCHED = true`.
+- [x] Sitemap entry `https://reinwerk-service.de/gebaeudereinigung` added; robots `index, follow`; draft notices hidden; nav links public.
 - [ ] Deploy to the production host for reinwerk-service.de and publish; verify direct reload of `/gebaeudereinigung` (SPA fallback) there.
 - [ ] `www.reinwerk-service.de` does not redirect to the root domain (earlier finding) – canonical covers it, redirect recommended.
 - [ ] Provider receipt of Google Ads conversion and Meta `Lead` unverified; Meta connection missing.

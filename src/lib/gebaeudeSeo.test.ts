@@ -3,8 +3,8 @@ import { gebaeudeRobots, gebaeudeSeo, gebaeudeStructuredData } from "./gebaeudeS
 import { organizationSchema } from "./organizationSchema";
 
 describe("Gebäudereinigung draft SEO safeguards", () => {
-  it("keeps both indexing and following disabled until launch", () => {
-    expect(gebaeudeSeo.robots.split(/,\s*/)).toEqual(["noindex", "nofollow"]);
+  it("allows indexing after launch", () => {
+    expect(gebaeudeSeo.robots).toBe("index, follow");
   });
 
   it("switches to index, follow only when launched", () => {

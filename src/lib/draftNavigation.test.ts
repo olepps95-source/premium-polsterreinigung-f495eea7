@@ -18,8 +18,8 @@ describe("Gebäudereinigung draft navigation", () => {
     expect(getDraftServiceLinks(false)).toEqual([]);
   });
 
-  it("stays hidden in production until the launch switch is on", () => {
-    expect(GEBAEUDE_LAUNCHED).toBe(false);
+  it("is public in production once the launch switch is on", () => {
+    expect(GEBAEUDE_LAUNCHED).toBe(true);
     expect(isGebaeudePublic(false, isDraftHost("reinwerk-service.de"))).toBe(false);
     expect(isGebaeudePublic(true, isDraftHost("reinwerk-service.de"))).toBe(true);
   });

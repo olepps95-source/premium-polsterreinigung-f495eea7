@@ -14,7 +14,7 @@ export function isDraftHost(hostname: string): boolean {
 
 // Single launch switch for /gebaeudereinigung. Keep false until the owner explicitly
 // approves launch; flipping it opens route, navigation, indexing and hides draft notices.
-export const GEBAEUDE_LAUNCHED = false;
+export const GEBAEUDE_LAUNCHED = true;
 
 export function isGebaeudePublic(launched: boolean, draftsEnabled: boolean): boolean {
   return launched || draftsEnabled;
