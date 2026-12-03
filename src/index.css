@@ -4,6 +4,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* iOS focus zoom starts below 16px; preserve viewport and manual zoom. */
+@media (max-width: 767.98px) {
+  input,
+  textarea,
+  select,
+  [role="combobox"] {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
