@@ -96,3 +96,11 @@ Stand: **2026-12-03**. Status: **geschützter, unveröffentlichter Entwurf**. Di
 - [ ] Provider receipt of Google Ads conversion and Meta `Lead` unverified; Meta connection missing.
 - [ ] Open legal items (processor agreements, third-country transfers, actual deletion practice, ad-consent proof, consumer contract terms).
 - [ ] Head tags are client-side only (no server-rendered social previews).
+
+## Produktionsbilder – Fehler behoben und live geprüft (2026-12-03)
+- [x] Ursache: Vercels SPA-Fallback lieferte für `/__l5e/assets-v1/…` HTML statt Bilddaten. Spezifischer Asset-Rewrite in der Root-`vercel.json` steht nun vor dem unveränderten SPA-Fallback und leitet zum bestehenden Lovable-Assetdienst weiter.
+- [x] Exakte ursprüngliche Asset-IDs und Bilder erhalten; keine Ersatzbilder, Änderungen an Bildmaßen, Positionen, Design, Formularen oder Tracking.
+- [x] Live auf `https://reinwerk-service.de/gebaeudereinigung` nach direktem Aufruf und Reload bei 1280×900 und 393×745 geprüft: alle 15 Bild-Elemente geladen (beide Hero-Bilder, vier Leistungen, sechs Galeriebilder, Karte und Logos).
+- [x] Alle sechs Galerie-Slides und Lightbox-Bilder auf Desktop und Mobil erfolgreich dekodiert; keine Browserlaufzeitfehler. Verzögert geladene Bilder zusätzlich durch Scrollen und Galeriebedienung geprüft.
+- [x] Automatische Vorschau-Builddiagnostik: build OK. Veröffentlichung angefordert; erfolgreicher Bildabruf auf der Vercel-Produktionsdomain anschließend bestätigt.
+- Offene rechtliche Anforderungen bleiben unverändert dokumentiert.

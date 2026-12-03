@@ -16,3 +16,4 @@
 - [x] Gebäudereinigung: Datenschutz-Feldkategorien und unverbindliche Anfrage erläutern, Pflichtbestätigung als Kenntnisnahme ausweisen; Formularverhalten und Entwurfsschutz prüfen.
 - [x] Gebäudereinigung: Launch-Checkliste bereinigen, Telegram als betreiberbestätigt dokumentieren, Karte/Bilder/Build/Sicherheit prüfen und kompatible Sicherheitsupdates nachtesten.
 - [ ] Sicherheitsfreigabe: Sichtbarkeit inaktiver Preise wartet auf Betreiberentscheidung; verbleibende Router-Advisories benötigen separate geprüfte kompatible Abhilfe/Migration.
+- [x] Gebäudereinigung: fehlende Produktionsbilder durch Asset-Rewrite beheben, veröffentlichen und alle Originalbilder/Galerie/Lightbox nach Reload auf reinwerk-service.de für Desktop und Mobil prüfen.

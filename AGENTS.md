@@ -7,3 +7,4 @@
 - Keep Gebäudereinigung inquiry conversions in its isolated success-completion adapter, default-denied on Preview/development/unknown hosts, reusing existing provider helpers — preserves other tracking and prevents duplicate or consent-replayed events.
 - Keep Gebäudereinigung metadata and its Service/Breadcrumb business graph draft-only, reusing the established organization identity with a verified LocalBusiness projection; suppress overridden static metadata only while mounted and restore it on exit — avoids duplicate tags, changes to other pages or implied branches.
 - Share draft navigation link definitions between header and footer and gate them with DRAFTS_ENABLED — keeps preview navigation consistent with route access and hides unreleased links in production.
+- On Vercel, route `/__l5e/:path*` to the existing Lovable asset-serving origin before the SPA fallback; asset pointers stay unchanged so the original images work on the custom domain.
