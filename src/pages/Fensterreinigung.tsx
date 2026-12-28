@@ -1,6 +1,6 @@
 import { WindowCalculator } from '@/components/WindowCalculator';
 import { initial, quote } from '@/lib/windowQuote';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { MessageCircle, Check, Camera, FileText, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -115,10 +115,32 @@ const faqSchema = {
 };
 
 
+function MobileQuote({ total, request }: { total: string; request: () => void }) {
+  const [atForm, setAtForm] = useState(false);
+
+  useEffect(() => {
+    const contact = document.getElementById('kontakt');
+    if (!contact) return;
+    const observer = new IntersectionObserver(([entry]) => setAtForm(entry.isIntersecting));
+    observer.observe(contact);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="rw-mobile-quote" hidden={atForm}>
+      <div aria-live="polite" aria-atomic="true">
+        <small>Geschätzter Gesamtpreis</small>
+        <strong>{total}</strong>
+      </div>
+      <button type="button" onClick={request}>Angebot anfragen →</button>
+    </div>
+  );
+}
+
 export default function Fensterreinigung() {
   const [expanded, setExpanded] = useState(false);
   const [selection, setSelection] = useState(initial);
-  const { summary } = quote(selection);
+  const { summary, total } = quote(selection);
   const [form, setForm] = useState({ vorname: '', telefon: '', stadt: '', fensterart: '', nachricht: '' });
   const [submitting, setSubmitting] = useState(false);
 
@@ -617,6 +639,7 @@ export default function Fensterreinigung() {
       </main>
 
       <Footer />
+      {summary && <MobileQuote total={total} request={scrollToContact} />}
     </>
   );
 }
