@@ -122,13 +122,22 @@ export default function Fensterreinigung() {
   const [form, setForm] = useState({ vorname: '', telefon: '', stadt: '', fensterart: '', nachricht: '' });
   const [submitting, setSubmitting] = useState(false);
 
+  const editSelection = () => {
+    setExpanded(true);
+    requestAnimationFrame(() => {
+      const calculator = document.getElementById('fenster-rechner');
+      calculator?.focus({ preventScroll: true });
+      calculator?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
   const scrollToContact = () => {
     document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.vorname || !form.telefon || !form.stadt || !form.fensterart) {
+    if (!form.vorname || !form.telefon || !form.stadt || (!summary && !form.fensterart.trim())) {
       toast({ title: 'Bitte füllen Sie die Pflichtfelder aus.', variant: 'destructive' });
       return;
     }
@@ -139,7 +148,7 @@ export default function Fensterreinigung() {
         vorname: form.vorname,
         telefon: form.telefon,
         stadt: form.stadt,
-        fensterart: form.fensterart,
+        fensterart: form.fensterart.trim() || 'Fenster- & Glasreinigung',
         nachricht: [summary, form.nachricht].filter(Boolean).join('\n\n'),
         page: '/fensterreinigung',
       };
@@ -329,7 +338,7 @@ export default function Fensterreinigung() {
               Unsere Leistungen der Fensterreinigung
             </h2>
             <div className="mb-4">
-              <button type="button" className="relative w-full overflow-hidden rounded-[20px] text-white text-left"
+              <button type="button" className={`relative block w-full overflow-hidden text-white text-left ${expanded ? "rounded-t-[20px]" : "rounded-[20px]"}`}
                 aria-expanded={expanded} aria-controls="fenster-rechner" onClick={()=>setExpanded(!expanded)}>
                 <img src={services[0].img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[75%_35%]" />
                 <span className="relative block bg-gradient-to-r from-black/80 via-black/45 to-transparent p-5 md:p-8">
@@ -339,12 +348,9 @@ export default function Fensterreinigung() {
                   </span>
                 </span>
               </button>
-              <div id="fenster-rechner" hidden={!expanded}>
+              <div id="fenster-rechner" role="region" aria-label="Preisrechner für Fensterreinigung" tabIndex={-1} className="scroll-mt-24" hidden={!expanded}>
                 <WindowCalculator value={selection} change={setSelection} whatsapp={WHATSAPP_URL}
-                  request={()=>{
-                    if (summary) setForm(prev=>({...prev,fensterart:prev.fensterart || 'Fenster- & Glasreinigung'}));
-                    scrollToContact();
-                  }} />
+                  request={scrollToContact} />
               </div>
             </div>
             {/* Mobile: kompakte horizontale Servicekarten */}
@@ -484,7 +490,7 @@ export default function Fensterreinigung() {
         </section>
 
         {/* CONTACT FORM */}
-        <section id="kontakt" className="py-6 md:py-10 bg-secondary/30">
+        <section id="kontakt" className="scroll-mt-20 py-6 md:py-10 bg-secondary/30">
           <div className="container mx-auto max-w-2xl">
             <h2 className="text-2xl md:text-4xl font-bold text-foreground tracking-tight text-center mb-2">
               Kostenloses Angebot für Ihre Fensterreinigung
@@ -496,7 +502,10 @@ export default function Fensterreinigung() {
               <form onSubmit={handleSubmit} className="space-y-3">
                 {summary && <div className="bg-secondary/50 rounded-xl p-4">
                   <p className="whitespace-pre-line">{summary}</p>
-                  <button type="button" className="underline mt-2" onClick={()=>setSelection(initial)}>Berechnung entfernen</button>
+                  <div className="mt-2 flex flex-wrap gap-x-5">
+                    <button type="button" className="min-h-11 font-semibold text-primary underline" onClick={editSelection}>Auswahl ändern</button>
+                    <button type="button" className="min-h-11 text-sm underline" onClick={() => setSelection(initial)}>Berechnung entfernen</button>
+                  </div>
                 </div>}
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
@@ -512,8 +521,8 @@ export default function Fensterreinigung() {
                     <Input id="stadt" value={form.stadt} onChange={(e) => setForm({ ...form, stadt: e.target.value })} className="mt-1" required />
                   </div>
                   <div>
-                    <Label htmlFor="fensterart">Fensterart *</Label>
-                    <Input id="fensterart" placeholder="z. B. Wohnung, Büro, Wintergarten" value={form.fensterart} onChange={(e) => setForm({ ...form, fensterart: e.target.value })} className="mt-1" required />
+                    <Label htmlFor="fensterart">{summary ? 'Weitere Angaben (optional)' : 'Fensterart *'}</Label>
+                    <Input id="fensterart" placeholder="z. B. Wohnung, Büro, Wintergarten" value={form.fensterart} onChange={(e) => setForm({ ...form, fensterart: e.target.value })} className="mt-1" required={!summary} />
                   </div>
                 </div>
                 <div>
