@@ -17,7 +17,7 @@ export const FloatingWhatsApp = () => {
   if (hasSelectedServices) return null;
 
   return (
-    <div className="fixed bottom-[calc(env(safe-area-inset-bottom,16px)+16px)] right-4 z-50">
+    <div className="rw-floating-whatsapp fixed bottom-[calc(env(safe-area-inset-bottom,16px)+16px)] right-4 z-50">
       {/* Tooltip */}
       <div
         className={`absolute bottom-full right-0 mb-2 px-3 py-2 bg-anthracite text-white text-sm rounded-lg shadow-lg whitespace-nowrap transition-all duration-200 ${
