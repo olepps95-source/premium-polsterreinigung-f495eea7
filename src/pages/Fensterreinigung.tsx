@@ -1,3 +1,5 @@
+import { WindowCalculator } from '@/components/WindowCalculator';
+import { initial, quote } from '@/lib/windowQuote';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { MessageCircle, Check, Camera, FileText, Calendar } from 'lucide-react';
@@ -114,6 +116,9 @@ const faqSchema = {
 
 
 export default function Fensterreinigung() {
+  const [expanded, setExpanded] = useState(false);
+  const [selection, setSelection] = useState(initial);
+  const { summary } = quote(selection);
   const [form, setForm] = useState({ vorname: '', telefon: '', stadt: '', fensterart: '', nachricht: '' });
   const [submitting, setSubmitting] = useState(false);
 
@@ -135,7 +140,7 @@ export default function Fensterreinigung() {
         telefon: form.telefon,
         stadt: form.stadt,
         fensterart: form.fensterart,
-        nachricht: form.nachricht,
+        nachricht: [summary, form.nachricht].filter(Boolean).join('\n\n'),
         page: '/fensterreinigung',
       };
       const response = await fetch('https://hook.eu1.make.com/81hzpicl2zd6d8qsoh5ki43wbw62if58', {
@@ -146,6 +151,7 @@ export default function Fensterreinigung() {
       if (!response.ok) throw new Error('Request failed');
       trackGoogleAdsConversion('Ty4ACPHIodscEJeK_LhD');
       toast({ title: 'Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet.' });
+      setSelection(initial);
       setForm({ vorname: '', telefon: '', stadt: '', fensterart: '', nachricht: '' });
     } catch (err) {
       toast({
@@ -322,9 +328,28 @@ export default function Fensterreinigung() {
             <h2 className="hidden sm:block text-2xl md:text-4xl font-bold text-foreground tracking-tight text-center mb-5 md:mb-8">
               Unsere Leistungen der Fensterreinigung
             </h2>
+            <div className="mb-4">
+              <button type="button" className="relative w-full overflow-hidden rounded-[20px] text-white text-left"
+                aria-expanded={expanded} aria-controls="fenster-rechner" onClick={()=>setExpanded(!expanded)}>
+                <img src={services[0].img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[75%_35%]" />
+                <span className="relative block bg-gradient-to-r from-black/80 via-black/45 to-transparent p-5 md:p-8">
+                  <span className="block text-xl md:text-3xl font-bold">{services[0].title}</span>
+                  <span className="mt-4 inline-block bg-primary text-white rounded-xl py-2 px-3 font-semibold">
+                    {expanded ? 'Rechner schließen' : 'Preis berechnen · '+services[0].price}
+                  </span>
+                </span>
+              </button>
+              <div id="fenster-rechner" hidden={!expanded}>
+                <WindowCalculator value={selection} change={setSelection} whatsapp={WHATSAPP_URL}
+                  request={()=>{
+                    if (summary) setForm(prev=>({...prev,fensterart:prev.fensterart || 'Fenster- & Glasreinigung'}));
+                    scrollToContact();
+                  }} />
+              </div>
+            </div>
             {/* Mobile: kompakte horizontale Servicekarten */}
             <div className="flex flex-col gap-3 sm:hidden">
-              {services.map((s) => (
+              {services.slice(1).map((s) => (
                 <div key={s.title} className="relative w-full h-[180px] rounded-[22px] overflow-hidden shadow-soft">
                   <img
                     src={s.img}
@@ -347,8 +372,8 @@ export default function Fensterreinigung() {
               ))}
             </div>
 
-            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {services.map((s) => (
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4">
+              {services.slice(1).map((s) => (
                 <Card key={s.title} className="overflow-hidden hover:shadow-medium transition-shadow group">
                   <div className="aspect-[4/3] overflow-hidden">
                     <img src={s.img} alt={s.alt} title={s.imgTitle} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
@@ -469,6 +494,10 @@ export default function Fensterreinigung() {
             </p>
             <Card className="p-4 md:p-6 shadow-medium">
               <form onSubmit={handleSubmit} className="space-y-3">
+                {summary && <div className="bg-secondary/50 rounded-xl p-4">
+                  <p className="whitespace-pre-line">{summary}</p>
+                  <button type="button" className="underline mt-2" onClick={()=>setSelection(initial)}>Berechnung entfernen</button>
+                </div>}
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <Label htmlFor="vorname">Vorname *</Label>
