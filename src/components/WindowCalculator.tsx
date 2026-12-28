@@ -20,7 +20,9 @@ export function WindowCalculator({value,change,request,whatsapp}:Props) {
     update(id,(counts[id] || 0) + delta);
   };
   const hidden = windows.slice(5).some(([id])=>counts[id]);
-  const message = 'Guten Tag ReinWerk, ich möchte ein unverbindliches Angebot erhalten.\n\n'+summary+'\n\nWann wäre ein Termin möglich? Vielen Dank!';
+  const message = summary
+    ? 'Guten Tag ReinWerk, ich möchte ein unverbindliches Angebot erhalten.\n\n'+summary+'\n\nWann wäre ein Termin möglich? Vielen Dank!'
+    : 'Guten Tag ReinWerk, ich interessiere mich für eine Fensterreinigung. Welche Angaben benötigen Sie für ein unverbindliches Angebot? Vielen Dank!';
   return <div className="rwcalc">
     <div className="rwgrid">
       <section>
@@ -80,7 +82,7 @@ export function WindowCalculator({value,change,request,whatsapp}:Props) {
       <div aria-live="polite"><small>Geschätzter Gesamtpreis</small><strong>{total}</strong></div>
       <button type="button" onClick={request}>{summary?'Angebot anfragen →':'Ohne Berechnung anfragen →'}</button>
     </div>
-    {summary && <a className="rwlink" target="_blank" rel="noopener noreferrer" href={whatsapp+'?text='+encodeURIComponent(message)}>Per WhatsApp anfragen ↗</a>}
+    <a className="rwlink" target="_blank" rel="noopener noreferrer" href={whatsapp+'?text='+encodeURIComponent(message)}>Per WhatsApp anfragen ↗</a>
     <p>Unverbindliche Schätzung. Den Festpreis bestätigen wir vorab.</p>
   </div>;
 }
