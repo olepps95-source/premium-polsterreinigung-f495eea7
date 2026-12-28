@@ -29,18 +29,36 @@
  .rwgrid {grid-template-columns:minmax(0,1fr);gap:10px}
  .rwbar {position:sticky;bottom:0;z-index:3;box-shadow:0 -4px 18px #153d581c;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
-@media(max-width:540px){
- .rwcalc {font-size:14px;padding:6px}
- .rwgrid section {padding:12px 9px}
- .rwcalc img {width:36px;height:42px}
- .rwrow,.rwpkg,.rwbar {gap:6px}
- .rwrow:has(.rwsteps input) {flex-wrap:wrap}
- .rwpkg {padding:6px;min-height:62px}
- .rwpkg strong {font-size:14px}
- .rwcalc small {font-size:13px}
- .rwbar button {padding:10px;max-width:54%}
- .rwbar strong {font-size:19px}
- .rwsteps b {min-width:17px}
+@media (max-width:767px) {
+  .rwcalc {font-size:16px;line-height:1.25;padding:4px}
+  .rwgrid {gap:4px;background:white;border-radius:14px}
+  .rwgrid section {padding:8px 8px 4px;background:transparent}
+  .rwgrid section + section {border-top:2px solid #e3ebf1;border-radius:0;padding-top:10px}
+  .rwcalc h3 {font-size:20px;line-height:1.2}
+  .rwcalc p,.rwcalc small {font-size:15px;line-height:1.3}
+  .rwcalc p {margin:4px 0}
+  .rwcalc img {width:clamp(44px,13vw,52px);height:50px}
+  .rwrow {min-height:56px;padding:2px 0;gap:6px;line-height:1.15}
+  .rwrow > div:first-of-type {min-width:0;hyphens:auto}
+  .rwrow small {margin-top:2px;line-height:1.15}
+  .rwsteps b {min-width:18px}
+  .rwsteps button {font-size:24px}
+  .rwgrid .rwlink {font-size:16px;min-height:44px;padding:10px 0}
+  .rwgrid section:first-child > small {padding-bottom:4px}
+  .rwpkg {padding:3px 6px;gap:7px;min-height:58px;margin:5px 0;line-height:1.16;font-weight:500}
+  .rwpkg strong {font-size:16px}
+  .rwpkg input {width:19px;height:19px}
+  .rwcalc .rwpkg img {width:clamp(46px,14vw,56px);height:50px}
+  .rwcalc .rwpkg span {hyphens:auto}
+  .rwcalc .rwarea {row-gap:4px;padding-block:5px}
+}
+@media (max-width:359px) {
+  .rwgrid section {padding-inline:5px}
+  .rwrow,.rwpkg {gap:4px}
+  .rwpkg {display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+  .rwpkg img,.rwpkg input {grid-row:1 / 3}
+  .rwpkg input {grid-column:3}
+  .rwcalc .rwpkg strong {grid-column:2;max-width:none;text-align:left}
 }
 .rwcalc .rwsteps input {width:64px}
 .rwcalc .rwpkg span {overflow-wrap:anywhere;min-width:0}
@@ -81,10 +99,10 @@
   background:white; color:#10243a; box-shadow:0 -4px 20px #153d5820;
   padding:12px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
 }
-.rw-mobile-quote small { display:block; font-size:12px; color:#506277; line-height:1.25 }
+.rw-mobile-quote small { display:block; font-size:14px; color:#506277; line-height:1.25 }
 .rw-mobile-quote strong { display:block; font-size:20px; line-height:1.3; font-variant-numeric:tabular-nums }
 .rw-mobile-quote button {
-  background:#0079ac; color:white; font-size:15px; font-weight:650;
+  background:#0079ac; color:white; font-size:16px; font-weight:650;
   min-height:48px; padding:10px 12px; border-radius:12px; flex:none; max-width:56%;
 }
 body:has(.rw-mobile-quote) { padding-bottom:calc(100px + env(safe-area-inset-bottom)) }
@@ -102,6 +120,6 @@ body:has(.rw-mobile-quote) { padding-bottom:calc(100px + env(safe-area-inset-bot
   }
   .rw-mobile-quote small { font-size:14px }
   .rw-mobile-quote strong { font-size:24px }
-  .rw-mobile-quote button { padding:12px 24px; font-size:16px }
+  .rw-mobile-quote button { font-size:15px; padding:12px 24px; font-size:16px }
   .rw-mobile-quote button:hover { background:#006998 }
 }
