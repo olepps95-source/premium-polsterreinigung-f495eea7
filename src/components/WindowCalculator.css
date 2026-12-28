@@ -47,3 +47,9 @@
 .rwcalc .rwpkg strong {max-width:34%}
 .rwcalc .rwrow img {mix-blend-mode:multiply}
 .rwcalc .rwlink:focus-visible,.rwcalc button:focus-visible {outline:2px solid #006ea5;outline-offset:2px}
+.rwcalc .rwarea {flex-wrap:wrap;scroll-margin-bottom:130px}
+.rwarea .rwsteps {flex-shrink:0;align-items:center;touch-action:manipulation}
+.rwarea .rwsteps button {position:relative;flex:0 0 44px}
+.rwarea .rwsteps input {height:40px;color:#10243a;font-weight:600}
+.rwarea .rwsteps span {padding-left:4px;font-size:14px}
+.rwareasum {display:flex;justify-content:space-between;flex-basis:100%;padding:7px 12px;color:#006998;background:#edf7fc;border-radius:8px;font-variant-numeric:tabular-nums}

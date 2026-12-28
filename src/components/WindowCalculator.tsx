@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { minimum, money, packages, quote, windows, type Selection } from '../lib/windowQuote';
+import { minimum, money, packages, quantity, quote, windows, type Selection } from '../lib/windowQuote';
 import './WindowCalculator.css';
 
 type Props = {
@@ -15,6 +15,10 @@ export function WindowCalculator({value,change,request,whatsapp}:Props) {
   const {counts,tier,difficult} = value;
   const {size,total,summary} = quote(value);
   const update = (id:string,n:number) => change({...value,counts:{...counts,[id]:Math.max(0,Math.round(n*100)/100)}});
+  const step = (id:string,delta:number) => {
+    if (id === 'glass') setAreaDraft(null);
+    update(id,(counts[id] || 0) + delta);
+  };
   const hidden = windows.slice(5).some(([id])=>counts[id]);
   const message = 'Guten Tag ReinWerk, ich möchte ein unverbindliches Angebot erhalten.\n\n'+summary+'\n\nWann wäre ein Termin möglich? Vielen Dank!';
   return <div className="rwcalc">
@@ -26,12 +30,12 @@ export function WindowCalculator({value,change,request,whatsapp}:Props) {
           const n = counts[id] || 0;
           const area = id === 'glass';
           const price = rates[tier];
-          return <div className="rwrow" key={id}>
+          return <div className={area ? "rwrow rwarea" : "rwrow"} key={id}>
             <img src={'/fenster/'+id+'.webp'} alt="" loading="lazy" />
             <div>{label}<small>{price == null ? 'Auf Anfrage' : money(price)+(area ? ' / m²' : ' / Stück')}</small></div>
             <div className="rwsteps">
-              <button type="button" aria-label={label+' verringern'} disabled={!n} onClick={()=>update(id,n-1)}>−</button>
-              {area ? <input type="text" inputMode="decimal" aria-label="Glasfläche in Quadratmetern"
+              <button type="button" aria-label={label+' verringern'} disabled={!n} onClick={()=>step(id,-1)}>−</button>
+              {area ? <><input type="text" inputMode="decimal" aria-label="Glasfläche in Quadratmetern"
                 value={areaDraft ?? String(n).replace('.',',')}
                 onFocus={e=>e.target.select()}
                 onChange={e=>{
@@ -42,9 +46,13 @@ export function WindowCalculator({value,change,request,whatsapp}:Props) {
                   }
                 }}
                 onBlur={()=>setAreaDraft(null)}
-                onKeyDown={e=>{if(e.key==='Enter') e.currentTarget.blur();}}/> : <b>{n}</b>}
-              <button type="button" aria-label={label+' erhöhen'} onClick={()=>update(id,n+1)}>+</button>
+                onKeyDown={e=>{if(e.key==='Enter') e.currentTarget.blur();}}/><span>m²</span></> : <b>{n}</b>}
+              <button type="button" aria-label={label+' erhöhen'} onClick={()=>step(id,1)}>+</button>
             </div>
+            {area && <div className="rwareasum" aria-live="polite">
+              <strong>{quantity(n)} m²</strong>
+              <span>{price == null || difficult ? 'Auf Anfrage' : money(Math.round(n*price))}</span>
+            </div>}
           </div>;
         })}
         <button type="button" className="rwlink" aria-expanded={more} onClick={()=>setMore(!more)}>
